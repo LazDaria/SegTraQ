@@ -157,7 +157,12 @@ plt.show()
 #
 # Cluster connectedness (CC) measures how well cells with the same cluster
 # assignment are connected in the expression-based neighborhood graph.
-# It computes the fraction of neighbors sharing the same cluster label.
+# For every cell, it computes the fraction of neighbors sharing the same cluster label.
+# These fractions are first averaged within each cluster, and then across clusters,
+# so that every cluster counts equally and one large cluster cannot dominate the score.
+# Clusters with fewer than 10 cells (adjustable with `min_cluster_size`) are left out.
+# Finally, the score is corrected for chance: 1 means that all neighbors share the
+# cell's label, 0 means that the labels are no better than randomly assigned ones.
 # In general, the higher this value is, the better.
 #
 # By default, we compute this metric using Leiden clustering at resolution 0.2.

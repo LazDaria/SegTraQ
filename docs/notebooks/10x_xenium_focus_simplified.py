@@ -161,7 +161,9 @@ sc.pl.umap(adata, color="leiden")
 
 # %% [markdown]
 # We can start by looking at cluster connectedness. This metric uses a neighborhood
-# graph to compute the fraction of neighbors sharing the same cluster assignment.
+# graph to compute the fraction of neighbors sharing the same cluster assignment,
+# averaged per cluster so that every cluster counts equally, and corrected for chance
+# (0 corresponds to randomly assigned labels, 1 to perfectly connected clusters).
 # In general, the higher this value is, the better.
 # By default, Leiden clustering is performed at a resolution of 0.2, but this
 # can be adjusted with the `resolution` parameter.

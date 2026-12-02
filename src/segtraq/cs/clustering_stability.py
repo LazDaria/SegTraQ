@@ -22,6 +22,7 @@ def connectedness(
     tables_gene_key: str | None = None,
     resolution: float | list[float] = 0.2,
     use_weights: bool = False,
+    min_cluster_size: int = 10,
     tables_key: str = "table",
     key_prefix: str = "leiden_subset",
     random_state: int = 42,
@@ -40,6 +41,14 @@ def connectedness(
     and report the best (highest) one.
     If a cell_type_key is provided, compute the connectedness for that clustering only.
 
+    Connectedness measures how many of a cell's neighbors in the kNN graph share its
+    label. The per-cell values are averaged per cluster, and the per-cluster means
+    are averaged with equal weight, so that one dominant cluster cannot dominate the
+    score. Clusters smaller than `min_cluster_size` are left out of this average. The
+    result is corrected for chance: 1 means every neighbor shares the cell's label,
+    about 0 means no better than randomly assigned labels, and negative values mean
+    worse than random.
+
     Parameters
     ----------
     sdata : sd.SpatialData
@@ -52,6 +61,9 @@ def connectedness(
     use_weights: bool
         Use edge weights to evaluate connectedness. If false, fraction of
         equal neighbors is used.
+    min_cluster_size : int, optional
+        Clusters (or cell types) with fewer cells than this are not included in the
+        average, by default 10. Their cells still count as neighbors of other cells.
     tables_key : str, optional
         The key in sdata.tables where the relevant AnnData is stored, by default "table".
     key_prefix : str, optional
@@ -88,7 +100,8 @@ def connectedness(
     Returns
     -------
     float
-        The best (highest) cluster connectedness across resolutions.
+        The best (highest) chance-corrected cluster connectedness across resolutions.
+        NaN if fewer than two clusters have at least `min_cluster_size` cells.
     """
     adata = _prepare_cs_adata(
         sdata,
@@ -117,6 +130,7 @@ def connectedness(
                     adata.obsp[CONNECTIVITIES_KEY],
                     labels,
                     use_weights=use_weights,
+                    min_cluster_size=min_cluster_size,
                 )
             )
             if inplace:
@@ -148,6 +162,7 @@ def connectedness(
                 adata.obsp[CONNECTIVITIES_KEY],
                 labels,
                 use_weights=use_weights,
+                min_cluster_size=min_cluster_size,
             )
             if np.isnan(best_distance) or distance_val > best_distance:
                 best_distance = float(distance_val)

@@ -1,3 +1,5 @@
+import warnings
+
 import anndata as ad
 import numpy as np
 import pandas as pd
@@ -302,9 +304,28 @@ def run_leiden_clustering_on_random_subset(
     return key_added, labels.values
 
 
-def _connectedness(connectivities: sp.spmatrix, labels: np.ndarray, use_weights: bool = False) -> float:
+def _connectedness(
+    connectivities: sp.spmatrix,
+    labels: np.ndarray,
+    use_weights: bool = False,
+    min_cluster_size: int = 10,
+) -> float:
     """
     Compute how well connected a clustering is in a kNN graph.
+
+    For every labeled cell, the fraction of its labeled neighbors that share its
+    label is computed (weighted by edge weight if `use_weights=True`). These
+    per-cell values are averaged per cluster, and the per-cluster means are
+    averaged with equal weight, so that large clusters do not dominate the score.
+    Clusters with fewer than `min_cluster_size` cells are left out of this average.
+
+    The mean of per-cluster means is then corrected for chance. If labels were
+    assigned at random, a cell in cluster k would be expected to score
+    ``(n_k - 1) / (n - 1)``, where ``n_k`` is the size of cluster k and ``n`` the
+    number of labeled cells. With ``E`` the mean of these expected values over the
+    kept clusters, the score is ``(observed - E) / (1 - E)``. It is 1 when every
+    neighbor shares the cell's label, about 0 for random labels, and negative
+    when cells are less connected to their own cluster than expected by chance.
 
     Parameters
     ----------
@@ -316,11 +337,15 @@ def _connectedness(connectivities: sp.spmatrix, labels: np.ndarray, use_weights:
     use_weights: bool
         Use edge weights to evaluate connectedness. If false, fraction of
         equal neighbors is used.
+    min_cluster_size : int, default=10
+        Clusters with fewer cells than this are not included in the average.
+        Their cells still count as neighbors of other cells.
 
     Returns
     -------
     float
-        Mean cluster connectedness in [0, 1].
+        Chance-corrected mean cluster connectedness, at most 1. NaN if fewer than
+        two clusters have at least `min_cluster_size` cells.
     """
 
     if not sp.issparse(connectivities):
@@ -329,9 +354,12 @@ def _connectedness(connectivities: sp.spmatrix, labels: np.ndarray, use_weights:
     if connectivities.shape[0] != len(labels):
         raise ValueError("connectivities and labels must have compatible shapes")
 
+    if isinstance(min_cluster_size, bool) or not isinstance(min_cluster_size, int | np.integer) or min_cluster_size < 1:
+        raise ValueError(f"min_cluster_size must be a positive integer, got {min_cluster_size!r}")
+
     G = connectivities.tocsr()
 
-    labels = np.asarray(labels)
+    labels = np.asarray(labels, dtype=object)
     # Define which cells are labeled (non-missing)
     # to avoid false negatives in comparison below
     labeled_mask = ~pd.isna(labels)
@@ -370,4 +398,28 @@ def _connectedness(connectivities: sp.spmatrix, labels: np.ndarray, use_weights:
         else:
             per_cell[i] = float(np.mean(same))
 
-    return np.nanmean(per_cell)
+    cluster_sizes = pd.Series(labels[labeled_mask]).value_counts()
+    kept = cluster_sizes[cluster_sizes >= min_cluster_size]
+    if len(kept) < 2:
+        warnings.warn(
+            f"Fewer than two clusters have at least {min_cluster_size} cells. Connectedness is set to NaN.",
+            stacklevel=2,
+        )
+        return float("nan")
+
+    scored = ~np.isnan(per_cell)
+    per_cluster = pd.Series(per_cell[scored]).groupby(labels[scored]).mean().reindex(kept.index)
+    if per_cluster.isna().any():
+        kept = kept[per_cluster.notna()]
+        per_cluster = per_cluster.dropna()
+        if len(kept) < 2:
+            warnings.warn(
+                "Fewer than two clusters have cells with labeled neighbors. Connectedness is set to NaN.",
+                stacklevel=2,
+            )
+            return float("nan")
+
+    n_labeled = int(labeled_mask.sum())
+    expected = float(((kept - 1) / (n_labeled - 1)).mean())
+    observed = float(per_cluster.mean())
+    return (observed - expected) / (1 - expected)
