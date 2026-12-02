@@ -23,9 +23,8 @@ if TYPE_CHECKING:
     import anndata as ad
     import spatialdata as sd
 
-# TODO: Zenodo records
-TUTORIAL_DATA_URL = "https://zenodo.org/records/TODO/files/"  # SegTraQ tutorial data
-ANALYSIS_DATA_URL = "https://zenodo.org/records/TODO/files/"  # segtraq_analysis: SegTraQ-annotated objects
+TUTORIAL_DATA_URL = "https://zenodo.org/records/24757300/files/"  # SegTraQ tutorial data
+ANALYSIS_DATA_URL = TUTORIAL_DATA_URL  # SegTraQ-annotated CosMx objects, in the same record
 
 COSMX_ARCHIVE = "segtraq_multisample_cosmx_tma1.zip"
 
@@ -33,6 +32,9 @@ _REGISTRY = {
     "xenium_breast_crop.zarr.zip": "sha256:d9bddc18fdd00da89cfaf3108c059af899a95bd08cfc03be9929bbfe07cf0f51",
     "proseg_breast_crop.zarr.zip": "sha256:013d0378d4657836394cdb02b7393b90c3d33da849aebb5605d581ab284a4be7",
     "proseg_breast_crop_raw.zarr.zip": "sha256:f703d06ef2bf58b8be3c1eca1653d5e340ceca8ecfebb5362aebcabc78e241fb",
+    "proseg_breast_crop_cell-polygons-layers.geojson.gz": (
+        "sha256:393952f6047f4357b506bbd8ac9823e1ed0a95b12ba173561fc55360218554fd"
+    ),
     "visium_hd_ovarian_crop.zarr.zip": "sha256:b89a0d243289b5d1044afdad862a62c2bf98f25ca7f62e63f979c8e8cd63de11",
     "visium_hd_ovarian_crop_raw.zarr.zip": "sha256:49aa38693f2080d6cda49d0e98a7cfb8ddf5bbebfdf672531c3bc9bb2cb8951a",
     "cosmx_lung_fov11.zarr.zip": "sha256:4bcf7d2c04b8faf6de1592eb1fc14b6ed2afff272d91bb656daaf704d9edf6d8",
@@ -143,6 +145,21 @@ def proseg_breast(raw: bool = False) -> sd.SpatialData:
     SpatialData
     """
     return _read_zarr("proseg_breast_crop_raw.zarr.zip" if raw else "proseg_breast_crop.zarr.zip")
+
+
+def proseg_breast_cell_layers() -> Path:
+    """
+    Proseg cell boundaries per z layer for the cells of :func:`proseg_breast` (``raw=True``).
+
+    The file is a crop of what Proseg writes with ``--output-cell-polygon-layers``: gzipped GeoJSON with
+    one polygon per cell and z layer (properties ``cell`` and ``layer``), in µm.
+
+    Returns
+    -------
+    Path
+        Local path of the file.
+    """
+    return fetch("proseg_breast_crop_cell-polygons-layers.geojson.gz")
 
 
 def visium_hd_ovarian(raw: bool = False) -> sd.SpatialData:

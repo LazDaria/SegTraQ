@@ -15,7 +15,9 @@ made larger so that they are representative of the sample but still quick to ana
 """
 
 import argparse
+import gzip
 import hashlib
+import json
 import shutil
 import zipfile
 from pathlib import Path
@@ -102,6 +104,19 @@ def proseg(data, out):
     write(crop(harmonised, centre, size, "global"), out / "proseg_breast_crop.zarr")
 
 
+def proseg_layers(data, out):
+    """Proseg cell boundaries per z layer (`--output-cell-polygon-layers`) of the cells in the raw
+    Proseg crop, as gzipped GeoJSON like the Proseg output."""
+    base = data / "04_segmentation_method_comparison/segmentation_results/proseg"
+    cells = set(sd.read_zarr(out / "proseg_breast_crop_raw.zarr").tables["table"].obs["cell"].astype(int))
+    with gzip.open(base / "breast_breast_B2_B2_cell-polygons-layers.geojson.gz", "rt") as handle:
+        layers = json.load(handle)
+    layers["features"] = [f for f in layers["features"] if int(f["properties"]["cell"]) in cells]
+    with gzip.open(out / "proseg_breast_crop_cell-polygons-layers.geojson.gz", "wt") as handle:
+        json.dump(layers, handle)
+    print(f"{len(layers['features'])} layer polygons of {len(cells)} cells")
+
+
 def visium(data, out):
     """Visium HD cells with transcripts from bins_to_transcripts, as used for SegTraQ in chapter 5."""
     src = data / f"05_sequencing_based/{VISIUM_DATASET}/sdata/visium_eval.zarr"
@@ -186,7 +201,7 @@ def package(data, out):
             for f in sorted(zarr.rglob("*")):
                 zf.write(f, f.relative_to(out))
         files.append(target)
-    for h5ad in sorted(out.glob("*.h5ad")):
+    for h5ad in sorted([*out.glob("*.h5ad"), *out.glob("*.geojson.gz")]):
         shutil.copy2(h5ad, upload / h5ad.name)
         files.append(upload / h5ad.name)
     lines = [f"{f.name} sha256:{sha256(f)}" for f in files]
@@ -194,7 +209,7 @@ def package(data, out):
     print("\n".join(lines))
 
 
-STEPS = {f.__name__: f for f in (xenium, proseg, visium, visium_raw, cosmx, references, package)}
+STEPS = {f.__name__: f for f in (xenium, proseg, proseg_layers, visium, visium_raw, cosmx, references, package)}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

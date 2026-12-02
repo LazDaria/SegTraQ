@@ -14,26 +14,32 @@
 
 # %% [markdown]
 # # Loading data
-#
-# SegTraQ works on [SpatialData](https://spatialdata.scverse.org) objects. It needs:
-#
+# 
+# SegTraQ works on [SpatialData](https://spatialdata.scverse.org) objects. This tutorial shows how to
+# get the output of different technologies and segmentation methods into SpatialData objects:
+# Xenium, Proseg and Visium HD.
+# 
+# For each of them, we show the code that reads the original output. The original outputs are large,
+# so we do not run this code here. Instead, we load small crops that we prepared with the shown code
+# (`segtraq.datasets`).
+# 
+# ## What SegTraQ needs
+# 
+# Every SpatialData object needs:
+# 
 # - **transcripts** (points) with their positions, genes and assigned cell IDs,
 # - **cell boundaries** (shapes),
 # - a **cell x gene table**.
-#
-# Some metrics also use **nucleus boundaries**, **z positions** of the transcripts or a **DAPI
-# image**. Without them, these metrics are skipped:
-#
-# - without **nucleus boundaries**: the nucleus-dependent region similarity metrics (nucleus-cell
-#   matching, nucleus-cell and nucleus-cytoplasm similarity) and the transcripts in compartments
-#   (point statistics),
-# - without **z positions**: the volume module,
-# - without a **DAPI image**: nothing. The image is only needed to segment nuclei with
-#   `segtraq.cellpose` when nucleus boundaries are missing.
-#
-# This tutorial loads three datasets in their default form: Xenium, Proseg and Visium HD. The
-# [extended tutorial](io_extended.ipynb) explains how to make objects of different methods
-# comparable.
+# 
+# Some metrics need more. Without these elements, the metrics are skipped:
+# 
+# - without **nucleus boundaries**: the matching of nuclei and cells (IoU, nucleus fraction, number
+#   of nuclei per cell), the nucleus-cell and nucleus-cytoplasm similarity (region similarity) and
+#   the transcripts in compartments (point statistics),
+# - without **z positions of the transcripts**: the volume module.
+# 
+# No metric uses an image. If an image is available (for example DAPI or H&E), it can be used to
+# segment nuclei with `segtraq.cellpose` when nucleus boundaries are missing, and for visualization.
 
 # %%
 import warnings
@@ -44,17 +50,16 @@ warnings.filterwarnings("ignore")
 
 # %% [markdown]
 # ## Xenium
-#
+# 
 # A Xenium output folder is read with [spatialdata-io](https://spatialdata.scverse.org/projects/io):
-#
+# 
 # ```python
 # import spatialdata_io
-#
+# 
 # sdata = spatialdata_io.xenium("path/to/xenium_output")
 # ```
-#
-# Here we download a crop of a Xenium human breast cancer sample instead. (Its GEO deposit lacks
-# some files that `spatialdata_io.xenium` needs, so we built the object with our own reader.)
+# 
+# Here we load a crop of the SpatialData object that this code returns for a Xenium human breast cancer sample. We read the full output folder with `spatialdata_io.xenium` as shown above and then cut out a small region, so the crop has the same elements and column names as the full object:
 
 # %%
 xenium = segtraq.datasets.xenium_breast()
@@ -62,13 +67,24 @@ xenium
 
 # %% [markdown]
 # The object contains everything SegTraQ uses: transcripts with quality values and z positions, cell
-# and nucleus boundaries, the cell x gene table and the DAPI image (`morphology_focus`). Its element
-# and column names are the SegTraQ defaults.
-#
+# and nucleus boundaries, and the cell x gene table. It also contains the DAPI image
+# (`morphology_focus`). Its element and column names are the SegTraQ defaults, so no names have to be
+# passed when initializign SegTraQ with `segtraq.SegTraQ()`. 
+# The [quickstart](quickstart.ipynb) and the module tutorials run SegTraQ on this
+# object.
+# 
 # ## Proseg
-#
-# [Proseg](https://github.com/dcjones/proseg) writes a SpatialData object directly
-# (`--output-spatialdata`). We load a crop of Proseg run on the same Xenium sample:
+# 
+# We ran [Proseg](https://github.com/dcjones/proseg) on the same Xenium sample.
+# Proseg writes a SpatialData object directly. This object is read with spatialdata:
+# 
+# ```python
+# import spatialdata as sd
+# 
+# sdata = sd.read_zarr("path/to/proseg_output.zarr")
+# ```
+# 
+# Here we load a crop of that SpatialData object:
 
 # %%
 proseg = segtraq.datasets.proseg_breast(raw=True)
@@ -79,23 +95,47 @@ proseg.points["transcripts"].head()
 
 # %% [markdown]
 # Proseg uses its own column names: cell IDs are in `assignment` and genes in `gene`. Transcripts
-# outside cells have a missing cell ID. The object has no image and no nucleus boundaries, so the
-# nucleus-dependent metrics would be skipped. The [segmentation comparison](segmentation_comparison.ipynb)
-# shows how to pass these names to SegTraQ.
-#
-# Note that Proseg moves transcripts towards the cells they are assigned to: `x`, `y` and `z` are
-# the moved positions, `observed_x`, `observed_y` and `observed_z` the measured ones. Proseg also
-# leaves out some transcripts. To compare Proseg with other methods, use the measured positions and
-# all transcripts, as shown in the [extended tutorial](io_extended.ipynb).
-#
+# outside cells have a missing cell ID. The object has no nucleus boundaries, so the
+# nucleus-based metrics would be skipped. The [clustering stability module](clustering_stability.ipynb)
+# runs SegTraQ on this object and shows which names to pass.
+# 
+# ### Cell boundaries per z layer
+# 
+# Proseg segments cells in several z layers. It writes the boundaries per layer to a separate file
+# when it is run with `--output-cell-polygon-layers`. Only one SegTraQ metric uses them: the
+# heterotypic overlap of the [volume module](volume.ipynb), which measures how much a cell overlaps
+# with cells of another type in other z layers. 
+# 
+# Here we show how to load the boundaries of each layer as a separate element, `cell_boundaries_z0`,
+# `cell_boundaries_z1`, etc. on our crop. If these boundaries are not in the SpatialData object, the 
+# heterotypic overlap fraction will be skipped. 
+
+# %%
+import gzip
+import json
+
+import geopandas as gpd
+from spatialdata.models import ShapesModel
+from spatialdata.transformations import get_transformation, set_transformation
+
+with gzip.open(segtraq.datasets.proseg_breast_cell_layers(), "rt") as f:  # replace with your path/to/cell-polygons-layers.geojson.gz
+    layers = gpd.GeoDataFrame.from_features(json.load(f)["features"])
+
+for layer, polygons in layers.groupby("layer"):
+    shapes = ShapesModel.parse(polygons.set_index("cell")[["geometry"]])
+    set_transformation(shapes, get_transformation(proseg.shapes["cell_boundaries"], get_all=True), set_all=True)
+    proseg.shapes[f"cell_boundaries_z{layer}"] = shapes
+proseg
+
+# %% [markdown]
 # ## Visium HD
-#
+#  
 # Visium HD measures counts in 2 µm bins. Space Ranger also segments cells and assigns bins to them.
 # spatialdata-io reads the bins and the cells:
-#
+# 
 # ```python
 # import spatialdata_io
-#
+#  
 # sdata = spatialdata_io.visium_hd(
 #     "path/to/spaceranger_output",
 #     bin_size=2,
@@ -103,15 +143,15 @@ proseg.points["transcripts"].head()
 #     filtered_counts_file=False,  # all bins, not only those under the tissue
 # )
 # ```
-#
-# We download a crop of a Visium HD human ovarian cancer sample, read this way:
+# 
+# Here we load a crop of that SpatialData object:
 
 # %%
 visium = segtraq.datasets.visium_hd_ovarian(raw=True)
 visium
 
 # %% [markdown]
-# There are no transcripts yet, only counts per bin (table `square_002um`).
+# The object has no transcripts yet, only counts per bin (table `square_002um`).
 # `segtraq.bins_to_transcripts` creates one transcript per count, placed at the centre of its bin. A
 # transcript is assigned to the cell whose boundary contains the bin centre.
 
@@ -130,16 +170,19 @@ visium = segtraq.bins_to_transcripts(
 visium.points["transcripts"].head()
 
 # %% [markdown]
-# Visium HD has no z positions and no quality values, so the volume module would be skipped. The
-# [Visium HD tutorial](visium_hd.ipynb) shows how to run SegTraQ on this object.
-#
-# ## Save the objects
-#
-# To keep a converted object, write it to disk and read it again later:
-#
-# ```python
-# import spatialdata as sd
-#
-# visium.write("visium_hd_ovarian_crop.zarr")
-# sdata = sd.read_zarr("visium_hd_ovarian_crop.zarr")
-# ```
+# Visium HD has no z positions, so the volume module is skipped. It also has no quality values, so
+# SegTraQ's quality filter has to be switched off. The [Visium HD tutorial](visium_hd.ipynb) runs
+# SegTraQ on this object and shows how.
+# 
+# ## Segmentation methods change the data
+# 
+# Many segmentation methods do not only assign transcripts to cells, they also change the input
+# data. For example, Proseg moves each transcript towards the cell it assigns it to (`x`, `y` and `z`
+# are the moved positions, `observed_x`, `observed_y` and `observed_z` the measured ones) and leaves
+# out low-quality transcripts. When several methods are compared, such changes can affect the metrics:
+# a method that starts from fewer transcripts has, for example, fewer unassigned transcripts. The
+# module tutorials use the Proseg object as it is and point out where this matters. The
+# [appendix](harmonising_methods.ipynb) shows how to undo these changes, so that the objects of all
+# methods contain the same transcripts at the same positions.
+
+

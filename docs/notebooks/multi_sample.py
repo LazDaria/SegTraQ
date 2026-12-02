@@ -15,8 +15,8 @@
 # %% [markdown]
 # # Finding low-quality samples
 #
-# Large studies contain many samples, and some of them may be of poor quality. SegTraQ
-# summarises each sample with a few numbers, so that samples can be compared side by side.
+# Large studies contain many samples, and some of them may be of poor segmentation quality. SegTraQ
+# summarises each sample with quality metrics, so that samples can be compared side by side.
 #
 # We use a CosMx tissue microarray of lung adenocarcinoma (GEO GSM9046088): 18 cores imaged as
 # 36 fields of view (FOVs). Each FOV is one SpatialData object.
@@ -25,8 +25,9 @@
 #
 # 1. Run SegTraQ on one FOV. This is what you would do for each of your samples.
 # 2. Compare all 36 FOVs. Here we download the objects with all SegTraQ metrics already computed.
-#    We first remove FOVs with too few transcripts per cell, and then rank the remaining FOVs by
-#    how unusual their metrics are.
+#    This happens in two steps. We first use a baseline metric (the number of transcripts per cell)
+#    to remove FOVs with too low coverage. We then use the expression purity metrics to rank the
+#    remaining FOVs and to find those whose cells contain transcripts of other cells.
 #
 # This analysis is described in the SegTraQ manuscript (Fig. 3).
 
@@ -40,7 +41,7 @@ import pandas as pd
 import segtraq
 
 warnings.filterwarnings("ignore")
-segtraq.settings.n_jobs = 8  # number of CPU cores
+segtraq.settings.n_jobs = 1  # number of CPU cores
 
 # %% [markdown]
 # ## 1. Run SegTraQ on one FOV
@@ -123,31 +124,29 @@ print(f"{len(fovs)} FOVs")
 
 # %% [markdown]
 # We summarise each FOV with one number per metric. Sample-level metrics come from `uns`. For
-# per-cell metrics we take the median (or the mean) over cells.
-
+# per-cell metrics we take the median or the mean over cells.
 
 # %%
-def summarize(sdata, p_threshold=0.05):
+UNS_METRICS = [
+    "num_cells",
+    "num_transcripts",
+    "perc_unassigned_transcripts",
+    "mean_ari_leiden",
+    "mean_purity_leiden",
+    "silhouette_score_transferred_cell_type",
+    "connectedness_transferred_cell_type",
+]
+MEDIAN_METRICS = ["transcript_count", "gene_count", "marker_balanced_accuracy", "rctd_contamination"]
+MEAN_METRICS = ["contamination_strength", "border_admixture_score", "similarity_top_bottom"]
+
+
+def summarize(sdata):
     obs, uns = sdata.tables["table"].obs, sdata.tables["table"].uns
-    row = {
-        k: float(np.asarray(uns[k])) if k in uns else np.nan
-        for k in [
-            "num_cells",
-            "num_transcripts",
-            "perc_unassigned_transcripts",
-            "mean_ari_leiden",
-            "mean_purity_leiden",
-            "silhouette_score_transferred_cell_type",
-            "connectedness_transferred_cell_type",
-        ]
-    }
-    for k in ["transcript_count", "gene_count", "marker_balanced_accuracy", "rctd_contamination"]:
+    row = {k: float(np.asarray(uns[k])) if k in uns else np.nan for k in UNS_METRICS}
+    for k in MEDIAN_METRICS:
         row[f"{k}_med"] = obs[k].median() if k in obs else np.nan  # missing if the module was skipped
-    row["contamination_strength_mean"] = obs["contamination_strength"].mean()
-    # border admixture: mean over cells, counting non-significant or negative scores as 0
-    p, score = obs["border_admixture_p_value"], obs["border_admixture_score"]
-    valid = p.notna() & score.notna()
-    row["border_admixture_sig_mean"] = np.where((p < p_threshold) & (score > 0), score, 0)[valid].mean()
+    for k in MEAN_METRICS:
+        row[f"{k}_mean"] = obs[k].mean() if k in obs else np.nan
     return row
 
 
@@ -155,10 +154,11 @@ metrics = pd.DataFrame({fov: summarize(s) for fov, s in fovs.items()}).T
 metrics.round(2).head()
 
 # %% [markdown]
-# ### Remove FOVs with too few transcripts per cell
+# ### Step 1: remove FOVs with low coverage
 #
-# Cells with few transcripts make most metrics unreliable. We remove FOVs with a median below 100
-# transcripts per cell. The plot shows, for each FOV, the fraction of cells (y) with at most a given
+# Cells with few transcripts make most metrics unreliable. We therefore first look at a baseline
+# metric, the number of transcripts per cell, and remove FOVs with a median below 100 transcripts per
+# cell. The plot shows, for each FOV, the fraction of cells (y) with at most a given
 # number of transcripts (x). Removed FOVs are shown in red.
 
 # %%
@@ -179,9 +179,16 @@ plt.show()
 print("removed FOVs:", low_coverage)
 
 # %% [markdown]
-# ### Rank the remaining FOVs
+# ### Step 2: find contaminated FOVs with the expression purity metrics
 #
-# `segtraq.sample_anomaly_scores` compares each FOV with the median of all FOVs:
+# In the remaining FOVs, we look for cells that contain transcripts of other cells. For this we
+# only use the expression purity metrics: border admixture and contamination strength (point
+# statistics), top-bottom similarity (volume), RCTD contamination and marker balanced accuracy
+# (supervised), and the clustering metrics (ARI, purity, silhouette score and connectedness). The
+# baseline metrics, such as the number of cells or the percentage of unassigned transcripts, are
+# not used here: they mainly describe the coverage, which we already checked in step 1.
+#
+# `segtraq.pl.sample_anomaly_scores` compares each FOV with the median of all FOVs:
 #
 # - Each metric becomes a robust z-score. It is multiplied by the direction of the metric, so that
 #   positive values are always better than the median.
@@ -195,12 +202,8 @@ print("removed FOVs:", low_coverage)
 
 # %%
 DIRECTIONS = {
-    "num_cells": +1,
-    "num_transcripts": +1,
-    "transcript_count_med": +1,
-    "gene_count_med": +1,
-    "perc_unassigned_transcripts": -1,
-    "border_admixture_sig_mean": -1,
+    "border_admixture_score_mean": -1,
+    "similarity_top_bottom_mean": +1,
     "contamination_strength_mean": -1,
     "rctd_contamination_med": -1,
     "marker_balanced_accuracy_med": +1,
@@ -210,37 +213,28 @@ DIRECTIONS = {
     "connectedness_transferred_cell_type": +1,
 }
 
+# %% [markdown]
+# The function returns the z-scores, the anomaly scores and a figure: a heatmap of the z-scores of
+# each FOV (columns), sorted by the anomaly score (bars). Pink means worse than the median, green
+# better.
+
+# %%
 kept = metrics.drop(index=low_coverage)
-z, anomaly = segtraq.sample_anomaly_scores(kept, DIRECTIONS)
+z, anomaly, fig = segtraq.pl.sample_anomaly_scores(kept, DIRECTIONS, sample_label="FOV")
 anomaly.sort_values(ascending=False).head().round(3)
 
 # %% [markdown]
-# The heatmap shows the z-scores of each FOV (columns), sorted by the anomaly score (bars). Pink
-# means worse than the median, green better.
-
-# %%
-order = anomaly.sort_values(ascending=False).index
-fig, (ax_bar, ax_heat) = plt.subplots(
-    2, 1, figsize=(9, 4.5), sharex=True, gridspec_kw={"height_ratios": [1, 4], "hspace": 0.05}
-)
-ax_bar.bar(range(len(order)), anomaly[order], color="#99a3b5")
-ax_bar.set_ylabel("Anomaly\nscore")
-ax_bar.spines[["top", "right"]].set_visible(False)
-im = ax_heat.imshow(z.loc[order].T.to_numpy(float), aspect="auto", cmap="PiYG", vmin=-2.5, vmax=2.5)
-ax_heat.set_xticks(range(len(order)), order)
-ax_heat.set_yticks(range(len(DIRECTIONS)), list(DIRECTIONS))
-ax_heat.set_xlabel("FOV")
-fig.colorbar(im, ax=[ax_bar, ax_heat], shrink=0.6, label="z-score (+ = better)")
-plt.show()
-
-# %% [markdown]
-# The ranking is the same as in the manuscript (Fig. 3d):
+# The four FOVs with the highest scores (16, 44, 43 and 5) are the same as in the manuscript
+# (Fig. 3d):
 #
-# - FOV 16 has the highest score. It has few transcripts and genes per cell, just above the
-#   threshold, and its cell types form poorly connected clusters (cluster connectedness).
-# - FOVs 43 and 44 follow. Their clusters are less stable (ARI, purity), and in FOV 43 cells
-#   contain more transcripts of other cell types (contamination strength).
-# - FOV 5 has many unassigned transcripts.
-# - FOVs 26 and 11 have the lowest scores. Their metrics are close to the median.
+# - FOV 16 has the highest score. The top and bottom of its cells differ most (top-bottom
+#   similarity), its cell types form poorly connected clusters (connectedness), and it scores
+#   poorly on RCTD contamination and marker balanced accuracy.
+# - FOVs 44 and 43 follow. Their clusters are less stable (ARI, purity), and their marker balanced
+#   accuracy is lower. In FOV 43, cells also contain more transcripts of other cell types
+#   (contamination strength).
+# - In FOV 5, cells contain more transcripts of other cell types at their borders (border admixture)
+#   and overall (contamination strength).
+# - FOVs 26, 25 and 12 have the lowest scores. Their metrics are close to or better than the median.
 #
 # These FOVs are worth a closer look before they are used in downstream analyses.

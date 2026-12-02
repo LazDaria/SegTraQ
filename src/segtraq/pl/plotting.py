@@ -10,8 +10,10 @@ import pandas as pd
 import seaborn as sns
 import spatialdata as sd
 from matplotlib.patches import Patch
+from matplotlib.ticker import MaxNLocator
 from scipy.ndimage import uniform_filter1d
 
+from ..utils import _sample_anomaly_scores
 from .utils import (
     build_celltype_composition_df,
     build_obs_box_df,
@@ -90,7 +92,7 @@ def celltype_proportions(
 
     if save is not None:
         output_path = Path(save)
-        output_path.mkdir(parents=True, exist_ok=True)
+        output_path.parent.mkdir(parents=True, exist_ok=True)  # create the folder of the file, not the file path
         fig.savefig(output_path, dpi=300, bbox_inches="tight")
     else:
         plt.show()
@@ -212,7 +214,7 @@ def umap(
 
     if save is not None:
         output_path = Path(save)
-        output_path.mkdir(parents=True, exist_ok=True)
+        output_path.parent.mkdir(parents=True, exist_ok=True)  # create the folder of the file, not the file path
         fig.savefig(output_path, dpi=300, bbox_inches="tight")
     else:
         plt.show()
@@ -297,7 +299,7 @@ def boxplot_combined(
 
     if save is not None:
         output_path = Path(save)
-        output_path.mkdir(parents=True, exist_ok=True)
+        output_path.parent.mkdir(parents=True, exist_ok=True)  # create the folder of the file, not the file path
         fig.savefig(output_path, dpi=300, bbox_inches="tight")
     else:
         plt.show()
@@ -407,13 +409,347 @@ def boxplot(
 
     if save is not None:
         output_path = Path(save)
-        output_path.mkdir(parents=True, exist_ok=True)
+        output_path.parent.mkdir(parents=True, exist_ok=True)  # create the folder of the file, not the file path
         fig.savefig(output_path, dpi=300, bbox_inches="tight")
     else:
         plt.show()
 
     # return the dataframe for convenience
     return box_df
+
+
+def contamination_matrix(
+    segtraq_obj,
+    table_key: str = "table",
+    min_evaluable_cells: int = 10,
+    sizes: tuple[float, float] = (5, 150),
+    cmap: str = "viridis",
+    vmax: float | None = None,
+    title: str | None = None,
+    ax: plt.Axes | None = None,
+    save: str | None = None,
+) -> pd.DataFrame:
+    """
+    Bubble plot of the contamination strength between cell types.
+
+    Each bubble is a source-target pair of cell types. The colour shows the mean contamination
+    strength of target cells by the source cell type, and the size the number of target cells
+    for which this contamination could be evaluated. Pairs with fewer than `min_evaluable_cells`
+    evaluable target cells, or without a value, are not shown.
+
+    Requires the matrices `contamination_strength_matrix` and `contamination_evaluable_cells_matrix`
+    in `uns`, which `contamination_strength` (or `run_supervised`) stores.
+
+    Parameters
+    ----------
+    segtraq_obj : SegTraQ or SpatialData
+        SegTraQ object (or SpatialData object) on which `contamination_strength` was run.
+    table_key : str, optional
+        The key of the table in `sdata.tables`, by default "table".
+    min_evaluable_cells : int, optional
+        Pairs with fewer evaluable target cells are not shown, by default 10.
+    sizes : tuple of float, optional
+        Bubble area (in points^2) for the smallest and the largest number of evaluable cells,
+        by default (5, 150).
+    cmap : str, optional
+        Colour map of the contamination strength, by default "viridis".
+    vmax : float or None, optional
+        Upper limit of the colour scale. If None, the largest shown value is used.
+    title : str or None, optional
+        Title of the plot.
+    ax : matplotlib.axes.Axes or None, optional
+        Axes to draw on. If None, a new figure is created and shown (or saved).
+    save : str or None, optional
+        If provided, the path of the file to save the figure to. If None and `ax` is None, the
+        plot is shown.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per shown pair with the columns `source`, `target`, `contamination_strength` and
+        `evaluable_cells`.
+    """
+    sdata = segtraq_obj.sdata if hasattr(segtraq_obj, "sdata") else segtraq_obj
+    uns = sdata.tables[table_key].uns
+    missing = [k for k in ("contamination_strength_matrix", "contamination_evaluable_cells_matrix") if k not in uns]
+    if missing:
+        raise ValueError(f"{missing} not found in `uns`. Run `contamination_strength` (or `run_supervised`) first.")
+
+    strength = pd.DataFrame(uns["contamination_strength_matrix"])
+    n_eval = pd.DataFrame(uns["contamination_evaluable_cells_matrix"]).reindex(
+        index=strength.index, columns=strength.columns
+    )
+    sources, targets = list(strength.index), list(strength.columns)
+
+    df = pd.DataFrame(
+        {
+            "source": np.repeat(sources, len(targets)),
+            "target": np.tile(targets, len(sources)),
+            "contamination_strength": strength.to_numpy(float).ravel(),
+            "evaluable_cells": n_eval.to_numpy(float).ravel(),
+        }
+    )
+    df = df[(df["evaluable_cells"] >= min_evaluable_cells) & df["contamination_strength"].notna()]
+    df = df.reset_index(drop=True)
+    if df.empty:
+        warnings.warn(f"No source-target pair has at least {min_evaluable_cells} evaluable target cells.", stacklevel=2)
+
+    own_figure = ax is None
+    if own_figure:
+        fig, ax = plt.subplots(figsize=(0.35 * len(targets) + 3.5, 0.35 * len(sources) + 1.5))
+    else:
+        fig = ax.figure
+
+    color_norm = plt.Normalize(0, vmax if vmax is not None else (df["contamination_strength"].max() if len(df) else 1))
+    n_min = df["evaluable_cells"].min() if len(df) else 0
+    n_max = df["evaluable_cells"].max() if len(df) else 1
+
+    def area(n):
+        frac = (np.asarray(n, float) - n_min) / (n_max - n_min) if n_max > n_min else np.ones_like(n, float)
+        return sizes[0] + frac * (sizes[1] - sizes[0])
+
+    x = df["target"].map({t: i for i, t in enumerate(targets)})
+    y = df["source"].map({s: i for i, s in enumerate(sources)})
+    points = ax.scatter(
+        x,
+        y,
+        s=area(df["evaluable_cells"]),
+        c=df["contamination_strength"],
+        cmap=cmap,
+        norm=color_norm,
+        edgecolors="black",
+        linewidths=0.4,
+    )
+
+    # keep the full grid of cell types, sources from top to bottom
+    ax.set_xticks(range(len(targets)), targets, rotation=90)
+    ax.set_yticks(range(len(sources)), sources)
+    ax.set_xlim(-0.5, len(targets) - 0.5)
+    ax.set_ylim(len(sources) - 0.5, -0.5)
+    ax.set_xlabel("Target cell type")
+    ax.set_ylabel("Source cell type")
+    if title is not None:
+        ax.set_title(title)
+
+    fig.colorbar(points, ax=ax, label="Contamination strength", shrink=0.6, anchor=(0, 1))
+
+    # legend for the bubble sizes
+    if len(df):
+        levels = MaxNLocator(3, integer=True).tick_values(n_min, n_max)
+        levels = np.unique(np.r_[n_min, levels[(levels > n_min) & (levels <= n_max)]])
+        handles = [
+            plt.scatter([], [], s=area(v), c="white", edgecolors="black", linewidths=0.4, label=f"{v:g}")
+            for v in levels
+        ]
+        ax.legend(
+            handles=handles,
+            title="Evaluable cells",
+            loc="lower left",
+            bbox_to_anchor=(1.02, 0),
+            frameon=False,
+            labelspacing=1.0,
+        )
+
+    if save is not None:
+        fig.savefig(save, dpi=300, bbox_inches="tight")
+    elif own_figure:
+        plt.show()
+
+    return df
+
+
+def metric_by_depth(
+    method_to_segtraq: dict[str, object],
+    metrics: Mapping[str, str] | list[str],
+    directions: Mapping[str, int] | None = None,
+    n_bins: int = 8,
+    min_cells: int = 30,
+    depth_key: str = "transcript_count",
+    table_key: str = "table",
+    save: str | None = None,
+) -> pd.DataFrame:
+    """
+    Compare per-cell metrics between segmentation methods at matched numbers of transcripts per cell.
+
+    Many metrics depend on the number of transcripts per cell, so a method with larger cells can look
+    worse only because its cells contain more transcripts. The cells of all methods are pooled and
+    split into `n_bins` bins with the same number of cells (quantiles of `depth_key`). Within each
+    bin, the mean of each metric is shown per method, with a 95 % confidence interval. The size of
+    each dot shows the percentage of the method's cells in that bin.
+
+    Parameters
+    ----------
+    method_to_segtraq : dict[str, object]
+        A dictionary mapping segmentation method names to SegTraQ objects.
+    metrics : dict of str to str, or list of str
+        Columns of `adata.obs` to plot, optionally mapped to a label for the panel title.
+    directions : dict of str to int or None, optional
+        +1 if higher is better, -1 if lower is better, per metric; shown as an arrow in the title.
+    n_bins : int, optional
+        Number of depth bins (quantiles of the pooled cells), by default 8.
+    min_cells : int, optional
+        Bins in which a method has fewer cells with a value are not shown, by default 30.
+    depth_key : str, optional
+        Column of `adata.obs` with the number of transcripts per cell, by default "transcript_count".
+    table_key : str, optional
+        The key to access the AnnData table in the SegTraQ object, by default "table".
+    save : str or None, optional
+        If provided, the path of the file to save the figure to. If None, the plot is shown.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per method, metric and bin with the columns `method`, `metric`, `bin`,
+        `transcripts_per_cell` (median of the bin), `mean`, `sem`, `n_values` and `percent_of_cells`.
+    """
+    labels = dict(metrics) if isinstance(metrics, Mapping) else {m: m for m in metrics}
+    directions = dict(directions or {})
+    cells = []
+    for method, stq in method_to_segtraq.items():
+        obs = stq.sdata.tables[table_key].obs
+        missing = [k for k in [depth_key, *labels] if k not in obs]
+        if missing:
+            raise KeyError(f"Columns {missing} not found in obs of {method!r}.")
+        cells.append(obs[[depth_key, *labels]].apply(pd.to_numeric, errors="coerce").assign(method=method))
+    cells = pd.concat(cells, ignore_index=True)
+
+    edges = np.unique(np.quantile(cells[depth_key].dropna(), np.linspace(0, 1, n_bins + 1)))
+    cells["bin"] = pd.cut(cells[depth_key], edges, include_lowest=True)
+    bin_centre = cells.groupby("bin", observed=True)[depth_key].median()
+    share = cells.groupby(["method", "bin"], observed=True).size() / cells.groupby("method").size()
+
+    rows = []
+    for column in labels:
+        stats = cells.groupby(["method", "bin"], observed=True)[column].agg(["mean", "sem", "count"]).reset_index()
+        stats = stats[stats["count"] >= min_cells]
+        stats["metric"] = column
+        stats["transcripts_per_cell"] = stats["bin"].map(bin_centre).astype(float)
+        stats["percent_of_cells"] = [
+            100 * share.loc[(m, b)] for m, b in zip(stats["method"], stats["bin"], strict=True)
+        ]
+        rows.append(stats.rename(columns={"count": "n_values"}))
+    result = pd.concat(rows, ignore_index=True)[
+        ["method", "metric", "bin", "transcripts_per_cell", "mean", "sem", "n_values", "percent_of_cells"]
+    ]
+
+    fig, axes = plt.subplots(1, len(labels), figsize=(3.4 * len(labels), 3.2), sharex=True, squeeze=False)
+    colours = {m: plt.get_cmap("tab10")(i % 10) for i, m in enumerate(method_to_segtraq)}
+    dot_area = lambda percent: 8 * np.asarray(percent, float)  # noqa: E731  (area in points^2)
+    for ax, (column, label) in zip(axes[0], labels.items(), strict=True):
+        for method in method_to_segtraq:
+            df = result[(result["metric"] == column) & (result["method"] == method)]
+            x, y, ci = df["transcripts_per_cell"], df["mean"], 1.96 * df["sem"]
+            ax.plot(x, y, color=colours[method], lw=1, label=method)
+            ax.fill_between(x, y - ci, y + ci, color=colours[method], alpha=0.2, lw=0)
+            ax.scatter(x, y, s=dot_area(df["percent_of_cells"]), color=colours[method], zorder=3, lw=0)
+        arrow = {1: " ↑", -1: " ↓"}.get(directions.get(column), "")
+        ax.set(xscale="log", xlabel="Transcripts per cell", title=f"{label}{arrow}")
+        ax.spines[["top", "right"]].set_visible(False)
+
+    method_legend = axes[0][0].legend(frameon=False, loc="best")
+    levels = [p for p in (5, 15, 30) if p <= result["percent_of_cells"].max() + 5]
+    size_handles = [plt.scatter([], [], s=dot_area(p), color="0.5", lw=0, label=f"{p} %") for p in levels]
+    axes[0][-1].legend(
+        handles=size_handles, title="Cells of the method", frameon=False, loc="upper left", bbox_to_anchor=(1.02, 1)
+    )
+    axes[0][0].add_artist(method_legend)
+    fig.tight_layout()
+
+    if save is not None:
+        output_path = Path(save)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    else:
+        plt.show()
+    return result
+
+
+def sample_anomaly_scores(
+    metrics: pd.DataFrame,
+    directions: dict[str, int],
+    labels: Mapping[str, str] | None = None,
+    n_seeds: int = 200,
+    n_trees: int = 300,
+    clip_good: float | None = 0.0,
+    z_lim: float = 2.5,
+    sample_label: str = "Sample",
+    save: str | None = None,
+) -> tuple[pd.DataFrame, pd.Series, plt.Figure]:
+    """
+    Rank samples by how much their summary metrics deviate towards poor quality, and plot the result.
+
+    Each metric is converted to a robust z-score, (x - median) / MAD across samples, with the MAD
+    scaled to the standard deviation of a normal distribution, and multiplied by its direction, so
+    that positive values are better than the median. Missing values are set to 0 (the median). Values
+    above `clip_good` are set to `clip_good`, so that only poor quality counts. An isolation forest
+    then scores how isolated each sample is; scores are averaged over `n_seeds` forests.
+
+    The figure shows the z-scores of each sample (columns) as a heatmap, sorted by the anomaly score
+    (bars above).
+
+    The isolation forest assumes that most samples are typical. Use it on many samples (tens or
+    more), after removing samples that fail a basic filter such as too few transcripts per cell.
+
+    Parameters
+    ----------
+    metrics : pandas.DataFrame
+        One row per sample, one column per summary metric (e.g. sample-level values from
+        `table.uns` or means of per-cell values from `table.obs`).
+    directions : dict of str to int
+        Metrics to use (columns of `metrics`) and their direction: +1 if higher is better, -1 if
+        lower is better.
+    labels : dict of str to str or None, optional
+        Row labels of the heatmap per metric. If None, the column names are used.
+    n_seeds : int, optional
+        Number of isolation forests with different random seeds, by default 200.
+    n_trees : int, optional
+        Number of trees per forest, by default 300.
+    clip_good : float or None, optional
+        Upper limit of the z-scores passed to the isolation forest, by default 0. None keeps
+        deviations in both directions.
+    z_lim : float, optional
+        The colour scale of the heatmap is clipped at +-`z_lim`, by default 2.5.
+    sample_label : str, optional
+        Label of the x-axis, by default "Sample".
+    save : str or None, optional
+        If provided, the path of the file to save the figure to. If None, the plot is shown.
+
+    Returns
+    -------
+    z : pandas.DataFrame
+        Direction-corrected z-scores (samples x metrics), before clipping and filling.
+    anomaly_score : pandas.Series
+        Mean anomaly score per sample; higher is more anomalous (about 0.5 is typical).
+    fig : matplotlib.figure.Figure
+        The figure.
+    """
+    z, anomaly = _sample_anomaly_scores(metrics, directions, n_seeds=n_seeds, n_trees=n_trees, clip_good=clip_good)
+    labels = dict(labels or {})
+    order = anomaly.sort_values(ascending=False).index
+
+    fig, (ax_bar, ax_heat) = plt.subplots(
+        2,
+        1,
+        figsize=(max(5, 0.3 * len(order) + 2), 1.2 + 0.3 * len(directions)),
+        sharex=True,
+        gridspec_kw={"height_ratios": [1, max(1, 0.3 * len(directions))], "hspace": 0.05},
+    )
+    ax_bar.bar(range(len(order)), anomaly[order], color="#99a3b5")
+    ax_bar.set_ylabel("Anomaly\nscore")
+    ax_bar.spines[["top", "right"]].set_visible(False)
+    im = ax_heat.imshow(z.loc[order].T.to_numpy(float), aspect="auto", cmap="PiYG", vmin=-z_lim, vmax=z_lim)
+    ax_heat.set_xticks(range(len(order)), [str(s) for s in order], rotation=90)
+    ax_heat.set_yticks(range(len(directions)), [labels.get(m, m) for m in directions])
+    ax_heat.set_xlabel(sample_label)
+    fig.colorbar(im, ax=[ax_bar, ax_heat], shrink=0.6, label="z-score (+ = better)")
+
+    if save is not None:
+        output_path = Path(save)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    else:
+        plt.show()
+    return z, anomaly, fig
 
 
 # Currently not used in the tutorials (docs/notebooks); keep or remove is still to be decided.

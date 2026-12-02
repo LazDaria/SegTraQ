@@ -110,8 +110,10 @@ def _run_ovrlpy(
     ovrlpy_init_kwargs = ovrlpy_init_kwargs or {}
     ovrlpy_analyse_kwargs = ovrlpy_analyse_kwargs or {}
 
+    # select the columns first: renaming e.g. `observed_x` to `x` would otherwise duplicate an existing `x`
     coordinate_df = (
         sdata.points[points_key]
+        .loc[:, [points_gene_key, points_x_key, points_y_key, points_z_key, points_cell_id_key]]
         .rename(
             columns={
                 points_gene_key: "gene",
@@ -120,7 +122,6 @@ def _run_ovrlpy(
                 points_z_key: "z",
             }
         )
-        .loc[:, ["gene", "x", "y", "z", points_cell_id_key]]
         .compute()
     )
 

@@ -51,3 +51,10 @@ def test_unzip_requires_single_top_level_folder(tmp_path):
 def test_reference_rejects_unknown_tissue():
     with pytest.raises(ValueError, match="tissue"):
         datasets.reference("liver")
+
+
+def test_proseg_breast_cell_layers_returns_geojson_path(tmp_path, monkeypatch):
+    name = "proseg_breast_crop_cell-polygons-layers.geojson.gz"
+    (tmp_path / name).write_bytes(b"")
+    monkeypatch.setenv("SEGTRAQ_DATA_SOURCE", str(tmp_path))
+    assert datasets.proseg_breast_cell_layers() == tmp_path / name

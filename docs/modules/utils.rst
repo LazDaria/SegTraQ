@@ -11,4 +11,3 @@ transfer and computation of reference marker genes.
 .. autofunction:: segtraq.markers_from_reference
 .. autofunction:: segtraq.validate_spatialdata
 .. autofunction:: segtraq.cellpose
-.. autofunction:: segtraq.sample_anomaly_scores

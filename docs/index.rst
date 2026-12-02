@@ -21,7 +21,6 @@ SegTraQ (Segmentation and Transcript Assignment Quality Control) is a Python too
 
    notebooks/quickstart
    notebooks/io
-   notebooks/io_extended
 
 .. toctree::
    :maxdepth: 1
@@ -56,3 +55,9 @@ SegTraQ (Segmentation and Transcript Assignment Quality Control) is a Python too
    modules/segtraq_class
    modules/utils
    modules/datasets
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Appendix
+
+   notebooks/harmonising_methods

@@ -12,7 +12,6 @@ from .utils import (
     filter_cells,
     markers_from_reference,
     run_label_transfer,
-    sample_anomaly_scores,
     validate_spatialdata,
 )
 
@@ -24,7 +23,6 @@ for _f in (
     cellpose,
     filter_cells,
     bins_to_transcripts,
-    sample_anomaly_scores,
 ):
     _f.__module__ = "segtraq"
 
@@ -43,7 +41,6 @@ __all__ = [
     "validate_spatialdata",
     "cellpose",
     "filter_cells",
-    "sample_anomaly_scores",
     "SegTraQ",
     "settings",
 ]

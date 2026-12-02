@@ -2520,7 +2520,7 @@ def filter_cells(adata, col: str, func: Callable):
     return adata[mask]
 
 
-def sample_anomaly_scores(
+def _sample_anomaly_scores(
     metrics: pd.DataFrame,
     directions: dict[str, int],
     n_seeds: int = 200,
@@ -2529,6 +2529,8 @@ def sample_anomaly_scores(
 ) -> tuple[pd.DataFrame, pd.Series]:
     """
     Rank samples by how much their summary metrics deviate towards poor quality.
+
+    Computation behind :func:`segtraq.pl.sample_anomaly_scores`.
 
     Each metric is converted to a robust z-score, (x - median) / MAD across samples, with the MAD
     scaled to the standard deviation of a normal distribution, and multiplied by its direction, so

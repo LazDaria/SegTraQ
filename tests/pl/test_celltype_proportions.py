@@ -11,4 +11,4 @@ def test_celltype_proportions(segtraq_obj):
     assert isinstance(ct_proportions, pd.DataFrame)
     assert set(ct_proportions.columns) == {"Segmentation Method", "Cell Type", "Count"}
     # check that both datasets have the same total count of cells
-    np.all(ct_proportions.groupby("Segmentation Method")["Count"].sum() == 751)
+    assert np.all(ct_proportions.groupby("Segmentation Method")["Count"].sum() == 751)

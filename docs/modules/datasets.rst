@@ -8,4 +8,4 @@ Example data used in the tutorials: crops of the datasets analysed in the SegTra
 subsampled single-cell RNA-seq references. Files are downloaded once and cached.
 
 .. automodule:: segtraq.datasets
-   :members: xenium_breast, proseg_breast, visium_hd_ovarian, cosmx_lung_fov, cosmx_lung_tma, reference, fetch, cache_dir
+   :members: xenium_breast, proseg_breast, proseg_breast_cell_layers, visium_hd_ovarian, cosmx_lung_fov, cosmx_lung_tma, reference, fetch, cache_dir
