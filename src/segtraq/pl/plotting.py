@@ -13,8 +13,8 @@ from matplotlib.patches import Patch
 from matplotlib.ticker import MaxNLocator
 from scipy.ndimage import uniform_filter1d
 
-from ..utils import _sample_anomaly_scores
 from .utils import (
+    _sample_anomaly_scores,
     build_celltype_composition_df,
     build_obs_box_df,
     build_umap_df,
