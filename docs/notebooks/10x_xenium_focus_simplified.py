@@ -178,19 +178,6 @@ st.cs.connectedness()
 st.cs.silhouette_score()
 
 # %% [markdown]
-# Next, we can check how stable the clustering is when we only take a random
-# subset (63%) of our cells and perform Leiden clustering on it.
-# We repeat this five times and compare the resulting cluster assignments
-# using the adjusted Rand index (ARI) and purity.
-# For more details on these metrics, refer to the section on this module.
-
-# %%
-st.cs.adjusted_rand_index()
-
-# %%
-st.cs.purity()
-
-# %% [markdown]
 # If cell-type annotations are available,
 # connectedness and silhouette score can also be computed using these labels
 # instead of Leiden clusters.
