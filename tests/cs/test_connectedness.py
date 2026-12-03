@@ -1,14 +1,16 @@
 import numpy as np
 import pandas as pd
 import pytest
+import scipy.sparse as sp
 
 import segtraq as st
+from segtraq.cs.utils import _connectedness
 
 
 def test_connectedness(sdata_new):
     cc = st.cs.connectedness(sdata_new, resolution=1.0, key_prefix="leiden_subset", random_state=42)
     assert isinstance(cc, float), "Cluster connectedness should be a float"
-    assert cc >= 0, "Cluster connectedness should be non-negative"
+    assert 0 < cc <= 1, "Connectedness of Leiden clusters should be above chance and at most 1"
     assert "connectedness_leiden" in sdata_new.tables["table"].uns.keys(), (
         "'connectedness_leiden' should be present in uns"
     )
@@ -45,7 +47,8 @@ def test_connectedness_cell_type_key(sdata_new):
     # merge_into_uns may replace the table object, so re-fetch it
     uns = sdata_new.tables["table"].uns
     assert isinstance(cc, float), "Cluster connectedness should be a float"
-    assert cc >= 0, "Cluster connectedness should be non-negative"
+    # the labels are unrelated to expression, so the chance-corrected score is close to 0
+    assert abs(cc) < 0.1, "Connectedness of labels unrelated to expression should be close to 0"
     assert f"connectedness_{cell_type_key}" in uns, f"'connectedness_{cell_type_key}' should be present in uns"
     assert uns[f"connectedness_{cell_type_key}"] == pytest.approx(cc)
     assert "connectedness_leiden" not in uns, (
@@ -64,3 +67,70 @@ def test_connectedness_cell_type_key_single_label(sdata_new):
 
     with pytest.raises(ValueError, match="more than one cluster"):
         st.cs.connectedness(sdata_new, cell_type_key="single_cell_type")
+
+
+def _block_graph(sizes, noise_labels=None, seed=0):
+    """kNN-like graph where every cell is connected to 10 random cells of its own block."""
+    rng = np.random.default_rng(seed)
+    labels = np.concatenate([[f"c{k}"] * n for k, n in enumerate(sizes)])
+    n = len(labels)
+    rows, cols = [], []
+    for i in range(n):
+        same = np.flatnonzero(labels == labels[i])
+        same = same[same != i]
+        nb = rng.choice(same, size=min(10, len(same)), replace=False)
+        rows.extend([i] * len(nb))
+        cols.extend(nb)
+    G = sp.csr_matrix((np.ones(len(rows)), (rows, cols)), shape=(n, n))
+    return G, labels
+
+
+def test_connectedness_perfect_separation():
+    G, labels = _block_graph([50, 30, 20])
+    assert _connectedness(G, labels) == pytest.approx(1.0)
+
+
+def test_connectedness_random_labels_close_to_zero():
+    G, labels = _block_graph([400, 50, 50])
+    shuffled = np.random.default_rng(1).permutation(labels)
+    assert abs(_connectedness(G, shuffled)) < 0.05
+
+
+def test_connectedness_not_inflated_by_dominant_cluster():
+    # random labels on a dominant-cluster partition: the per-cell mean would be about 0.82,
+    # the chance-corrected mean of per-cluster means stays close to 0
+    G, labels = _block_graph([900, 50, 50])
+    shuffled = np.random.default_rng(2).permutation(labels)
+    assert abs(_connectedness(G, shuffled)) < 0.05
+
+
+def test_connectedness_min_cluster_size_excludes_small_clusters():
+    G, labels = _block_graph([50, 50, 50])
+    # one cell gets a label of its own; its neighbors all carry another label, so it scores 0
+    labels = labels.copy()
+    labels[0] = "singleton"
+    with_singleton = _connectedness(G, labels, min_cluster_size=1)
+    without_singleton = _connectedness(G, labels, min_cluster_size=10)
+    assert with_singleton < 0.8
+    assert without_singleton > 0.95
+
+
+def test_connectedness_too_few_large_clusters_returns_nan():
+    G, labels = _block_graph([50, 5, 5])
+    with pytest.warns(UserWarning, match="Fewer than two clusters"):
+        assert np.isnan(_connectedness(G, labels, min_cluster_size=10))
+
+
+@pytest.mark.parametrize("min_cluster_size", [0, -1, 2.5, True])
+def test_connectedness_invalid_min_cluster_size(min_cluster_size):
+    G, labels = _block_graph([20, 20])
+    with pytest.raises(ValueError, match="min_cluster_size"):
+        _connectedness(G, labels, min_cluster_size=min_cluster_size)
+
+
+def test_connectedness_min_cluster_size_passed_through(sdata_new):
+    adata = sdata_new.tables["table"]
+    adata.obs["mostly_one_type"] = pd.Categorical(["A"] * (adata.n_obs - 5) + ["B"] * 5)
+    with pytest.warns(UserWarning, match="Fewer than two clusters"):
+        cc = st.cs.connectedness(sdata_new, cell_type_key="mostly_one_type", min_cluster_size=10, inplace=False)
+    assert np.isnan(cc)

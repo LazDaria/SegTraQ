@@ -542,8 +542,7 @@ plt.show()
 # ### Clustering stability module
 # The clustering stability (`cs`) module provides metrics for assessing clustering
 # quality and stability. Connectedness and silhouette score assess how well
-# the transferred cell types are separated in expression space, while purity
-# and ARI assess Leiden clustering stability across random subsets of cells.
+# the transferred cell types are separated in expression space.
 
 # %% [markdown]
 # Let`s first perform Leiden clustering and visualize the clusters in the UMAP space.
@@ -578,20 +577,15 @@ plt.show()
 # %% [markdown]
 # Next, we compute clustering stability metrics and plot these.
 # Connectedness and silhouette score are computed using the transferred
-# cell-type annotations, while purity and ARI are computed using Leiden
-# clustering on random subsets of cells.
+# cell-type annotations.
 
 # %%
 ccds = {}
 silhouette_scores = {}
-purities = {}
-aris = {}
 
 for method, st in st_dict.items():
     ccds[method] = st.cs.connectedness(cell_type_key="transferred_cell_type")
     silhouette_scores[method] = st.cs.silhouette_score(cell_type_key="transferred_cell_type")
-    purities[method] = st.cs.purity()
-    aris[method] = st.cs.adjusted_rand_index()
 
 # %%
 results_df = pd.DataFrame(
@@ -599,8 +593,6 @@ results_df = pd.DataFrame(
         "Method": list(ccds.keys()),
         "Connectedness": list(ccds.values()),
         "Silhouette Score": list(silhouette_scores.values()),
-        "Purity": list(purities.values()),
-        "ARI": list(aris.values()),
     }
 )
 
@@ -628,36 +620,9 @@ legend = ax.legend(title="Method", frameon=False, bbox_to_anchor=(1.05, 1), loc=
 fig.tight_layout()
 plt.show()
 
-# %%
-fig, ax = plt.subplots(figsize=(4, 3))
-
-sns.scatterplot(
-    data=results_df,
-    x="Purity",
-    y="ARI",
-    hue="Method",
-    style="Method",
-    s=100,
-    palette="Set2",
-    ax=ax,
-)
-
-ax.set_xlabel("Purity (↑)")
-ax.set_ylabel("ARI (↑)")
-ax.set_title("Purity vs. ARI")
-ax.set_xlim(0, 1)
-ax.set_ylim(0, 1)
-
-legend = ax.legend(title="Method", frameon=False, bbox_to_anchor=(1.05, 1), loc="upper left")
-
-fig.tight_layout()
-plt.show()
-
 # %% [markdown]
-# Proseg achieves the highest adjusted Rand index (ARI) and clustering purity,
-# indicating more stable Leiden clustering across random subsets of cells.
-# Connectedness and silhouette score additionally assess how well the transferred
-# cell types are separated in expression space. # Proseg achieves the highest
+# Connectedness and silhouette score assess how well the transferred
+# cell types are separated in expression space. Proseg achieves the highest
 # silhouette score for the transferred labels,
 # indicating higher intra-cluster coherence and improved inter-cluster separation;
 # this is also visually consistent with the UMAP embedding.

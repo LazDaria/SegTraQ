@@ -30,8 +30,6 @@ UNORDERED_UNS_FRAMES = {"mutually_exclusive_coexpression_rate": ["gene1", "gene2
 CLUSTERING_SCORES = (
     "connectedness_transferred_cell_type",
     "silhouette_score_transferred_cell_type",
-    "mean_purity_leiden",
-    "mean_ari_leiden",
 )
 CLUSTERING_SCORE_ATOL = 0.02
 
