@@ -362,43 +362,14 @@ document.write(`
 <dl class="py function" id="module-segtraq.sp.supervised">
 <dt class="sig sig-object py" id="segtraq.sp.supervised.contamination_strength">
 <span class="sig-prename descclassname"><span class="pre">segtraq.sp.supervised.</span></span><span class="sig-name descname"><span class="pre">contamination_strength</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell_type_key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">markers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_raw_counts_layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_cell_id_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cell_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_centroid_x_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'x_centroid'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_centroid_y_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'y_centroid'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_gene_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">require_neighbor_expression</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neighbors_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'spatial_connectivities'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.sp.supervised.contamination_strength" title="Link to this definition">#</a></dt>
-<dd><p>Compute local negative-marker contamination per cell and per source-target
-cell-type pair.</p>
-<p>A gene is considered a locally relevant contamination marker for a target
-cell if it is:
-1. a negative marker of the target cell type, and
-2. a positive marker of at least one neighboring source cell type.</p>
-<p>If <cite>require_neighbor_expression=True</cite>, the gene must additionally be detected
-in at least one neighboring cell of the corresponding source cell type.</p>
-<dl class="simple">
-<dt>Per-cell outputs (written to <cite>adata.obs</cite>):</dt><dd><ul class="simple">
-<li><dl class="simple">
-<dt>contamination_strength:</dt><dd><p>contamination_counts divided by the total transcript counts of the focal cell.
-This estimates the fraction of assigned transcripts that correspond to
-plausible local contamination.</p>
-</dd>
-</dl>
-</li>
-</ul>
-</dd>
-<dt>Source-target summaries (written to <cite>adata.uns</cite>):</dt><dd><ul class="simple">
-<li><dl class="simple">
-<dt>contamination_strength_matrix:</dt><dd><p>Directed source-to-target matrix. Entry (c_src, c_tgt) is the mean
-source-specific contamination strength across evaluable target cells
-of type c_tgt with nonzero total counts.</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>contamination_evaluable_cells_matrix:</dt><dd><p>Directed source-to-target matrix. Entry (c_src, c_tgt) is the number
-of target cells for which contamination from source type c_src could
-be evaluated.</p>
-</dd>
-</dl>
-</li>
-</ul>
-</dd>
-</dl>
+<dd><p>Estimate the fraction of each cell’s transcripts that come from neighboring cells of other types.</p>
+<p>The contamination markers of a cell are the negative markers of its type that are positive
+markers of a neighboring cell type (with <cite>require_neighbor_expression=True</cite>, they must also be
+detected in a neighboring cell of that type). The contamination strength is the number of
+transcripts of these markers divided by the transcripts of the cell, stored in <cite>obs</cite>. The mean
+per source and target cell type is stored in <cite>uns[“contamination_strength_matrix”]</cite> and the
+number of evaluable cells in <cite>uns[“contamination_evaluable_cells_matrix”]</cite> (see
+<code class="xref py py-func docutils literal notranslate"><span class="pre">segtraq.pl.contamination_matrix()</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -438,23 +409,11 @@ evaluable-cell matrices in <cite>.uns</cite> of the selected table.</p></li>
 <dl class="py function">
 <dt class="sig sig-object py" id="segtraq.sp.supervised.marker_balanced_accuracy">
 <span class="sig-prename descclassname"><span class="pre">segtraq.sp.supervised.</span></span><span class="sig-name descname"><span class="pre">marker_balanced_accuracy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell_type_key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">markers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_raw_counts_layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_cell_id_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cell_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_centroid_x_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'x_centroid'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_centroid_y_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'y_centroid'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_gene_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">require_neighbor_expression</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neighbors_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'spatial_connectivities'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.sp.supervised.marker_balanced_accuracy" title="Link to this definition">#</a></dt>
-<dd><p>Compute per-cell marker purity using balanced accuracy.</p>
-<dl class="simple">
-<dt>For each cell of type c:</dt><dd><ul class="simple">
-<li><p>positive markers of c are expected to be expressed</p></li>
-<li><p>relevant negative markers are negative markers of c that are also
-positive markers of neighboring cell types</p></li>
-</ul>
-</dd>
-<dt>The score combines:</dt><dd><ul class="simple">
-<li><p>positive_marker_recall: fraction of expected positive markers expressed
-(analogous to recall/sensitivity at the marker-level)</p></li>
-<li><p>negative_marker_avoidance: fraction of relevant negative markers avoided
-(analogous to specificity at the marker-level)</p></li>
-<li><p>marker_balanced_accuracy: mean of sensitivity and specificity</p></li>
-</ul>
-</dd>
-</dl>
+<dd><p>Score how well the markers detected in each cell fit its cell type.</p>
+<p>The balanced accuracy is the mean of the fraction of positive markers of the cell’s type that are
+detected (<cite>positive_marker_recall</cite>) and the fraction of relevant negative markers that are not
+detected (<cite>negative_marker_avoidance</cite>). Relevant negative markers are negative markers of the
+cell’s type that are positive markers of a neighboring cell type.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -499,20 +458,13 @@ matrix that defines the spatial neighborhood.</p></li>
 <dl class="py function">
 <dt class="sig sig-object py" id="segtraq.sp.supervised.mutually_exclusive_coexpression_rate">
 <span class="sig-prename descclassname"><span class="pre">segtraq.sp.supervised.</span></span><span class="sig-name descname"><span class="pre">mutually_exclusive_coexpression_rate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adata_ref</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_cell_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">markers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_gene_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query_gene_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_raw_counts_layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_gene_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_raw_counts_layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_pos_frac</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_ref_coexpression_ratio</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.75</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.sp.supervised.mutually_exclusive_coexpression_rate" title="Link to this definition">#</a></dt>
-<dd><p>Assess unexpected co-expression of reference-defined mutually exclusive markers.</p>
-<p>Candidate gene pairs are derived from reciprocal positive/negative marker
-relationships between pairs of reference cell types. Positive markers must
-be detected in at least <cite>min_pos_frac</cite> of cells of their corresponding
-reference cell type. Pairs that are positive markers of the same cell type
-are excluded.</p>
-<p>Candidate pairs are retained as mutually exclusive if their observed
-co-expression in the reference is at most <cite>max_ref_coexpression_ratio</cite>
-times the co-expression expected under independence.</p>
-<p>For each retained pair, co-expression in the spatial data is summarized
-using a 2x2 detection table. A one-sided Fisher’s exact test evaluates
-whether the genes are positively associated in the spatial data
-(odds ratio &gt; 1). P-values are corrected across all tested pairs using
-the Benjamini-Hochberg procedure.</p>
+<dd><p>Test whether genes that are not co-expressed in the reference are co-expressed in the cells.</p>
+<p>A gene pair is tested if, for two cell types A and B, the first gene is a positive marker of A
+and a negative marker of B and the second gene vice versa, each positive marker is detected in
+at least <cite>min_pos_frac</cite> of the cells of its type, and the two genes are co-expressed in the
+reference at most <cite>max_ref_coexpression_ratio</cite> times as often as expected under independence.
+For each pair, a one-sided Fisher’s exact test on the detection of the two genes in the cells
+tests for co-expression; p-values are corrected with Benjamini-Hochberg.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -559,13 +511,11 @@ value. <cite>coexpression_fraction</cite> is the fraction of cells expressing bo
 <dl class="py function">
 <dt class="sig sig-object py" id="segtraq.sp.supervised.rctd_contamination">
 <span class="sig-prename descclassname"><span class="pre">segtraq.sp.supervised.</span></span><span class="sig-name descname"><span class="pre">rctd_contamination</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adata_ref</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_cell_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_cell_id_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cell_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_gene_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query_gene_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_raw_counts_layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_gene_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref_raw_counts_layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rctd_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.sp.supervised.rctd_contamination" title="Link to this definition">#</a></dt>
-<dd><p>Estimate expression mixture using RCTD weights outside the dominant type.</p>
-<p>RCTD is run in full mode to estimate contributions from all reference
-cell types. For each cell, weights are normalized to sum to one and
-rctd_contamination is computed as one minus the largest normalized weight.</p>
-<p>Higher values indicate a larger estimated contribution outside the
-dominant reference type. The score measures reference-dependent expression
-mixture.</p>
+<dd><p>Estimate the contribution of other cell types to each cell with RCTD.</p>
+<p>RCTD (Python implementation rctd-py) is run in full mode, which estimates the weight of every
+reference cell type in each cell. The score is one minus the largest weight after normalizing the
+weights to sum to one: 0 means that one cell type explains the cell, higher values a mixed
+profile.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -604,6 +554,8 @@ zero-total weights receive NaN.</p>
 </dl>
 <p class="rubric">Notes</p>
 <p>Requires the optional package <cite>rctd-py</cite>.</p>
+<p class="rubric">References</p>
+<p>Cable et al. (2022), Nat. Biotechnol. <a class="reference external" href="https://doi.org/10.1038/s41587-021-00830-w">https://doi.org/10.1038/s41587-021-00830-w</a></p>
 </dd></dl>
 
 </section>

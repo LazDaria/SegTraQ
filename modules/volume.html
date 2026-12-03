@@ -361,23 +361,12 @@ document.write(`
 <dl class="py function" id="module-segtraq.vl.volume">
 <dt class="sig sig-object py" id="segtraq.vl.volume.fraction_heterotypic_overlap">
 <span class="sig-prename descclassname"><span class="pre">segtraq.vl.volume.</span></span><span class="sig-name descname"><span class="pre">fraction_heterotypic_overlap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shapes_key_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_cell_id_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cell_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell_type_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'transferred_cell_type'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shapes_cell_id_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cell_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unknown_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Unknown'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unknown_policy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'treat_as_label'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.vl.volume.fraction_heterotypic_overlap" title="Link to this definition">#</a></dt>
-<dd><p>Compute cross-depth heterotypic overlap fraction per cell using one representative polygon per cell
-(chosen as the polygon with the largest area across z layers).</p>
-<p>For a representative polygon i (cell_id, z_layer) with geometry P_i and type t_i:</p>
-<blockquote>
-<div><p>overlap_area_i = Area( P_i ∩ Union_{j: z_j != z_i, id_j != id_i, t_j != t_i} P_j )
-overlap_fraction_i = overlap_area_i / Area(P_i)</p>
-</div></blockquote>
-<p>Candidates are restricted to bbox-overlapping polygons via a spatial index.</p>
-<dl class="simple">
-<dt>Unknown/NA types:</dt><dd><ul class="simple">
-<li><p>unknown_policy=”exclude”: cells with NA/unknown type return NaN, and unknown-type
-candidates are excluded from overlap.</p></li>
-<li><p>unknown_policy=”treat_as_label”: NA is replaced by <cite>unknown_label</cite> and treated as a
-real category.</p></li>
-</ul>
-</dd>
-</dl>
+<dd><p>Compute how much each cell overlaps with cells of another type in other z layers.</p>
+<p>Requires a 3D segmentation with one boundary per cell and z layer (<cite>shapes_key_list</cite>), such as
+Proseg. The largest boundary of each cell is intersected with the boundaries of cells of a
+different type in the other z layers; the overlap area and its fraction of the cell area are
+returned. Cells without a type are excluded (<cite>unknown_policy=”exclude”</cite>) or treated as a type of
+their own (<cite>unknown_policy=”treat_as_label”</cite>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -414,15 +403,14 @@ has NA/unknown type, its overlap fraction is set to NaN.</p></li>
 <dl class="py function">
 <dt class="sig sig-object py" id="segtraq.vl.volume.similarity_top_bottom">
 <span class="sig-prename descclassname"><span class="pre">segtraq.vl.volume.</span></span><span class="sig-name descname"><span class="pre">similarity_top_bottom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_cell_id_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cell_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_gene_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'transcripts'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_cell_id_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cell_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_background_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'UNASSIGNED'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_gene_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'feature_name'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_x_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'x'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_y_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'y'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_z_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_gene_prefixes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('MT-',</span> <span class="pre">'RPL',</span> <span class="pre">'RPS')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">correct_z_drift</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_genes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_transcripts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_permutations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">200</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parallel_backend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'threading'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.vl.volume.similarity_top_bottom" title="Link to this definition">#</a></dt>
-<dd><p>Compute PFlog1pPF cosine similarity between the bottom and top of each cell.</p>
-<p>Transcripts are split into bottom and top regions using within-cell z-quantiles,
-optionally after correcting global z-drift. The resulting count profiles are
-transformed with PFlog1pPF (shifted CLR) and compared using cosine similarity;
-larger values indicate more similar transcript composition across cell depth.</p>
-<p>If <cite>n_permutations &gt;= 100</cite>, a conditional permutation test pools the bottom and
-top counts and reallocates transcripts while preserving both region totals.
-The lower-tail p-value quantifies whether the observed similarity is smaller
-than expected under a shared-composition null model.</p>
+<dd><p>Compare the expression of the top and the bottom of each cell.</p>
+<p>The transcripts in the lowest and highest <cite>q</cite> fraction of each cell’s z positions form the
+bottom and top profiles, by default after removing a global z drift of the tissue. Both are
+transformed with PFlog1pPF and compared by cosine similarity. The score is this similarity minus
+its mean under a permutation null that redistributes the pooled transcripts between top and
+bottom: 0 means as similar as expected by chance, negative values less similar, as expected for
+stacked cells. The lower-tail permutation p-value tests whether top and bottom are less similar
+than expected.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -461,23 +449,25 @@ to score a cell.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>DataFrame with <cite>tables_cell_id_key</cite> and <cite>similarity_top_bottom</cite>. If
-<cite>n_permutations &gt;= 100</cite>, <cite>similarity_top_bottom_p_value</cite> is also returned.</p>
+<dd class="field-even"><p>DataFrame with <cite>tables_cell_id_key</cite>, <cite>similarity_top_bottom</cite> and
+<cite>similarity_top_bottom_p_value</cite>.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></p>
 </dd>
 </dl>
+<p class="rubric">References</p>
+<p>Booeshaghi et al. (2022), bioRxiv. <a class="reference external" href="https://doi.org/10.1101/2022.05.06.490859">https://doi.org/10.1101/2022.05.06.490859</a></p>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="segtraq.vl.volume.vertical_signal_integrity_per_cell">
 <span class="sig-prename descclassname"><span class="pre">segtraq.vl.volume.</span></span><span class="sig-name descname"><span class="pre">vertical_signal_integrity_per_cell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ovrlp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'transcripts'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_gene_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'feature_name'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_cell_id_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cell_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_x_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'x'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_y_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'y'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_z_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_cell_id_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cell_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_background_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'UNASSIGNED'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">123</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ovrlpy_init_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ovrlpy_analyse_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.vl.volume.vertical_signal_integrity_per_cell" title="Link to this definition">#</a></dt>
 <dd><p>Compute the mean vertical signal integrity (VSI) of ovrlpy per cell.</p>
-<p>If <cite>ovrlp</cite> is provided, the existing <cite>ovrlpy.Ovrlp</cite> object is used directly. If
-<cite>ovrlp=None</cite>, ovrlpy is run internally. For each transcript, the
-VSI value is read from the ovrlpy object and then averaged across transcripts
-belonging to each cell.</p>
+<p>ovrlpy compares the expression at the top and the bottom of the tissue section at each position;
+a low VSI means that they differ, for example where cells overlap. The VSI is computed from the
+transcripts alone, independent of the segmentation, and averaged over the transcripts of each
+cell. If <cite>ovrlp</cite> is None, ovrlpy is run first; it needs z positions in µm.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -512,6 +502,8 @@ cell ID are unassigned.</p></li>
 <dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></p>
 </dd>
 </dl>
+<p class="rubric">References</p>
+<p>Tiesmeyer et al. (2026), Nat. Biotechnol. <a class="reference external" href="https://doi.org/10.1038/s41587-026-03004-8">https://doi.org/10.1038/s41587-026-03004-8</a></p>
 </dd></dl>
 
 </section>
