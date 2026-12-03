@@ -104,7 +104,7 @@ def _assert_table_equal(actual, expected, where):
         f"Only in result: {sorted(set(actual.obs.columns) - set(expected.obs.columns))}\n"
         f"Only in reference: {sorted(set(expected.obs.columns) - set(actual.obs.columns))}"
     )
-    cluster_cols = [col for col in expected.obs.columns if col.startswith("leiden_subset_")]
+    cluster_cols = [col for col in expected.obs.columns if col.startswith("leiden_")]
     other_cols = [col for col in expected.obs.columns if col not in cluster_cols]
 
     _assert_frame_equal(

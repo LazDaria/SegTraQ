@@ -67,8 +67,8 @@ def match_nuclei_to_cells(
         Minimum area (cell ∩ nucleus) required to consider a nucleus as a candidate.
         Overlaps <= this threshold are ignored.
     n_jobs : int or None, default=None
-        Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
-        cores.
+        Number of CPU cores used to process the cells in parallel. If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     inplace : bool, default=True
@@ -231,8 +231,8 @@ def similarity_nucleus_cell(
         Minimum area(cell ∩ nucleus) required to consider a nucleus as a
         candidate. Overlaps <= this threshold are ignored.
     n_jobs : int or None, default=None
-        Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
-        cores.
+        Number of CPU cores used to process the cells in parallel. If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     inplace : bool, default=True
@@ -502,8 +502,8 @@ def similarity_nucleus_cytoplasm(
         Minimum area (cell ∩ nucleus) required to consider a nucleus as a
         candidate. Overlaps <= this threshold are ignored.
     n_jobs : int or None, default=None
-        Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
-        cores.
+        Number of CPU cores used to process the cells in parallel. If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     inplace : bool, default=True
@@ -757,8 +757,8 @@ def border_admixture_score(
     random_state : int or None, default=42
         Seed for reproducible cell-wise permutations.
     n_jobs : int or None, default=None
-        Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
-        cores.
+        Number of CPU cores used to process the cells in parallel. If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     inplace : bool, default=True

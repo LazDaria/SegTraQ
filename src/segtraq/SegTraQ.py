@@ -688,7 +688,7 @@ class SegTraQ:
 
     def run_clustering_stability(
         self,
-        key_prefix: str = "leiden_subset",
+        key_prefix: str = "leiden",
         cell_type_key: str | None = None,
         adata_ref: AnnData | None = None,
         ref_cell_type: str | None = None,
@@ -730,7 +730,7 @@ class SegTraQ:
 
         Parameters
         ----------
-        key_prefix : str, default="leiden_subset"
+        key_prefix : str, default="leiden"
             Prefix of the Leiden cluster columns written to `sdata.tables[tables_key].obs` when
             no cell types are used.
         cell_type_key : str or None, default=None
@@ -2242,8 +2242,7 @@ class _CSFacade:
         self,
         resolution: float | list[float] = 0.2,
         metric: str = "euclidean",
-        key_prefix: str = "leiden_subset",
-        random_state: int = 42,
+        key_prefix: str = "leiden",
         cell_type_key: str | None = None,
         use_hvg: bool | None = None,
         exclude_gene_prefixes: str | list[str] | tuple[str, ...] | None = DEFAULT_EXCLUDE_GENE_PREFIXES,
@@ -2261,7 +2260,6 @@ class _CSFacade:
             resolution=resolution,
             metric=metric,
             key_prefix=key_prefix,
-            random_state=random_state,
             cell_type_key=cell_type_key,
             use_hvg=use_hvg,
             exclude_gene_prefixes=exclude_gene_prefixes,
@@ -2280,8 +2278,7 @@ class _CSFacade:
         resolution: float | list[float] = 0.2,
         use_weights: bool = False,
         min_cluster_size: int = 10,
-        key_prefix: str = "leiden_subset",
-        random_state: int = 42,
+        key_prefix: str = "leiden",
         cell_type_key: str | None = None,
         use_hvg: bool | None = None,
         exclude_gene_prefixes: str | list[str] | tuple[str, ...] | None = DEFAULT_EXCLUDE_GENE_PREFIXES,
@@ -2300,7 +2297,6 @@ class _CSFacade:
             use_weights=use_weights,
             min_cluster_size=min_cluster_size,
             key_prefix=key_prefix,
-            random_state=random_state,
             cell_type_key=cell_type_key,
             use_hvg=use_hvg,
             exclude_gene_prefixes=exclude_gene_prefixes,

@@ -538,8 +538,8 @@ def morphological_features(
         "solidity", "convexity", "elongation", "eccentricity", "compactness". With
         `features_to_compute=None`, centroids are only computed if a centroid key is None.
     n_jobs : int or None, default=None
-        Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
-        cores.
+        Number of CPU cores used to compute the features of the cells in parallel. If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     tables_key : str, default="table"

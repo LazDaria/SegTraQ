@@ -1119,8 +1119,8 @@ def markers_from_reference(
     random_state : int, default=42
         Random seed for reproducibility of downsampling in DE mode.
     n_jobs : int or None, default=None
-        Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
-        cores.
+        Number of CPU cores used for the pairwise comparisons of cell types. If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
 
     Returns
     -------

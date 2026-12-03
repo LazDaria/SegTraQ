@@ -288,7 +288,10 @@ def run_leiden_clustering_on_random_subset(
         random_state=random_state,
     )
 
-    key_added = f"{key_prefix}_{subset_label}_res{resolution}_seed{random_state}"
+    if frac_cells_subset < 1.0:
+        key_added = f"{key_prefix}_{subset_label}_res{resolution}_seed{random_state}"
+    else:  # all cells: the seed is not used
+        key_added = f"{key_prefix}_res{resolution}"
 
     labels = run_leiden_clustering_on_adata(
         adata_subset,

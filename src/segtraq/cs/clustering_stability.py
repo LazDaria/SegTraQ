@@ -24,8 +24,7 @@ def connectedness(
     use_weights: bool = False,
     min_cluster_size: int = 10,
     tables_key: str = "table",
-    key_prefix: str = "leiden_subset",
-    random_state: int = 42,
+    key_prefix: str = "leiden",
     cell_type_key: str | None = None,
     use_hvg: bool | None = None,
     exclude_gene_prefixes: str | list[str] | tuple[str, ...] | None = DEFAULT_EXCLUDE_GENE_PREFIXES,
@@ -66,11 +65,9 @@ def connectedness(
         average. Their cells still count as neighbors of other cells.
     tables_key : str, default="table"
         Key of the cell x gene table in `sdata.tables`.
-    key_prefix : str, default="leiden_subset"
+    key_prefix : str, default="leiden"
         Prefix of the Leiden cluster columns written to `sdata.tables[tables_key].obs`. The
-        columns are named `{key_prefix}_cells{n_cells}_res{resolution}_seed{random_state}`.
-    random_state : int, default=42
-        Seed for reproducibility.
+        columns are named `{key_prefix}_res{resolution}`.
     cell_type_key : str or None, default=None
         If provided, compute cluster connectedness for this clustering only.
     use_hvg : bool or None, default=None
@@ -151,7 +148,6 @@ def connectedness(
             resolution=res,
             frac_cells_subset=1.0,
             key_prefix=key_prefix,
-            random_state=random_state,
             n_neighbors=n_neighbors,
             leiden_kwargs=leiden_kwargs,
         )
@@ -185,8 +181,7 @@ def silhouette_score(
     resolution: float | list[float] = 0.2,
     metric: str = "euclidean",
     tables_key: str = "table",
-    key_prefix: str = "leiden_subset",
-    random_state: int = 42,
+    key_prefix: str = "leiden",
     cell_type_key: str | None = None,
     use_hvg: bool | None = None,
     exclude_gene_prefixes: str | list[str] | tuple[str, ...] | None = DEFAULT_EXCLUDE_GENE_PREFIXES,
@@ -214,11 +209,9 @@ def silhouette_score(
         The metric to use for silhouette score calculation.
     tables_key : str, default="table"
         Key of the cell x gene table in `sdata.tables`.
-    key_prefix : str, default="leiden_subset"
+    key_prefix : str, default="leiden"
         Prefix of the Leiden cluster columns written to `sdata.tables[tables_key].obs`. The
-        columns are named `{key_prefix}_cells{n_cells}_res{resolution}_seed{random_state}`.
-    random_state : int, default=42
-        Seed for reproducibility.
+        columns are named `{key_prefix}_res{resolution}`.
     cell_type_key : str or None, default=None
         If provided, compute the silhouette score for provided labels.
     use_hvg : bool or None, default=None
@@ -296,7 +289,6 @@ def silhouette_score(
                 resolution=res,
                 frac_cells_subset=1.0,
                 key_prefix=key_prefix,
-                random_state=random_state,
                 n_neighbors=n_neighbors,
                 leiden_kwargs=leiden_kwargs,
             )

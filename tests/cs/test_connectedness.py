@@ -8,7 +8,7 @@ from segtraq.cs.utils import _connectedness
 
 
 def test_connectedness(sdata_new):
-    cc = st.cs.connectedness(sdata_new, resolution=1.0, key_prefix="leiden_subset", random_state=42)
+    cc = st.cs.connectedness(sdata_new, resolution=1.0, key_prefix="leiden")
     assert isinstance(cc, float), "Cluster connectedness should be a float"
     assert 0 < cc <= 1, "Connectedness of Leiden clusters should be above chance and at most 1"
     assert "connectedness_leiden" in sdata_new.tables["table"].uns.keys(), (
@@ -21,14 +21,13 @@ def test_connectedness_invalid_resolution(sdata_new):
         st.cs.connectedness(
             sdata_new,
             resolution=-1,
-            key_prefix="leiden_subset",
-            random_state=42,
+            key_prefix="leiden",
         )
 
 
 def test_connectedness_single_cluster(sdata_new):
     # Use a very low resolution to force a single cluster
-    cc = st.cs.connectedness(sdata_new, resolution=0, key_prefix="leiden_single_cluster", random_state=42)
+    cc = st.cs.connectedness(sdata_new, resolution=0, key_prefix="leiden_single_cluster")
     assert np.isnan(cc), "Cluster connectedness should be NaN when only one cluster is produced"
     assert "connectedness_leiden" in sdata_new.tables["table"].uns.keys(), (
         "'connectedness_leiden' should be present in uns"

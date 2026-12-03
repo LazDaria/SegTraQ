@@ -35,11 +35,7 @@ def vertical_signal_integrity_per_cell(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Compute per-cell mean VSI by sampling a precomputed VSI map at transcript locations.
-
-    This metric assumes `vsi_map` is defined on the same coordinate system and scaling
-    as the transcript coordinates in `sdata.points[points_key]`, i.e. VSI values are
-    indexed directly by integer x/y coordinates after optional shift-to-origin.
+    Compute the mean vertical signal integrity (VSI) of ovrlpy per cell.
 
     If `ovrlp` is provided, the existing `ovrlpy.Ovrlp` object is used directly. If
     `ovrlp=None`, ovrlpy is run internally. For each transcript, the
@@ -52,8 +48,9 @@ def vertical_signal_integrity_per_cell(
         SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
         cell x gene table (`tables`).
     ovrlp : ovrlpy.Ovrlp or None, default=None
-        Precomputed ovrlpy object with VSI already calculated. If `None`, ovrlpy is run
-        internally using `n_comp`.
+        Precomputed ovrlpy object with VSI already calculated. If None, ovrlpy is run on the
+        transcripts; its number of components can be set with
+        `ovrlpy_init_kwargs={"n_components": ...}`.
     points_key : str, default="transcripts"
         Key of the transcripts in `sdata.points`.
     points_gene_key : str, default="feature_name"
@@ -75,8 +72,8 @@ def vertical_signal_integrity_per_cell(
         Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
         cell ID are unassigned.
     n_jobs : int or None, default=None
-        Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
-        cores.
+        Number of workers of ovrlpy (`n_workers` of `ovrlpy.Ovrlp`), used if `ovrlp=None`. If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
     random_state : int, default=123
         Random seed passed to `ovrlpy.Ovrlp` if `ovrlp=None`.
     ovrlpy_init_kwargs : dict or None, default=None
@@ -224,8 +221,8 @@ def similarity_top_bottom(
     random_state : int or None, default=42
         Random seed used to generate reproducible per-cell permutation streams.
     n_jobs : int or None, default=None
-        Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
-        cores.
+        Number of CPU cores used to compare the per-cell profiles in parallel. If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     inplace : bool, default=True

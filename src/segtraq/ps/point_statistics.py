@@ -97,8 +97,8 @@ def percentage_transcripts_in_compartments(
     min_intersection_area : float, default=0.0
         Minimum overlap area required to consider a nucleus a candidate for a cell.
     n_jobs : int or None, default=None
-        Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
-        cores.
+        Number of CPU cores used to match cells and nuclei (if needed). If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     predicate : str, default="intersects"
@@ -385,8 +385,8 @@ def distance_to_centroid(
     min_intersection_area : float, default=0.0
         Minimum overlap area required to consider a nucleus a candidate for a cell.
     n_jobs : int or None, default=None
-        Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
-        cores.
+        Number of CPU cores used to match cells and nuclei (if needed). If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     inplace : bool, default=True
@@ -628,8 +628,8 @@ def distance_to_membrane(
     min_intersection_area : float, default=0.0
         Minimum overlap area required to consider a nucleus a candidate for a cell.
     n_jobs : int or None, default=None
-        Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
-        cores.
+        Number of CPU cores used to match cells and nuclei (if needed). If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     signed : bool, default=True
