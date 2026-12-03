@@ -327,8 +327,10 @@ def distance_to_centroid(
     """
     Compute the distance between the mean position of each cell's transcripts and a centroid.
 
-    The centroid is that of the cell or of its matched nucleus (`centroid_region`). A large distance
-    means that the transcripts of the cell are shifted towards one side.
+    The centroid is that of the cell or of its matched nucleus (`centroid_region`). Transcripts spread
+    evenly around the centroid give a small distance, even if they lie far from it; a large distance
+    means that the transcripts are concentrated in one part of the cell. A normalized version divides the
+    distance by the square root of the cell area.
 
     Parameters
     ----------
