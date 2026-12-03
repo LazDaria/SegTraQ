@@ -46,27 +46,25 @@ def match_nuclei_to_cells(
     sdata : SpatialData
         SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
         cell x gene table (`tables`).
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `sdata.tables[tables_key].obs` with the cell IDs.
-    shapes_key : str, default="cell_boundaries"
+    shapes_key : str, default='cell_boundaries'
         Key of the cell boundaries in `sdata.shapes`.
-    nucleus_shapes_key : str, default="nucleus_boundaries"
+    nucleus_shapes_key : str, default='nucleus_boundaries'
         Key in `sdata.shapes` for nucleus boundary polygons, if available.
-    select_by : str, default="nucleus_fraction"
-        Score used to select the best-matching nucleus per cell. Options:
-        - "iou": maximize Intersection-over-Union (cell vs nucleus).
-        - "nucleus_fraction": maximize area(cell ∩ nucleus) / area(nucleus).
-        If multiple nuclei have the same score (e.g. fully inside the cell), the
-        larger nucleus (by area) is selected.
+    select_by : str, default='nucleus_fraction'
+        Score used to select the best-matching nucleus per cell: `'iou'` (intersection over union)
+        or `'nucleus_fraction'` (area(cell ∩ nucleus) / area(nucleus)). If several nuclei have the
+        same score (e.g. fully inside the cell), the larger one is selected.
     min_intersection_area : float, default=0.0
         Minimum area (cell ∩ nucleus) required to consider a nucleus as a candidate.
         Overlaps <= this threshold are ignored.
     n_jobs : int or None, default=None
         Number of CPU cores used to process the cells in parallel. If None,
         `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
-    parallel_backend : str, default="threading"
+    parallel_backend : str, default='threading'
         Backend used by joblib for parallelization.
     inplace : bool, default=True
         If True, store the returned columns in `sdata.tables[tables_key].obs`.
@@ -188,32 +186,32 @@ def similarity_nucleus_cell(
     sdata : SpatialData
         SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
         cell x gene table (`tables`).
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
-    shapes_key : str, default="cell_boundaries"
+    shapes_key : str, default='cell_boundaries'
         Key of the cell boundaries in `sdata.shapes`.
-    nucleus_shapes_key : str, default="nucleus_boundaries"
+    nucleus_shapes_key : str, default='nucleus_boundaries'
         Key in `sdata.shapes` for nucleus boundary polygons.
-    points_key : str, default="transcripts"
+    points_key : str, default='transcripts'
         Key of the transcripts in `sdata.points`.
-    points_cell_id_key : str, default="cell_id"
+    points_cell_id_key : str, default='cell_id'
         Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
         assigned to.
-    points_background_id : str, int or None, default="UNASSIGNED"
+    points_background_id : str, int or None, default='UNASSIGNED'
         Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
         cell ID are unassigned.
-    points_gene_key : str, default="feature_name"
+    points_gene_key : str, default='feature_name'
         Column in `sdata.points[points_key]` with the gene name of each transcript.
-    points_x_key : str, default="x"
+    points_x_key : str, default='x'
         Column in `sdata.points[points_key]` with the x coordinate of each transcript.
-    points_y_key : str, default="y"
+    points_y_key : str, default='y'
         Column in `sdata.points[points_key]` with the y coordinate of each transcript.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
-        Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=('MT-', 'RPL', 'RPS')
+        Gene prefixes excluded. By default (``('MT-', 'RPL', 'RPS')``), mitochondrial
         and ribosomal genes are excluded. Set to None to use all genes.
     min_transcripts : int, default=10
         Minimum number of transcripts required in both cell and nucleus.
@@ -221,18 +219,17 @@ def similarity_nucleus_cell(
         Minimum number of non-zero genes required across cell and nucleus.
     scale : float, default=1e4
         Scale factor used for the PFlog1pPF transformation.
-    select_by : str, default="nucleus_fraction"
-        Score used to select the best-matching nucleus per cell. Options:
-        - "iou": maximize Intersection-over-Union (cell vs nucleus).
-        - "nucleus_fraction": maximize area(cell ∩ nucleus) / area(nucleus).
-        If multiple nuclei have the same score, the larger nucleus is selected.
+    select_by : str, default='nucleus_fraction'
+        Score used to select the best-matching nucleus per cell: `'iou'` (intersection over union)
+        or `'nucleus_fraction'` (area(cell ∩ nucleus) / area(nucleus)). If several nuclei have the
+        same score (e.g. fully inside the cell), the larger one is selected.
     min_intersection_area : float, default=0.0
         Minimum area(cell ∩ nucleus) required to consider a nucleus as a
         candidate. Overlaps <= this threshold are ignored.
     n_jobs : int or None, default=None
         Number of CPU cores used to process the cells in parallel. If None,
         `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
-    parallel_backend : str, default="threading"
+    parallel_backend : str, default='threading'
         Backend used by joblib for parallelization.
     inplace : bool, default=True
         If True, store the returned columns and `num_nuclei` in `sdata.tables[tables_key].obs`.
@@ -463,32 +460,32 @@ def similarity_nucleus_cytoplasm(
     sdata : SpatialData
         SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
         cell x gene table (`tables`).
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
-    shapes_key : str, default="cell_boundaries"
+    shapes_key : str, default='cell_boundaries'
         Key of the cell boundaries in `sdata.shapes`.
-    nucleus_shapes_key : str, default="nucleus_boundaries"
+    nucleus_shapes_key : str, default='nucleus_boundaries'
         Key in `sdata.shapes` for nucleus boundary polygons.
-    points_key : str, default="transcripts"
+    points_key : str, default='transcripts'
         Key of the transcripts in `sdata.points`.
-    points_cell_id_key : str, default="cell_id"
+    points_cell_id_key : str, default='cell_id'
         Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
         assigned to.
-    points_background_id : str, int or None, default="UNASSIGNED"
+    points_background_id : str, int or None, default='UNASSIGNED'
         Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
         cell ID are unassigned.
-    points_gene_key : str, default="feature_name"
+    points_gene_key : str, default='feature_name'
         Column in `sdata.points[points_key]` with the gene name of each transcript.
-    points_x_key : str, default="x"
+    points_x_key : str, default='x'
         Column in `sdata.points[points_key]` with the x coordinate of each transcript.
-    points_y_key : str, default="y"
+    points_y_key : str, default='y'
         Column in `sdata.points[points_key]` with the y coordinate of each transcript.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
-        Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=('MT-', 'RPL', 'RPS')
+        Gene prefixes excluded. By default (``('MT-', 'RPL', 'RPS')``), mitochondrial
         and ribosomal genes are excluded. Set to None to use all genes.
     min_transcripts : int, default=10
         Minimum number of transcripts required in both nuclear and
@@ -498,18 +495,17 @@ def similarity_nucleus_cytoplasm(
         cytoplasmic regions.
     scale : float, default=1e4
         Common target sum used for the first and second proportional-fitting steps.
-    select_by : str, default="nucleus_fraction"
-        Score used to select the best-matching nucleus per cell. Options:
-        - "iou": maximize Intersection-over-Union (cell vs nucleus).
-        - "nucleus_fraction": maximize area(cell ∩ nucleus) / area(nucleus).
-        If multiple nuclei have the same score, the larger nucleus is selected.
+    select_by : str, default='nucleus_fraction'
+        Score used to select the best-matching nucleus per cell: `'iou'` (intersection over union)
+        or `'nucleus_fraction'` (area(cell ∩ nucleus) / area(nucleus)). If several nuclei have the
+        same score (e.g. fully inside the cell), the larger one is selected.
     min_intersection_area : float, default=0.0
         Minimum area (cell ∩ nucleus) required to consider a nucleus as a
         candidate. Overlaps <= this threshold are ignored.
     n_jobs : int or None, default=None
         Number of CPU cores used to process the cells in parallel. If None,
         `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
-    parallel_backend : str, default="threading"
+    parallel_backend : str, default='threading'
         Backend used by joblib for parallelization.
     inplace : bool, default=True
         If True, store the returned columns in `sdata.tables[tables_key].obs`.
@@ -722,30 +718,30 @@ def border_admixture_score(
     sdata : SpatialData
         SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
         cell x gene table (`tables`).
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
-    shapes_key : str, default="cell_boundaries"
+    shapes_key : str, default='cell_boundaries'
         Key of the cell boundaries in `sdata.shapes`.
-    points_key : str, default="transcripts"
+    points_key : str, default='transcripts'
         Key of the transcripts in `sdata.points`.
-    points_cell_id_key : str, default="cell_id"
+    points_cell_id_key : str, default='cell_id'
         Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
         assigned to.
-    points_background_id : str, int or None, default="UNASSIGNED"
+    points_background_id : str, int or None, default='UNASSIGNED'
         Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
         cell ID are unassigned.
-    points_x_key : str, default="x"
+    points_x_key : str, default='x'
         Column in `sdata.points[points_key]` with the x coordinate of each transcript.
-    points_y_key : str, default="y"
+    points_y_key : str, default='y'
         Column in `sdata.points[points_key]` with the y coordinate of each transcript.
-    points_gene_key : str, default="feature_name"
+    points_gene_key : str, default='feature_name'
         Column in `sdata.points[points_key]` with the gene name of each transcript.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
-        Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=('MT-', 'RPL', 'RPS')
+        Gene prefixes excluded. By default (``('MT-', 'RPL', 'RPS')``), mitochondrial
         and ribosomal genes are excluded. Set to None to use all genes.
     border_fraction_of_radius : float, default=0.2
         Fraction of the equivalent radius used to define the thickness of the
@@ -769,7 +765,7 @@ def border_admixture_score(
     n_jobs : int or None, default=None
         Number of CPU cores used to process the cells in parallel. If None,
         `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
-    parallel_backend : str, default="threading"
+    parallel_backend : str, default='threading'
         Backend used by joblib for parallelization.
     inplace : bool, default=True
         If True, store the returned columns in `sdata.tables[tables_key].obs`.
@@ -779,8 +775,8 @@ def border_admixture_score(
     pd.DataFrame
         One row per cell with `border_admixture_score` and `border_admixture_p_value`.
         If `inplace=True`, the columns are also stored in `sdata.tables[tables_key].obs`. In any
-        case, the center and border regions of the cells are added as `sdata.shapes["cell_centers"]`
-        and `sdata.shapes["cell_borders"]`.
+        case, the center and border regions of the cells are added as `sdata.shapes['cell_centers']`
+        and `sdata.shapes['cell_borders']`.
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs

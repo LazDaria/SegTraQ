@@ -23,7 +23,7 @@
 #  <img src='../_static/img/docs/region_similarity.png' width='90%' />
 # </center>
 # 
-# Regions with few transcripts can look different by chance. SegTraQ therefore subtracts the similarity expected by chance, estimated by randomly redistributing each cell's transcripts between its regions. A score around 0 means "as expected". A small p-value (for example below 0.05) means that random redistributions rarely give a similarity this low, so the difference between the regions is unlikely to be due to chance alone.
+# Regions with few transcripts can look different by chance. SegTraQ therefore subtracts the similarity expected by chance, estimated by randomly redistributing each cell's transcripts between its regions. A score around 0 means 'as expected'. A small p-value (for example below 0.05) means that random redistributions rarely give a similarity this low, so the difference between the regions is unlikely to be due to chance alone.
 # 
 # We use a crop of a Xenium human breast cancer sample. Most metrics need nucleus boundaries.
 

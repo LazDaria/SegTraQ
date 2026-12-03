@@ -83,7 +83,7 @@ for s in st.values():
 # ## Distance to the centroid
 # 
 # `distance_to_centroid` measures how far the mean position of a cell's transcripts is from the
-# centroid of the cell (or of its nucleus, `centroid_region="nucleus"`). The distance is divided by
+# centroid of the cell (or of its nucleus, `centroid_region='nucleus'`). The distance is divided by
 # the square root of the cell area, so that cells of different size can be compared. 
 # 
 # Proseg assigns transcripts that lie outside its cell boundaries. With
@@ -99,7 +99,7 @@ for restrict in [False, True]:
 # ## Distance to the membrane
 # 
 # `distance_to_membrane` gives the mean distance of a cell's transcripts to its boundary (or to its
-# nucleus boundary, `membrane_region="nucleus"`). Distances are signed: positive inside the cell,
+# nucleus boundary, `membrane_region='nucleus'`). Distances are signed: positive inside the cell,
 # negative outside.
 
 # %%

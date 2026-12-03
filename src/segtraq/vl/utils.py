@@ -82,18 +82,18 @@ def _run_ovrlpy(
         cell x gene table (`tables`).
     n_jobs : int
         Number of workers passed to `ovrlpy.Ovrlp`.
-    points_key : str, default="transcripts"
+    points_key : str, default='transcripts'
         Key of the transcripts in `sdata.points`.
-    points_gene_key : str, default="feature_name"
+    points_gene_key : str, default='feature_name'
         Column in `sdata.points[points_key]` with the gene name of each transcript.
-    points_cell_id_key : str, default="cell_id"
+    points_cell_id_key : str, default='cell_id'
         Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
         assigned to.
-    points_x_key : str, default="x"
+    points_x_key : str, default='x'
         Column in `sdata.points[points_key]` with the x coordinate of each transcript.
-    points_y_key : str, default="y"
+    points_y_key : str, default='y'
         Column in `sdata.points[points_key]` with the y coordinate of each transcript.
-    points_z_key : str, default="z"
+    points_z_key : str, default='z'
         Column in `sdata.points[points_key]` with the z coordinate of each transcript.
     random_state : int, default=123
         Random seed passed to `ovrlpy.Ovrlp` to ensure reproducible results.

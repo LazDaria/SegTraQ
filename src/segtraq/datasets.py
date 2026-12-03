@@ -1,6 +1,6 @@
 """Example datasets used in the tutorials.
 
-Files are downloaded once and cached. The cache is ``pooch.os_cache("segtraq")`` (for example
+Files are downloaded once and cached. The cache is ``pooch.os_cache('segtraq')`` (for example
 ``~/.cache/segtraq`` on Linux); set the environment variable ``SEGTRAQ_DATA_DIR`` to use another
 folder. Set ``SEGTRAQ_DATA_SOURCE`` to one or more local folders (separated by ``os.pathsep``) that
 contain the files to skip the download.
@@ -57,7 +57,7 @@ def cache_dir() -> Path:
     -------
     Path
         The value of the environment variable ``SEGTRAQ_DATA_DIR`` if it is set, otherwise
-        ``pooch.os_cache("segtraq")``.
+        ``pooch.os_cache('segtraq')``.
     """
     import pooch
 
@@ -229,11 +229,11 @@ def reference(tissue: Literal["breast", "ovarian", "lung"]) -> ad.AnnData:
 
     Parameters
     ----------
-    tissue : {"breast", "ovarian", "lung"}
-        ``"breast"``: Janesick et al. Chromium, cell types in ``obs["celltype_major"]``.
-        ``"ovarian"``: 10x Flex ovarian cancer, cell types in ``obs["transfer_label"]``.
-        ``"lung"``: Lee et al. lung adenocarcinoma, cell types in ``obs["author_cell_type_level_1"]``,
-        gene symbols in ``var["gene_symbol"]``.
+    tissue : {'breast', 'ovarian', 'lung'}
+        ``'breast'``: Janesick et al. Chromium, cell types in ``obs['celltype_major']``.
+        ``'ovarian'``: 10x Flex ovarian cancer, cell types in ``obs['transfer_label']``.
+        ``'lung'``: Lee et al. lung adenocarcinoma, cell types in ``obs['author_cell_type_level_1']``,
+        gene symbols in ``var['gene_symbol']``.
 
     Returns
     -------

@@ -62,9 +62,9 @@ def connectedness(
     min_cluster_size : int, default=10
         Clusters (or cell types) with fewer cells than this are not included in the
         average. Their cells still count as neighbors of other cells.
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    key_prefix : str, default="leiden"
+    key_prefix : str, default='leiden'
         Prefix of the Leiden cluster columns written to `sdata.tables[tables_key].obs`. The
         columns are named `{key_prefix}_res{resolution}`.
     cell_type_key : str or None, default=None
@@ -72,8 +72,8 @@ def connectedness(
     use_hvg : bool or None, default=None
         If `None`, use 2,000 HVGs for PCA when the panel contains more than
         8,000 genes. If `True`, always use HVGs. If `False`, use all genes.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
-        Gene prefixes excluded from PCA feature selection. By default (``("MT-", "RPL", "RPS")``),
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=('MT-', 'RPL', 'RPS')
+        Gene prefixes excluded from PCA feature selection. By default (``('MT-', 'RPL', 'RPS')``),
         mitochondrial and ribosomal genes are excluded. This filtering is
         applied independently of HVG selection. Set to None to use all genes.
     n_neighbors : int, default=15
@@ -84,8 +84,8 @@ def connectedness(
         Target sum for normalization in `scanpy.pp.normalize_total()` before PCA.
     inplace : bool, default=True
         If True, store the connectedness in
-        `sdata.tables[tables_key].uns["connectedness_<cell_type_key>"]`, or in
-        `uns["connectedness_leiden"]` without `cell_type_key`.
+        `sdata.tables[tables_key].uns['connectedness_<cell_type_key>']`, or in
+        `uns['connectedness_leiden']` without `cell_type_key`.
     leiden_kwargs : dict or None, default=None
         Additional keyword arguments to pass to `scanpy.tl.leiden()`.
         For example, `flavor='igraph'` can be used to specify the Leiden implementation.
@@ -101,11 +101,11 @@ def connectedness(
         Connectedness of `cell_type_key`, or the highest connectedness across resolutions. NaN if
         fewer than two clusters have at least `min_cluster_size` cells.
         If `inplace=True`, also stored in
-        `sdata.tables[tables_key].uns["connectedness_<cell_type_key>"]`, or in
-        `uns["connectedness_leiden"]` without `cell_type_key`. In any case, the normalized counts
-        (`layers["norm_log_segtraq"]`), the PCA (`X_pca_segtraq`), the kNN graph
+        `sdata.tables[tables_key].uns['connectedness_<cell_type_key>']`, or in
+        `uns['connectedness_leiden']` without `cell_type_key`. In any case, the normalized counts
+        (`layers['norm_log_segtraq']`), the PCA (`X_pca_segtraq`), the kNN graph
         (`neighbors_segtraq`) and, without `cell_type_key`, the Leiden labels
-        (`obs["<key_prefix>_res<resolution>"]`) are added to the table.
+        (`obs['<key_prefix>_res<resolution>']`) are added to the table.
     """
     adata = _prepare_cs_adata(
         sdata,
@@ -217,11 +217,11 @@ def silhouette_score(
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     resolution : float or list of float, default=0.2
         The resolution parameter(s) for Leiden clustering.
-    metric : str, default="euclidean"
+    metric : str, default='euclidean'
         The metric to use for silhouette score calculation.
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    key_prefix : str, default="leiden"
+    key_prefix : str, default='leiden'
         Prefix of the Leiden cluster columns written to `sdata.tables[tables_key].obs`. The
         columns are named `{key_prefix}_res{resolution}`.
     cell_type_key : str or None, default=None
@@ -229,8 +229,8 @@ def silhouette_score(
     use_hvg : bool or None, default=None
         If `None`, use 2,000 HVGs for PCA when the panel contains more than
         8,000 genes. If `True`, always use HVGs. If `False`, use all genes.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
-        Gene prefixes excluded from PCA feature selection. By default (``("MT-", "RPL", "RPS")``),
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=('MT-', 'RPL', 'RPS')
+        Gene prefixes excluded from PCA feature selection. By default (``('MT-', 'RPL', 'RPS')``),
         mitochondrial and ribosomal genes are excluded. This filtering is
         applied independently of HVG selection. Set to None to use all genes.
     n_neighbors : int, default=15
@@ -241,8 +241,8 @@ def silhouette_score(
         Target sum for normalization in `scanpy.pp.normalize_total()` before PCA.
     inplace : bool, default=True
         If True, store the score in
-        `sdata.tables[tables_key].uns["silhouette_score_<cell_type_key>"]`, or in
-        `uns["silhouette_score_leiden"]` without `cell_type_key`.
+        `sdata.tables[tables_key].uns['silhouette_score_<cell_type_key>']`, or in
+        `uns['silhouette_score_leiden']` without `cell_type_key`.
     leiden_kwargs : dict or None, default=None
         Additional keyword arguments to pass to `scanpy.tl.leiden()`.
         For example, `flavor='igraph'` can be used to specify the Leiden implementation.
@@ -258,11 +258,11 @@ def silhouette_score(
         Silhouette score of `cell_type_key`, or the highest score across resolutions. NaN if there
         are fewer than two clusters.
         If `inplace=True`, also stored in
-        `sdata.tables[tables_key].uns["silhouette_score_<cell_type_key>"]`, or in
-        `uns["silhouette_score_leiden"]` without `cell_type_key`. In any case, the normalized counts
-        (`layers["norm_log_segtraq"]`), the PCA (`X_pca_segtraq`), the kNN graph
+        `sdata.tables[tables_key].uns['silhouette_score_<cell_type_key>']`, or in
+        `uns['silhouette_score_leiden']` without `cell_type_key`. In any case, the normalized counts
+        (`layers['norm_log_segtraq']`), the PCA (`X_pca_segtraq`), the kNN graph
         (`neighbors_segtraq`) and, without `cell_type_key`, the Leiden labels
-        (`obs["<key_prefix>_res<resolution>"]`) are added to the table.
+        (`obs['<key_prefix>_res<resolution>']`) are added to the table.
     """
     adata = _prepare_cs_adata(
         sdata,

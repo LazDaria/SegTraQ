@@ -21,7 +21,7 @@
 # pip install segtraq
 # ```
 # 
-# For the RCTD contamination metric, install `pip install "segtraq[rctd]"`.
+# For the RCTD contamination metric, install `pip install 'segtraq[rctd]'`.
 # 
 # This tutorial computes all SegTraQ metrics for a small example. The data are downloaded
 # automatically the first time (see `segtraq.datasets`).
@@ -68,8 +68,8 @@ st.run_all(adata_ref=adata_ref, ref_cell_type="celltype_major")
 
 # %% [markdown]
 # Modules that cannot run with the available data are skipped with a message. Metrics with a longer runtime are off by
-# default: RCTD contamination (`supervised_kwargs={"run_rctd": True}`) and the vertical signal
-# integrity of ovrlpy (`volume_kwargs={"run_ovrlpy": True}`).
+# default: RCTD contamination (`supervised_kwargs={'run_rctd': True}`) and the vertical signal
+# integrity of ovrlpy (`volume_kwargs={'run_ovrlpy': True}`).
 # 
 # ## Results
 # 
@@ -92,7 +92,7 @@ for key in ["num_cells", "perc_unassigned_transcripts", "connectedness_transferr
 st.sdata.pl.render_shapes("cell_boundaries", color="cell_area").pl.show()
 
 # %% [markdown]
-# Write the object to disk using `st.sdata.write("xenium_segtraq.zarr")`.
+# Write the object to disk using `st.sdata.write('xenium_segtraq.zarr')`.
 # 
 # ## Next steps
 # 

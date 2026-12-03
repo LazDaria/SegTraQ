@@ -52,50 +52,50 @@ def percentage_transcripts_in_compartments(
         String or list of strings indicating the feature/gene(s) to calculate the mean transcript coordinates on.
         If None, all genes except those matching `exclude_gene_prefixes`
         are used.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
-        Gene prefixes excluded when `genes=None`. By default (``("MT-", "RPL", "RPS")``), mitochondrial
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=('MT-', 'RPL', 'RPS')
+        Gene prefixes excluded when `genes=None`. By default (``('MT-', 'RPL', 'RPS')``), mitochondrial
         and ribosomal genes are excluded. Has no effect when `genes` is
         explicitly specified. Set to None to use all genes.
-    cell_type_key : str, default="transferred_cell_type"
+    cell_type_key : str, default='transferred_cell_type'
         Column in `sdata.tables[tables_key].obs` with cell-type labels.
     cell_type_query : str, list[str] or None, default=None
         If provided, compute the metric only for cells whose `cell_type_key` matches these label(s).
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
-    shapes_key : str, default="cell_boundaries"
+    shapes_key : str, default='cell_boundaries'
         Key of the cell boundaries in `sdata.shapes`.
-    nucleus_shapes_key : str or None, default="nucleus_boundaries"
-        Key in `sdata.shapes` for nucleus boundary polygons (required if `centroid_region="nucleus"`).
-    points_key : str, default="transcripts"
+    nucleus_shapes_key : str or None, default='nucleus_boundaries'
+        Key in `sdata.shapes` for nucleus boundary polygons (required if `centroid_region='nucleus'`).
+    points_key : str, default='transcripts'
         Key of the transcripts in `sdata.points`.
-    points_cell_id_key : str, default="cell_id"
+    points_cell_id_key : str, default='cell_id'
         Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
         assigned to.
-    points_background_id : str, int or None, default="UNASSIGNED"
+    points_background_id : str, int or None, default='UNASSIGNED'
         Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
         cell ID are unassigned.
-    points_gene_key : str, default="feature_name"
+    points_gene_key : str, default='feature_name'
         Column in `sdata.points[points_key]` with the gene name of each transcript.
-    points_x_key : str, default="x"
+    points_x_key : str, default='x'
         Column in `sdata.points[points_key]` with the x coordinate of each transcript.
-    points_y_key : str, default="y"
+    points_y_key : str, default='y'
         Column in `sdata.points[points_key]` with the y coordinate of each transcript.
-    select_by : {"iou","nucleus_fraction"}, default="nucleus_fraction"
-        Criterion to choose the best nucleus for each cell when `centroid_region="nucleus"`.
+    select_by : {'iou','nucleus_fraction'}, default='nucleus_fraction'
+        Criterion to choose the best nucleus for each cell when `centroid_region='nucleus'`.
     min_intersection_area : float, default=0.0
         Minimum overlap area required to consider a nucleus a candidate for a cell.
     n_jobs : int or None, default=None
         Number of CPU cores used to match cells and nuclei (if needed). If None,
         `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
-    parallel_backend : str, default="threading"
+    parallel_backend : str, default='threading'
         Backend used by joblib for parallelization.
-    predicate : str, default="intersects"
+    predicate : str, default='intersects'
         Geometric predicate used to assign transcripts to cell or nucleus polygons during
-        spatial joins (e.g. "covers" includes boundary points, "intersects" is more permissive).
+        spatial joins (e.g. 'covers' includes boundary points, 'intersects' is more permissive).
     inplace : bool, default=True
         If True, store the returned columns except `num_total_<feature>` in `sdata.tables[tables_key].obs`.
 
@@ -346,52 +346,52 @@ def distance_to_centroid(
         String or list of strings indicating the feature/gene(s) to calculate the mean transcript coordinates on.
         If None, all genes except those matching `exclude_gene_prefixes`
         are used.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
-        Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=('MT-', 'RPL', 'RPS')
+        Gene prefixes excluded. By default (``('MT-', 'RPL', 'RPS')``), mitochondrial
         and ribosomal genes are excluded.
-    cell_type_key : str, default="transferred_cell_type"
+    cell_type_key : str, default='transferred_cell_type'
         Column in `sdata.tables[tables_key].obs` with cell-type labels.
     cell_type_query : str, list[str] or None, default=None
         If provided, compute the metric only for cells whose `cell_type_key` matches these label(s).
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `sdata.tables[tables_key].obs` with the cell IDs.
-    tables_area_key : str, default="cell_area"
+    tables_area_key : str, default='cell_area'
         Column in the table with cell area (used for normalization).
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
-    points_gene_key : str, default="feature_name"
+    points_gene_key : str, default='feature_name'
         Column in `sdata.points[points_key]` with the gene name of each transcript.
-    points_key : str, default="transcripts"
+    points_key : str, default='transcripts'
         Key of the transcripts in `sdata.points`.
-    points_cell_id_key : str, default="cell_id"
+    points_cell_id_key : str, default='cell_id'
         Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
         assigned to.
-    points_background_id : str, int or None, default="UNASSIGNED"
+    points_background_id : str, int or None, default='UNASSIGNED'
         Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
         cell ID are unassigned.
-    points_x_key : str, default="x"
+    points_x_key : str, default='x'
         Column in `sdata.points[points_key]` with the x coordinate of each transcript.
-    points_y_key : str, default="y"
+    points_y_key : str, default='y'
         Column in `sdata.points[points_key]` with the y coordinate of each transcript.
-    shapes_key : str, default="cell_boundaries"
+    shapes_key : str, default='cell_boundaries'
         Key of the cell boundaries in `sdata.shapes`.
-    nucleus_shapes_key : str or None, default="nucleus_boundaries"
-        Key in `sdata.shapes` for nucleus boundary polygons (required if `centroid_region="nucleus"`).
-    centroid_region : {"cell","nucleus"}, default="cell"
+    nucleus_shapes_key : str or None, default='nucleus_boundaries'
+        Key in `sdata.shapes` for nucleus boundary polygons (required if `centroid_region='nucleus'`).
+    centroid_region : {'cell','nucleus'}, default='cell'
         Which shape centroid to use as the reference for distances.
     restrict_to_within_boundary : bool, default=False
         If True, keep only transcripts that fall within the cell boundary.
         Uses `covers`, so points on the boundary are included.
-    select_by : {"iou","nucleus_fraction"}, default="nucleus_fraction"
-        Criterion to choose the best nucleus for each cell when `centroid_region="nucleus"`.
+    select_by : {'iou','nucleus_fraction'}, default='nucleus_fraction'
+        Criterion to choose the best nucleus for each cell when `centroid_region='nucleus'`.
     min_intersection_area : float, default=0.0
         Minimum overlap area required to consider a nucleus a candidate for a cell.
     n_jobs : int or None, default=None
         Number of CPU cores used to match cells and nuclei (if needed). If None,
         `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
-    parallel_backend : str, default="threading"
+    parallel_backend : str, default='threading'
         Backend used by joblib for parallelization.
     inplace : bool, default=True
         If True, store the normalized distance in `sdata.tables[tables_key].obs`.
@@ -585,52 +585,52 @@ def distance_to_membrane(
         String or list of strings indicating the feature/gene(s) to calculate the mean transcript distances on.
         If None, all genes except those matching `exclude_gene_prefixes`
         are used.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
-        Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=('MT-', 'RPL', 'RPS')
+        Gene prefixes excluded. By default (``('MT-', 'RPL', 'RPS')``), mitochondrial
         and ribosomal genes are excluded.
-    cell_type_key : str, default="transferred_cell_type"
+    cell_type_key : str, default='transferred_cell_type'
         Column in `sdata.tables[tables_key].obs` with cell-type labels.
     cell_type_query : str, list[str] or None, default=None
         If provided, compute the metric only for cells whose `cell_type_key` matches these label(s).
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `sdata.tables[tables_key].obs` with the cell IDs.
-    tables_area_key : str, default="cell_area"
+    tables_area_key : str, default='cell_area'
         Column in the table with cell area (used for normalization).
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
-    points_gene_key : str, default="feature_name"
+    points_gene_key : str, default='feature_name'
         Column in `sdata.points[points_key]` with the gene name of each transcript.
-    points_key : str, default="transcripts"
+    points_key : str, default='transcripts'
         Key of the transcripts in `sdata.points`.
-    points_cell_id_key : str, default="cell_id"
+    points_cell_id_key : str, default='cell_id'
         Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
         assigned to.
-    points_background_id : str, int or None, default="UNASSIGNED"
+    points_background_id : str, int or None, default='UNASSIGNED'
         Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
         cell ID are unassigned.
-    points_x_key : str, default="x"
+    points_x_key : str, default='x'
         Column in `sdata.points[points_key]` with the x coordinate of each transcript.
-    points_y_key : str, default="y"
+    points_y_key : str, default='y'
         Column in `sdata.points[points_key]` with the y coordinate of each transcript.
-    shapes_key : str, default="cell_boundaries"
+    shapes_key : str, default='cell_boundaries'
         Key of the cell boundaries in `sdata.shapes`.
-    nucleus_shapes_key : str or None, default="nucleus_boundaries"
-        Key in `sdata.shapes` for nucleus boundary polygons (required if `membrane_region="nucleus"`).
-    membrane_region : {"cell","nucleus"}, default="cell"
+    nucleus_shapes_key : str or None, default='nucleus_boundaries'
+        Key in `sdata.shapes` for nucleus boundary polygons (required if `membrane_region='nucleus'`).
+    membrane_region : {'cell','nucleus'}, default='cell'
         Which boundary to use when computing distances.
     restrict_to_within_boundary : bool, default=False
         If True, keep only transcripts that fall within the cell boundary (uses `covers`,
         so boundary points are included).
-    select_by : {"iou","nucleus_fraction"}, default="nucleus_fraction"
-        Criterion to choose the best nucleus for each cell when `membrane_region="nucleus"`.
+    select_by : {'iou','nucleus_fraction'}, default='nucleus_fraction'
+        Criterion to choose the best nucleus for each cell when `membrane_region='nucleus'`.
     min_intersection_area : float, default=0.0
         Minimum overlap area required to consider a nucleus a candidate for a cell.
     n_jobs : int or None, default=None
         Number of CPU cores used to match cells and nuclei (if needed). If None,
         `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
-    parallel_backend : str, default="threading"
+    parallel_backend : str, default='threading'
         Backend used by joblib for parallelization.
     signed : bool, default=True
         If True, returns signed distances (positive if transcript is inside/on the polygon,
@@ -848,34 +848,34 @@ def membrane_distance_skewness(
         String or list of strings indicating the feature/gene(s) to calculate the mean transcript distances on.
         If None, all genes except those matching `exclude_gene_prefixes`
         are used.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
-        Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=('MT-', 'RPL', 'RPS')
+        Gene prefixes excluded. By default (``('MT-', 'RPL', 'RPS')``), mitochondrial
         and ribosomal genes are excluded.
-    cell_type_key : str, default="transferred_cell_type"
+    cell_type_key : str, default='transferred_cell_type'
         Column in `sdata.tables[tables_key].obs` with cell-type labels.
     cell_type_query : str, list[str] or None, default=None
         If provided, compute the metric only for cells whose `cell_type_key` matches these label(s).
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
-    points_gene_key : str, default="feature_name"
+    points_gene_key : str, default='feature_name'
         Column in `sdata.points[points_key]` with the gene name of each transcript.
-    points_key : str, default="transcripts"
+    points_key : str, default='transcripts'
         Key of the transcripts in `sdata.points`.
-    points_cell_id_key : str, default="cell_id"
+    points_cell_id_key : str, default='cell_id'
         Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
         assigned to.
-    points_background_id : str, int or None, default="UNASSIGNED"
+    points_background_id : str, int or None, default='UNASSIGNED'
         Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
         cell ID are unassigned.
-    points_x_key : str, default="x"
+    points_x_key : str, default='x'
         Column in `sdata.points[points_key]` with the x coordinate of each transcript.
-    points_y_key : str, default="y"
+    points_y_key : str, default='y'
         Column in `sdata.points[points_key]` with the y coordinate of each transcript.
-    shapes_key : str, default="cell_boundaries"
+    shapes_key : str, default='cell_boundaries'
         Key of the cell boundaries in `sdata.shapes`.
     min_transcripts : int, default=5
         Minimum number of transcripts required to compute a skewness.
