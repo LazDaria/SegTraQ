@@ -27,6 +27,8 @@ extensions = [
     "IPython.sphinxext.ipython_console_highlighting",
 ]
 
+default_role = "literal"  # `text` in docstrings renders as inline code, not italic
+
 nbsphinx_execute = "never"  # notebooks arrive pre-executed
 nbsphinx_execute_arguments = [
     "--InlineBackend.print_figure_kwargs={'bbox_inches': 'tight', 'transparent': True}",
