@@ -1,3 +1,5 @@
+import warnings
+
 import anndata as ad
 import numpy as np
 import pandas as pd
@@ -5,7 +7,6 @@ import scanpy as sc
 import scipy.sparse as sp
 import spatialdata as sd
 from anndata import AnnData
-from sklearn.metrics import adjusted_rand_score, confusion_matrix
 
 from ..constants import (
     CONNECTIVITIES_KEY,
@@ -303,143 +304,28 @@ def run_leiden_clustering_on_random_subset(
     return key_added, labels.values
 
 
-def ari_pairwise(adata: ad.AnnData, cluster_keys: list[str]) -> np.ndarray:
-    """
-    Compute the pairwise adjusted Rand index (ARI) for given cluster keys in an AnnData object.
-    Handles non-overlapping label sets by restricting to rows where both labels exist.
-
-    Parameters
-    ----------
-    adata : ad.AnnData
-        The AnnData object containing cluster labels in `.obs`.
-    cluster_keys : list of str
-        List of keys in `adata.obs` representing different clusterings.
-    Returns
-    -------
-    np.ndarray
-        A symmetric matrix of pairwise ARI scores.
-    """
-
-    n = len(cluster_keys)
-    assert n > 1, "At least two cluster keys are required to compute pairwise ARI."
-
-    # Ensure all keys exist
-    for key in cluster_keys:
-        if key not in adata.obs:
-            raise ValueError(f"Cluster key '{key}' not found in adata.obs.")
-
-    ARI_matrix = np.zeros((n, n))
-
-    for i in range(n):
-        for j in range(i + 1, n):
-            labels_i = adata.obs[cluster_keys[i]]
-            labels_j = adata.obs[cluster_keys[j]]
-
-            # Restrict to cells with non-missing labels in both clusterings
-            mask = labels_i.notna() & labels_j.notna()
-
-            labels_i_valid = labels_i[mask]
-            labels_j_valid = labels_j[mask]
-
-            # If no overlapping labels → ARI undefined → set NaN
-            if len(labels_i_valid) == 0:
-                ARI_matrix[i, j] = ARI_matrix[j, i] = np.nan
-                continue
-
-            ari = adjusted_rand_score(labels_i_valid, labels_j_valid)
-            ARI_matrix[i, j] = ARI_matrix[j, i] = ari
-
-    np.fill_diagonal(ARI_matrix, 1.0)
-    return ARI_matrix
-
-
-def ari_mean(ari_matrix: np.ndarray) -> float:
-    """
-    Compute the mean ARI from the pairwise ARI matrix.
-
-    Parameters
-    ----------
-    ari_matrix : np.ndarray
-        The pairwise ARI matrix.
-
-    Returns
-    -------
-    float
-        The mean ARI value.
-    """
-    n = ari_matrix.shape[0]
-    upper_triangle = ari_matrix[np.triu_indices(n, k=1)]
-    return np.nanmean(upper_triangle)
-
-
-def compute_purity_score(labels_true, labels_pred):
-    """
-    Compute the purity score between two cluster labelings.
-
-    Parameters
-    ----------
-    labels_true : array-like
-        First clustering labels (can be treated as ground truth).
-    labels_pred : array-like
-        Second clustering labels (to compare).
-
-    Returns
-    -------
-    float
-        Purity score.
-    """
-    contingency = confusion_matrix(labels_true, labels_pred)
-    return np.sum(np.max(contingency, axis=0)) / np.sum(contingency)
-
-
-def purity_pairwise(adata: ad.AnnData, cluster_keys: list[str]) -> np.ndarray:
-    n = len(cluster_keys)
-    purity_matrix = np.zeros((n, n))
-
-    for i in range(n):
-        for j in range(i + 1, n):
-            labels_i = adata.obs[cluster_keys[i]]
-            labels_j = adata.obs[cluster_keys[j]]
-
-            # Restrict to intersection where both have labels
-            mask = labels_i.notna() & labels_j.notna()
-            labels_i_valid = labels_i[mask]
-            labels_j_valid = labels_j[mask]
-
-            # Handle empty intersections
-            if len(labels_i_valid) == 0:
-                purity_matrix[i, j] = purity_matrix[j, i] = np.nan
-                continue
-
-            p1 = compute_purity_score(labels_i_valid, labels_j_valid)
-            p2 = compute_purity_score(labels_j_valid, labels_i_valid)
-            purity_matrix[i, j] = purity_matrix[j, i] = (p1 + p2) / 2
-
-    np.fill_diagonal(purity_matrix, 1.0)
-    return purity_matrix
-
-
-def purity_mean(purity_matrix: np.ndarray) -> float:
-    """
-    Compute the mean of the upper triangle of the purity matrix.
-
-    Parameters
-    ----------
-    purity_matrix : np.ndarray
-        Pairwise purity score matrix.
-
-    Returns
-    -------
-    float
-        Mean pairwise purity score.
-    """
-    n = purity_matrix.shape[0]
-    return np.nanmean(purity_matrix[np.triu_indices(n, k=1)])
-
-
-def _connectedness(connectivities: sp.spmatrix, labels: np.ndarray, use_weights: bool = False) -> float:
+def _connectedness(
+    connectivities: sp.spmatrix,
+    labels: np.ndarray,
+    use_weights: bool = False,
+    min_cluster_size: int = 10,
+) -> float:
     """
     Compute how well connected a clustering is in a kNN graph.
+
+    For every labeled cell, the fraction of its labeled neighbors that share its
+    label is computed (weighted by edge weight if `use_weights=True`). These
+    per-cell values are averaged per cluster, and the per-cluster means are
+    averaged with equal weight, so that large clusters do not dominate the score.
+    Clusters with fewer than `min_cluster_size` cells are left out of this average.
+
+    The mean of per-cluster means is then corrected for chance. If labels were
+    assigned at random, a cell in cluster k would be expected to score
+    ``(n_k - 1) / (n - 1)``, where ``n_k`` is the size of cluster k and ``n`` the
+    number of labeled cells. With ``E`` the mean of these expected values over the
+    kept clusters, the score is ``(observed - E) / (1 - E)``. It is 1 when every
+    neighbor shares the cell's label, about 0 for random labels, and negative
+    when cells are less connected to their own cluster than expected by chance.
 
     Parameters
     ----------
@@ -451,11 +337,15 @@ def _connectedness(connectivities: sp.spmatrix, labels: np.ndarray, use_weights:
     use_weights: bool
         Use edge weights to evaluate connectedness. If false, fraction of
         equal neighbors is used.
+    min_cluster_size : int, default=10
+        Clusters with fewer cells than this are not included in the average.
+        Their cells still count as neighbors of other cells.
 
     Returns
     -------
     float
-        Mean cluster connectedness in [0, 1].
+        Chance-corrected mean cluster connectedness, at most 1. NaN if fewer than
+        two clusters have at least `min_cluster_size` cells.
     """
 
     if not sp.issparse(connectivities):
@@ -464,9 +354,12 @@ def _connectedness(connectivities: sp.spmatrix, labels: np.ndarray, use_weights:
     if connectivities.shape[0] != len(labels):
         raise ValueError("connectivities and labels must have compatible shapes")
 
+    if isinstance(min_cluster_size, bool) or not isinstance(min_cluster_size, int | np.integer) or min_cluster_size < 1:
+        raise ValueError(f"min_cluster_size must be a positive integer, got {min_cluster_size!r}")
+
     G = connectivities.tocsr()
 
-    labels = np.asarray(labels)
+    labels = np.asarray(labels, dtype=object)
     # Define which cells are labeled (non-missing)
     # to avoid false negatives in comparison below
     labeled_mask = ~pd.isna(labels)
@@ -505,4 +398,28 @@ def _connectedness(connectivities: sp.spmatrix, labels: np.ndarray, use_weights:
         else:
             per_cell[i] = float(np.mean(same))
 
-    return np.nanmean(per_cell)
+    cluster_sizes = pd.Series(labels[labeled_mask]).value_counts()
+    kept = cluster_sizes[cluster_sizes >= min_cluster_size]
+    if len(kept) < 2:
+        warnings.warn(
+            f"Fewer than two clusters have at least {min_cluster_size} cells. Connectedness is set to NaN.",
+            stacklevel=2,
+        )
+        return float("nan")
+
+    scored = ~np.isnan(per_cell)
+    per_cluster = pd.Series(per_cell[scored]).groupby(labels[scored]).mean().reindex(kept.index)
+    if per_cluster.isna().any():
+        kept = kept[per_cluster.notna()]
+        per_cluster = per_cluster.dropna()
+        if len(kept) < 2:
+            warnings.warn(
+                "Fewer than two clusters have cells with labeled neighbors. Connectedness is set to NaN.",
+                stacklevel=2,
+            )
+            return float("nan")
+
+    n_labeled = int(labeled_mask.sum())
+    expected = float(((kept - 1) / (n_labeled - 1)).mean())
+    observed = float(per_cluster.mean())
+    return (observed - expected) / (1 - expected)

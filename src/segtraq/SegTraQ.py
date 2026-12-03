@@ -682,8 +682,6 @@ class SegTraQ:
         label_transfer_kwargs: dict[str, Any] | None = None,
         connectedness_kwargs: dict | None = None,
         silhouette_kwargs: dict | None = None,
-        purity_kwargs: dict | None = None,
-        ari_kwargs: dict | None = None,
         leiden_kwargs: dict | None = None,
         n_jobs: int | None = None,
         _leave: bool = True,
@@ -702,15 +700,12 @@ class SegTraQ:
 
         If neither `cell_type_key` nor `adata_ref` is provided, connectedness and silhouette score
         are computed using Leiden clustering.
-        Purity and ARI always assess Leiden clustering stability across random subsets of cells.
 
         Runs, in order:
 
         1) label transfer, if needed
         2) connectedness (cell-type labels or Leiden clustering)
         3) silhouette score (cell-type labels or Leiden clustering)
-        4) purity (Leiden subset stability)
-        5) ARI (Leiden subset stability)
 
         Progress is reported via tqdm unless disabled through `segtraq.settings.progress`.
         Only the steps that will actually run are counted.
@@ -726,7 +721,6 @@ class SegTraQ:
             these labels. If None and `adata_ref` is provided, label transfer
             is run first and labels are stored under `"transferred_cell_type"`.
             If neither is provided, Leiden clustering is used.
-            Purity and ARI always use Leiden clustering on random subsets.
         adata_ref : AnnData or None, default=None
             Reference AnnData object used for label transfer when
             `cell_type_key` is None.
@@ -758,10 +752,6 @@ class SegTraQ:
             Additonal keyword arguments forwarded to :meth:`cs.connectedness`.
         silhouette_kwargs : dict or None, optional
             Additonal keyword arguments forwarded to :meth:`cs.silhouette_score`.
-        purity_kwargs : dict or None, optional
-            Additonal keyword arguments forwarded to :meth:`cs.purity`.
-        ari_kwargs : dict or None, optional
-            Additonal keyword arguments forwarded to :meth:`cs.adjusted_rand_index`.
         leiden_kwargs : dict or None, optional
             Additional keyword arguments forwarded to Leiden clustering in all
             underlying methods that perform clustering.
@@ -780,8 +770,6 @@ class SegTraQ:
 
             - `"connectedness_leiden"` or `"connectedness_{cell_type_key}"` : float
             - `"silhouette_score_leiden"` or `"silhouette_score_{cell_type_key}"` : float
-            - `"mean_purity_leiden"` : float
-            - `"mean_ari_leiden"` : float
             - `"label_transfer"` : pandas.DataFrame, only if label transfer was performed
         """
         do_label_transfer = cell_type_key is None and adata_ref is not None
@@ -796,8 +784,6 @@ class SegTraQ:
         label_transfer_kwargs = {} if label_transfer_kwargs is None else dict(label_transfer_kwargs)
         connectedness_kwargs = {} if connectedness_kwargs is None else dict(connectedness_kwargs)
         silhouette_kwargs = {} if silhouette_kwargs is None else dict(silhouette_kwargs)
-        purity_kwargs = {} if purity_kwargs is None else dict(purity_kwargs)
-        ari_kwargs = {} if ari_kwargs is None else dict(ari_kwargs)
 
         reference_kwargs = dict(
             adata_ref=adata_ref,
@@ -815,13 +801,11 @@ class SegTraQ:
         reserved = {"key_prefix", "cell_type_key", "use_hvg", "inplace", "leiden_kwargs", "n_jobs"}
         _check_reserved_kwargs("connectedness_kwargs", connectedness_kwargs, reserved)
         _check_reserved_kwargs("silhouette_kwargs", silhouette_kwargs, reserved)
-        _check_reserved_kwargs("purity_kwargs", purity_kwargs, reserved)
-        _check_reserved_kwargs("ari_kwargs", ari_kwargs, reserved)
 
         label_transfer_result = None
 
         with _StepProgress(
-            total=4 + int(do_label_transfer),
+            total=2 + int(do_label_transfer),
             desc="Clustering stability",
             leave=_leave,
         ) as p:
@@ -858,26 +842,6 @@ class SegTraQ:
                     n_jobs=n_jobs,
                 )
 
-            with p.step("purity"):
-                purity = self.cs.purity(
-                    key_prefix=key_prefix,
-                    use_hvg=use_hvg,
-                    inplace=inplace,
-                    **purity_kwargs,
-                    leiden_kwargs=leiden_kwargs,
-                    n_jobs=n_jobs,
-                )
-
-            with p.step("adjusted Rand index"):
-                ari = self.cs.adjusted_rand_index(
-                    key_prefix=key_prefix,
-                    use_hvg=use_hvg,
-                    inplace=inplace,
-                    **ari_kwargs,
-                    leiden_kwargs=leiden_kwargs,
-                    n_jobs=n_jobs,
-                )
-
         if inplace:
             return None
 
@@ -885,8 +849,6 @@ class SegTraQ:
         result = {
             f"connectedness_{suffix}": cc,
             f"silhouette_score_{suffix}": sil,
-            "mean_purity_leiden": purity,
-            "mean_ari_leiden": ari,
         }
 
         if do_label_transfer:
@@ -2263,76 +2225,11 @@ class _CSFacade:
 
     silhouette_score.__doc__ = cs.silhouette_score.__doc__
 
-    def purity(
-        self,
-        resolution: float = 0.2,
-        frac_cells_subset: float = 0.63,
-        key_prefix: str = "leiden_subset",
-        use_hvg: bool | None = None,
-        exclude_gene_prefixes: str | list[str] | tuple[str, ...] | None = DEFAULT_EXCLUDE_GENE_PREFIXES,
-        n_neighbors: int = 15,
-        n_pcs: int = 50,
-        target_sum: float | None = None,
-        inplace: bool = True,
-        leiden_kwargs: dict | None = None,
-        n_jobs: int | None = None,
-    ) -> float:
-        return cs.purity(
-            sdata=self._p.sdata,
-            tables_key=self._p.tables_key,
-            tables_gene_key=self._p.tables_gene_key,
-            resolution=resolution,
-            frac_cells_subset=frac_cells_subset,
-            key_prefix=key_prefix,
-            use_hvg=use_hvg,
-            exclude_gene_prefixes=exclude_gene_prefixes,
-            n_neighbors=n_neighbors,
-            n_pcs=n_pcs,
-            target_sum=target_sum,
-            inplace=inplace,
-            leiden_kwargs=leiden_kwargs,
-            n_jobs=n_jobs,
-        )
-
-    purity.__doc__ = cs.purity.__doc__
-
-    def adjusted_rand_index(
-        self,
-        resolution: float = 0.2,
-        frac_cells_subset: float = 0.63,
-        key_prefix: str = "leiden_subset",
-        use_hvg: bool | None = None,
-        exclude_gene_prefixes: str | list[str] | tuple[str, ...] | None = DEFAULT_EXCLUDE_GENE_PREFIXES,
-        n_neighbors: int = 15,
-        n_pcs: int = 50,
-        target_sum: float | None = None,
-        inplace: bool = True,
-        leiden_kwargs: dict | None = None,
-        n_jobs: int | None = None,
-    ) -> float:
-        return cs.adjusted_rand_index(
-            sdata=self._p.sdata,
-            tables_key=self._p.tables_key,
-            tables_gene_key=self._p.tables_gene_key,
-            resolution=resolution,
-            frac_cells_subset=frac_cells_subset,
-            key_prefix=key_prefix,
-            use_hvg=use_hvg,
-            exclude_gene_prefixes=exclude_gene_prefixes,
-            n_neighbors=n_neighbors,
-            n_pcs=n_pcs,
-            target_sum=target_sum,
-            inplace=inplace,
-            leiden_kwargs=leiden_kwargs,
-            n_jobs=n_jobs,
-        )
-
-    adjusted_rand_index.__doc__ = cs.adjusted_rand_index.__doc__
-
     def connectedness(
         self,
         resolution: float | list[float] = 0.2,
         use_weights: bool = False,
+        min_cluster_size: int = 10,
         key_prefix: str = "leiden_subset",
         random_state: int = 42,
         cell_type_key: str | None = None,
@@ -2351,6 +2248,7 @@ class _CSFacade:
             tables_gene_key=self._p.tables_gene_key,
             resolution=resolution,
             use_weights=use_weights,
+            min_cluster_size=min_cluster_size,
             key_prefix=key_prefix,
             random_state=random_state,
             cell_type_key=cell_type_key,
