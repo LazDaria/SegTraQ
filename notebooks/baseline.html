@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Module: Baseline Metrics &#8212; SegTraQ</title>
+    <title>Module: baseline &#8212; SegTraQ</title>
   
   
   
@@ -49,8 +49,8 @@
     <link rel="icon" href="../_static/icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Module: Clustering Stability" href="clustering_stability.html" />
-    <link rel="prev" title="Data Preparation" href="io.html" />
+    <link rel="next" title="Module: region similarity" href="region_similarity.html" />
+    <link rel="prev" title="Applying SegTraQ to sequencing based data (Visium HD)" href="visium_hd.html" />
     <link href="../_static/style.css" rel="stylesheet" type="text/css">
 
   </head>
@@ -160,7 +160,27 @@
  </script></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
-        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Loading data</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="segmentation_comparison.html">Comparing segmentation methods on Xenium data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multi_sample.html">Identifying low-quality samples in a CosMx TMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visium_hd.html">Applying SegTraQ to sequencing based data (Visium HD)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Modules</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Module: baseline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="region_similarity.html">Module: region similarity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supervised.html">Module: supervised</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clustering_stability.html">Module: clustering stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="volume.html">Module: volume</a></li>
+<li class="toctree-l1"><a class="reference internal" href="point_statistics.html">Module: point statistics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API reference</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../modules/baseline.html">The baseline (<code class="code docutils literal notranslate"><span class="pre">bl</span></code>) accessor</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../modules/clustering_stability.html">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a></li>
@@ -171,23 +191,11 @@
 <li class="toctree-l1"><a class="reference internal" href="../modules/plotting.html">The plotting (<code class="code docutils literal notranslate"><span class="pre">pl</span></code>) accessor</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../modules/segtraq_class.html">The SegTraQ (<code class="code docutils literal notranslate"><span class="pre">SegTraQ</span></code>) class</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../modules/utils.html">Utility functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/datasets.html">Datasets</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials:</span></p>
-<ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
-
-<li class="toctree-l1"><a class="reference internal" href="io.html">Data Preparation</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Module: Baseline Metrics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="clustering_stability.html">Module: Clustering Stability</a></li>
-<li class="toctree-l1"><a class="reference internal" href="region_similarity.html">Module: Region Similarity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="volume.html">Module: Volume (3D)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="supervised.html">Module: Supervised Metrics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="point_statistics.html">Module: Point Statistics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="plotting.html">Module: Plotting</a></li>
-
-
-<li class="toctree-l1"><a class="reference internal" href="10x_xenium_focus_simplified.html">Technology Focus: 10x Genomics Xenium (Simplified)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="10x_xenium_focus.html">Technology Focus: 10x Genomics Xenium</a></li>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="harmonising_methods.html">Appendix: making segmentation methods comparable</a></li>
 </ul>
 
     </div>
@@ -326,7 +334,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Module: Baseline Metrics</h1>
+    <h1>Module: baseline</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -336,7 +344,10 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Session-Info">Session Info</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Sample-level-metrics">Sample-level metrics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Cell-level-metrics">Cell-level metrics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Gene-level-metrics">Gene-level metrics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Run-the-whole-module">Run the whole module</a></li>
 </ul>
             </nav>
         </div>
@@ -348,74 +359,60 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="Module:-Baseline-Metrics">
-<h1>Module: Baseline Metrics<a class="headerlink" href="#Module:-Baseline-Metrics" title="Link to this heading">#</a></h1>
-<p>When assessing the quality of a segmentation, the first thing one usually looks at are summary metrics such as the number of segmented cells, number of transcripts/genes per cell, the percentage of unassigned transcripts, the transcript density, and a variety of morphological features.</p>
-<center><p><img alt="f2a2f277e321470c8ad1cb0cdc452b8e" class="no-scaled-link" src="../_images/baseline.png" style="width: 90%;" /></p>
-</center><p>The <code class="docutils literal notranslate"><span class="pre">baseline</span></code> (<code class="docutils literal notranslate"><span class="pre">bl</span></code>) module contains several metrics that can help you to assess the quality of your segmentation. The methods all return their corresponding values or dataframes, and also write them into the spatialdata object.</p>
-<p>To follow along with this tutorial, you can download the data from <a class="reference external" href="https://oc.embl.de/index.php/s/YSvZTt8AArh4c5a">here</a>.</p>
+  <section id="Module:-baseline">
+<h1>Module: baseline<a class="headerlink" href="#Module:-baseline" title="Link to this heading">#</a></h1>
+<p>The baseline module (<code class="docutils literal notranslate"><span class="pre">bl</span></code>) gives a first overview of a segmentation: the number of cells, transcripts and genes, how many transcripts are assigned to cells, and the size and shape of the cells.</p>
+<center><p><img alt="1d545a62541e4d2c97fac0fda206ac95" class="no-scaled-link" src="../_images/baseline.png" style="width: 90%;" /></p>
+</center><p>We use a crop of a Xenium human breast cancer sample. Each metric stores them in the table of the SpatialData object.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">load_ext</span> autoreload
-<span class="o">%</span><span class="k">autoreload</span> 2
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">segtraq</span>
+
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">)</span>
+<span class="n">segtraq</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">n_jobs</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># number of CPU cores</span>
+
+<span class="n">sdata</span> <span class="o">=</span> <span class="n">segtraq</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">xenium_breast</span><span class="p">()</span>
+<span class="n">st</span> <span class="o">=</span> <span class="n">segtraq</span><span class="o">.</span><span class="n">SegTraQ</span><span class="p">(</span><span class="n">sdata</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
+<section id="Sample-level-metrics">
+<h2>Sample-level metrics<a class="headerlink" href="#Sample-level-metrics" title="Link to this heading">#</a></h2>
+<p>These metrics give one number per sample. They are stored in <code class="docutils literal notranslate"><span class="pre">table.uns</span></code>.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">spatialdata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sd</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">segtraq</span>
-
-<span class="n">segtraq</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">n_jobs</span> <span class="o">=</span> <span class="mi">8</span>  <span class="c1"># Use 8 CPU cores (-1 for all available cores)</span>
-
-<span class="n">sdata</span> <span class="o">=</span> <span class="n">sd</span><span class="o">.</span><span class="n">read_zarr</span><span class="p">(</span><span class="s2">&quot;../../data/xenium_5K_data/proseg2.zarr&quot;</span><span class="p">)</span>
-
-<span class="c1"># putting the spatialdata object into a SegTraQ constructor</span>
-<span class="c1"># this has the advantage that we only need to set keywords like cell IDs or transcript IDs once</span>
-<span class="n">st</span> <span class="o">=</span> <span class="n">segtraq</span><span class="o">.</span><span class="n">SegTraQ</span><span class="p">(</span>
-    <span class="n">sdata</span><span class="p">,</span>
-    <span class="n">images_key</span><span class="o">=</span><span class="s2">&quot;image&quot;</span><span class="p">,</span>
-    <span class="n">points_cell_id_key</span><span class="o">=</span><span class="s2">&quot;assignment&quot;</span><span class="p">,</span>
-    <span class="n">points_background_id</span><span class="o">=</span><span class="mi">2</span><span class="o">**</span><span class="mi">32</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="n">points_gene_key</span><span class="o">=</span><span class="s2">&quot;gene&quot;</span><span class="p">,</span>
-    <span class="n">tables_area_key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">tables_cell_id_key</span><span class="o">=</span><span class="s2">&quot;cell&quot;</span><span class="p">,</span>
-    <span class="n">shapes_cell_id_key</span><span class="o">=</span><span class="s2">&quot;cell&quot;</span><span class="p">,</span>
-    <span class="n">tables_centroid_x_key</span><span class="o">=</span><span class="s2">&quot;centroid_x&quot;</span><span class="p">,</span>
-    <span class="n">tables_centroid_y_key</span><span class="o">=</span><span class="s2">&quot;centroid_y&quot;</span><span class="p">,</span>
-<span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;cells:&quot;</span><span class="p">,</span> <span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">num_cells</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;transcripts:&quot;</span><span class="p">,</span> <span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">num_transcripts</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;genes:&quot;</span><span class="p">,</span> <span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">num_genes</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;unassigned transcripts (%):&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">perc_unassigned_transcripts</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
 <div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
 </div>
-<div class="output_area stderr docutils container">
+<div class="output_area docutils container">
 <div class="highlight"><pre>
-/g/huber/users/lazic/src/SegTraQ/src/segtraq/SegTraQ.py:155: RuntimeWarning: No area column specified for tables. Area will be automatically computed from shapes.
-  validate_spatialdata(
-/g/huber/users/lazic/src/SegTraQ/src/segtraq/utils.py:2136: UserWarning: Duplicate IDs detected in index &#39;cell_id&#39; for shapes &#39;nucleus_boundaries&#39;. Resetting and renaming index to `segtraq_id` to ensure uniqueness.
-  nucleus_shapes = _ensure_index(
-/g/huber/users/lazic/src/SegTraQ/src/segtraq/SegTraQ.py:183: UserWarning: Filtering control probes matching prefixes (&#39;NegControlProbe_&#39;, &#39;antisense_&#39;, &#39;NegControlCodeword&#39;, &#39;BLANK_&#39;, &#39;Blank-&#39;, &#39;NegPrb&#39;, &#39;DeprecatedCodeword_&#39;, &#39;UnassignedCodeword_&#39;, &#39;Intergenic_Region_&#39;) and transcripts with qv &lt; 20 from transcript points in-place; control probes are also removed from the expression table if present. Configure `min_qv`, `control_prefixes`, and `inplace` via `filter_kwargs`.
-  sdata_new = _filter_control_and_low_quality_transcripts(
-/g/huber/users/lazic/src/SegTraQ/src/segtraq/SegTraQ.py:183: RuntimeWarning: Cell IDs differ between assigned transcript points and the expression table. 0 cells occur only in points (e.g. []), and 971 occur only in the table (e.g. [np.int64(16386), np.int64(16390), np.int64(14347), np.int64(10253), np.int64(10254)]). Cells only occuring in the table can reflect zero-count cells, but differences may also be due to the filtering used to generate the transcript data and expression matrix. Please check that `filter_kwargs`, particularly `min_qv` and `control_prefixes`, are consistent with the filtering used to generate the expression table.
-  sdata_new = _filter_control_and_low_quality_transcripts(
+cells: 2016
+transcripts: 169459
+genes: 279
+unassigned transcripts (%): 0.15
 </pre></div></div>
 </div>
-<p>To get a first impression of the quality of the data, we can check how many cells there are in the data. We can also check how many transcripts were measured in total, how many genes they map to, and how many transcripts were not assigned to a cell.</p>
+<p>Transcripts and genes are counted after filtering: by default, SegTraQ removes control probes and transcripts with a quality value below 20.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">num_cells</span><span class="p">()</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">st</span><span class="o">.</span><span class="n">sdata</span><span class="o">.</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;transcripts&quot;</span><span class="p">][</span><span class="s2">&quot;qv&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -425,72 +422,15 @@ document.write(`
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-17885
+np.float32(20.004702)
 </pre></div></div>
 </div>
+</section>
+<section id="Cell-level-metrics">
+<h2>Cell-level metrics<a class="headerlink" href="#Cell-level-metrics" title="Link to this heading">#</a></h2>
+<p>These metrics give one value per cell. They are stored in <code class="docutils literal notranslate"><span class="pre">table.obs</span></code>.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">num_transcripts</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
-</pre></div>
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-2189801
-</pre></div></div>
-</div>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">num_genes</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area stderr docutils container">
-<div class="highlight"><pre>
-/g/huber/users/lazic/src/SegTraQ/src/segtraq/SegTraQ.py:1531: UserWarning: The number of genes differs between points (5095) and tables (5094). Example genes that are missed: [&#39;HPV16-E7&#39;]. If these are control probes, please make sure to include them in the SegTraQ constructor. For example: SegTraQ(filter_kwargs={&#39;control_prefixes&#39;: [...], &#39;control_genes&#39;: [...]}). Storing the number of genes from the points layer.
-  return bl.num_genes(
-</pre></div></div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
-</pre></div>
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-5095
-</pre></div></div>
-</div>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">perc_unassigned_transcripts</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
-</pre></div>
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-2.0587258842241827
-</pre></div></div>
-</div>
-<p>Next, let’s see how many transcripts were detected per cell. We can do this using the <code class="docutils literal notranslate"><span class="pre">transcripts_per_cell()</span></code> method.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">transcripts_per_cell</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">transcripts_per_cell</span><span class="p">()</span>
@@ -499,7 +439,7 @@ document.write(`
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -521,90 +461,53 @@ document.write(`
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>assignment</th>
+      <th>cell_id</th>
       <th>transcript_count</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <th>0</th>
-      <td>3445</td>
-      <td>2345</td>
+      <td>abjebolk-1</td>
+      <td>495</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>1096</td>
-      <td>1777</td>
+      <td>accghphg-1</td>
+      <td>447</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>2721</td>
-      <td>1458</td>
+      <td>acdhmbli-1</td>
+      <td>435</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>2005</td>
-      <td>1407</td>
+      <td>acdigmgj-1</td>
+      <td>431</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>2099</td>
-      <td>1314</td>
+      <td>acdmpdep-1</td>
+      <td>396</td>
     </tr>
   </tbody>
 </table>
 </div></div>
 </div>
-<p>We can plot the median and distribution of this to see how the number of transcripts differs across cells.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># plotting the number of transcripts per cell</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">transcripts_per_cell</span><span class="p">[</span><span class="s2">&quot;transcript_count&quot;</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-
-<span class="c1"># adding a line for the median</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span>
-    <span class="n">transcripts_per_cell</span><span class="p">[</span><span class="s2">&quot;transcript_count&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">(),</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-    <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;dashed&quot;</span><span class="p">,</span>
-    <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
-    <span class="n">transcripts_per_cell</span><span class="p">[</span><span class="s2">&quot;transcript_count&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span> <span class="o">+</span> <span class="mi">5</span><span class="p">,</span>
-    <span class="mi">50</span><span class="p">,</span>
-    <span class="sa">f</span><span class="s2">&quot;Median: </span><span class="si">{</span><span class="n">transcripts_per_cell</span><span class="p">[</span><span class="s1">&#39;transcript_count&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># adding labels and title</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Number of Transcripts&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Count&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Distribution of Transcripts per Cell&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<img alt="../_images/notebooks_baseline_11_0.png" src="../_images/notebooks_baseline_11_0.png" />
-</div>
-</div>
-<p>We can also do the same thing for the number of genes per cell, since there are often multiple transcripts measured per gene.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">genes_per_cell</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">genes_per_cell</span><span class="p">()</span>
+<span class="n">transcript_density</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">transcript_density</span><span class="p">()</span>  <span class="c1"># transcripts / cell area</span>
+<span class="n">mean_per_gene</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">mean_transcripts_per_gene_per_cell</span><span class="p">()</span>
 <span class="n">genes_per_cell</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -626,89 +529,52 @@ document.write(`
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>assignment</th>
+      <th>cell_id</th>
       <th>gene_count</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <th>0</th>
-      <td>0</td>
-      <td>389</td>
+      <td>abhmoale-1</td>
+      <td>29</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>1</td>
-      <td>45</td>
+      <td>abhmoiko-1</td>
+      <td>33</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>2</td>
-      <td>5</td>
+      <td>abhmpemp-1</td>
+      <td>48</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>3</td>
-      <td>120</td>
+      <td>abhnocef-1</td>
+      <td>27</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>4</td>
-      <td>41</td>
+      <td>abhohnfg-1</td>
+      <td>55</td>
     </tr>
   </tbody>
 </table>
 </div></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">morphological_features</span></code> describes the size and shape of each cell. Use <code class="docutils literal notranslate"><span class="pre">features_to_compute</span></code> to compute only some of them; <code class="docutils literal notranslate"><span class="pre">elongation</span></code> and <code class="docutils literal notranslate"><span class="pre">eccentricity</span></code> take longest.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># plotting the number of genes per cell</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">genes_per_cell</span><span class="p">[</span><span class="s2">&quot;gene_count&quot;</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-
-<span class="c1"># adding a line for the median</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span>
-    <span class="n">genes_per_cell</span><span class="p">[</span><span class="s2">&quot;gene_count&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">(),</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-    <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;dashed&quot;</span><span class="p">,</span>
-    <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
-    <span class="n">genes_per_cell</span><span class="p">[</span><span class="s2">&quot;gene_count&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span> <span class="o">+</span> <span class="mi">5</span><span class="p">,</span>
-    <span class="mi">50</span><span class="p">,</span>
-    <span class="sa">f</span><span class="s2">&quot;Median: </span><span class="si">{</span><span class="n">genes_per_cell</span><span class="p">[</span><span class="s1">&#39;gene_count&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># adding labels and title</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Number of Genes&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Count&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Distribution of Genes per Cell&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">morphology</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">morphological_features</span><span class="p">()</span>
+<span class="n">morphology</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<img alt="../_images/notebooks_baseline_14_0.png" src="../_images/notebooks_baseline_14_0.png" />
-</div>
-</div>
-<p>Next to the number of transcripts per cell, we can also investigate the transcript density, which is computed as the number of transcripts divided by the cell area. Note that the background does not appear in this data frame.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">transcript_density</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">transcript_density</span><span class="p">()</span>
-<span class="n">transcript_density</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -730,217 +596,7 @@ document.write(`
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>cell</th>
-      <th>transcript_density</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>0</td>
-      <td>2.210744</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>1</td>
-      <td>0.888889</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2</td>
-      <td>0.166667</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>3</td>
-      <td>2.173913</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>4</td>
-      <td>0.528090</td>
-    </tr>
-  </tbody>
-</table>
-</div></div>
-</div>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">transcript_density</span><span class="p">[</span><span class="s2">&quot;transcript_density&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
-
-<span class="n">p99</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.99</span><span class="p">)</span>
-<span class="n">x_clip</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">x</span> <span class="o">&lt;=</span> <span class="n">p99</span><span class="p">]</span>
-
-<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">x_clip</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-
-<span class="c1"># median from full distribution</span>
-<span class="n">med</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
-
-<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">med</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;dashed&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
-    <span class="n">med</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">,</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">()[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.9</span><span class="p">,</span>
-    <span class="sa">f</span><span class="s2">&quot;Median: </span><span class="si">{</span><span class="n">med</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># adding labels and title</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Transcript Density (transcripts per area)&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Count&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Distribution of Transcript Density per Cell&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<img alt="../_images/notebooks_baseline_17_0.png" src="../_images/notebooks_baseline_17_0.png" />
-</div>
-</div>
-<p>We can also compute the mean number of transcripts per detected gene per cell, which is computed by averaging per-gene transcript counts across genes observed in each cell. Note that only detected genes are considered and background transcripts are excluded.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mean_transcripts_per_gene_per_cell</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">mean_transcripts_per_gene_per_cell</span><span class="p">()</span>
-<span class="n">mean_transcripts_per_gene_per_cell</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
-</pre></div>
-</div>
-<div class="output_area rendered_html docutils container">
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>assignment</th>
-      <th>mean_transcripts_per_gene</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>0</td>
-      <td>1.375321</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>1</td>
-      <td>1.066667</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2</td>
-      <td>1.200000</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>3</td>
-      <td>1.250000</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>4</td>
-      <td>1.146341</td>
-    </tr>
-  </tbody>
-</table>
-</div></div>
-</div>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">x</span> <span class="o">=</span> <span class="n">mean_transcripts_per_gene_per_cell</span><span class="p">[</span><span class="s2">&quot;mean_transcripts_per_gene&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
-
-<span class="n">p99</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.99</span><span class="p">)</span>
-<span class="n">x_clip</span> <span class="o">=</span> <span class="n">x</span><span class="p">[</span><span class="n">x</span> <span class="o">&lt;=</span> <span class="n">p99</span><span class="p">]</span>
-
-<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">x_clip</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-
-<span class="c1"># median from full distribution</span>
-<span class="n">med</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
-
-<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">med</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;dashed&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
-    <span class="n">med</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">,</span>
-    <span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">()[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.9</span><span class="p">,</span>
-    <span class="sa">f</span><span class="s2">&quot;Median: </span><span class="si">{</span><span class="n">med</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># adding labels and title</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Transcript Density (transcripts per area)&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Count&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Distribution of Transcript Density per Cell&quot;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<img alt="../_images/notebooks_baseline_20_0.png" src="../_images/notebooks_baseline_20_0.png" />
-</div>
-</div>
-<p>Finally, let’s look at some morphological features, such as the cell area, circularity, elongation, etc. We can get those with the function <code class="docutils literal notranslate"><span class="pre">morphological_features()</span></code>. If you only want to compute certain features, you can select them with the <code class="docutils literal notranslate"><span class="pre">features_to_compute</span></code> argument. This can drastically reduce the runtime, as especially the features <code class="docutils literal notranslate"><span class="pre">elongation</span></code> and <code class="docutils literal notranslate"><span class="pre">eccentricity</span></code> can take a while to compute.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">morphological_features</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">morphological_features</span><span class="p">()</span>
-<span class="n">morphological_features</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
-</pre></div>
-</div>
-<div class="output_area rendered_html docutils container">
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>cell</th>
+      <th>cell_id</th>
       <th>num_polygons</th>
       <th>cell_area</th>
       <th>perimeter</th>
@@ -955,113 +611,96 @@ document.write(`
   <tbody>
     <tr>
       <th>0</th>
-      <td>0</td>
-      <td>2</td>
-      <td>242.0</td>
-      <td>102.0</td>
-      <td>0.292297</td>
-      <td>0.789560</td>
-      <td>0.706671</td>
-      <td>2.106796</td>
-      <td>0.880172</td>
-      <td>42.991735</td>
+      <td>ochglgip-1</td>
+      <td>1</td>
+      <td>224.044436</td>
+      <td>61.519783</td>
+      <td>0.743900</td>
+      <td>0.949210</td>
+      <td>0.997676</td>
+      <td>1.501281</td>
+      <td>0.745864</td>
+      <td>16.892558</td>
     </tr>
     <tr>
       <th>1</th>
+      <td>gplbglei-1</td>
       <td>1</td>
-      <td>1</td>
-      <td>54.0</td>
-      <td>46.0</td>
-      <td>0.320692</td>
-      <td>0.771429</td>
-      <td>0.667452</td>
-      <td>1.111111</td>
-      <td>0.435890</td>
-      <td>39.185184</td>
+      <td>73.379659</td>
+      <td>34.273354</td>
+      <td>0.785005</td>
+      <td>0.976564</td>
+      <td>0.997821</td>
+      <td>1.237104</td>
+      <td>0.588717</td>
+      <td>16.008017</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>2</td>
-      <td>3</td>
-      <td>36.0</td>
-      <td>44.0</td>
-      <td>0.233672</td>
-      <td>0.734694</td>
-      <td>0.617673</td>
-      <td>1.428571</td>
-      <td>0.714143</td>
-      <td>53.777776</td>
+      <td>gpkhhjdd-1</td>
+      <td>1</td>
+      <td>93.993126</td>
+      <td>38.156979</td>
+      <td>0.811256</td>
+      <td>0.989541</td>
+      <td>0.997141</td>
+      <td>1.041912</td>
+      <td>0.280775</td>
+      <td>15.490016</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>3</td>
+      <td>gonkjcem-1</td>
       <td>1</td>
-      <td>69.0</td>
-      <td>46.0</td>
-      <td>0.409773</td>
-      <td>0.807018</td>
-      <td>0.787440</td>
-      <td>1.444444</td>
-      <td>0.721602</td>
-      <td>30.666666</td>
+      <td>29.080407</td>
+      <td>20.419835</td>
+      <td>0.876407</td>
+      <td>0.988486</td>
+      <td>0.996583</td>
+      <td>1.107113</td>
+      <td>0.429114</td>
+      <td>14.338509</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>4</td>
+      <td>gonhhmja-1</td>
       <td>1</td>
-      <td>89.0</td>
-      <td>60.0</td>
-      <td>0.310669</td>
-      <td>0.780702</td>
-      <td>0.656972</td>
-      <td>1.109589</td>
-      <td>0.433332</td>
-      <td>40.449438</td>
+      <td>74.101533</td>
+      <td>35.357444</td>
+      <td>0.744861</td>
+      <td>0.927641</td>
+      <td>0.991463</td>
+      <td>1.350867</td>
+      <td>0.672315</td>
+      <td>16.870755</td>
     </tr>
   </tbody>
 </table>
 </div></div>
 </div>
-<p>Let’s plot all of the distributions in one plot using subplots.</p>
+<p>The distributions over all cells:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># exclude &#39;cell&#39; from the features to plot</span>
-<span class="n">features</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">morphological_features</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">f</span> <span class="o">!=</span> <span class="s2">&quot;cell&quot;</span><span class="p">]</span>
-
-<span class="c1"># define grid layout</span>
-<span class="n">num_features</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">features</span><span class="p">)</span>
-<span class="n">cols</span> <span class="o">=</span> <span class="mi">3</span>
-<span class="n">rows</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">num_features</span> <span class="o">/</span> <span class="n">cols</span><span class="p">)</span>
-
-<span class="c1"># create subplots</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="n">cols</span> <span class="o">*</span> <span class="mi">4</span><span class="p">,</span> <span class="n">rows</span> <span class="o">*</span> <span class="mi">3</span><span class="p">))</span>
-<span class="n">axes</span> <span class="o">=</span> <span class="n">axes</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
-
-<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">feature</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">features</span><span class="p">):</span>
-    <span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">morphological_features</span><span class="p">[</span><span class="n">feature</span><span class="p">]</span>
-
-    <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-    <span class="n">median_val</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">median_val</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;dashed&quot;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
-        <span class="n">median_val</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">,</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="mf">0.9</span><span class="p">,</span>
-        <span class="sa">f</span><span class="s2">&quot;Median: </span><span class="si">{</span><span class="n">median_val</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-        <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-        <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
-    <span class="p">)</span>
-
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">feature</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Value&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Count&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
-
-<span class="c1"># hide unused subplots</span>
-<span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">axes</span><span class="p">)):</span>
-    <span class="n">fig</span><span class="o">.</span><span class="n">delaxes</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
-
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">obs</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;table&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span>
+<span class="n">columns</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;transcript_count&quot;</span><span class="p">:</span> <span class="s2">&quot;Transcripts per cell&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;gene_count&quot;</span><span class="p">:</span> <span class="s2">&quot;Genes per cell&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;transcript_density&quot;</span><span class="p">:</span> <span class="s2">&quot;Transcripts per µm²&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;mean_transcripts_per_gene&quot;</span><span class="p">:</span> <span class="s2">&quot;Transcripts per detected gene&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;cell_area&quot;</span><span class="p">:</span> <span class="s2">&quot;Cell area (µm²)&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;circularity&quot;</span><span class="p">:</span> <span class="s2">&quot;Circularity&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;solidity&quot;</span><span class="p">:</span> <span class="s2">&quot;Solidity&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;elongation&quot;</span><span class="p">:</span> <span class="s2">&quot;Elongation&quot;</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="o">.</span><span class="n">flat</span><span class="p">,</span> <span class="n">columns</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">obs</span><span class="p">[</span><span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#99a3b5&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">median</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;Cells&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">&quot;top&quot;</span><span class="p">,</span> <span class="s2">&quot;right&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
@@ -1071,21 +710,25 @@ document.write(`
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../_images/notebooks_baseline_24_0.png" src="../_images/notebooks_baseline_24_0.png" />
+<img alt="../_images/notebooks_baseline_12_0.png" src="../_images/notebooks_baseline_12_0.png" />
 </div>
 </div>
-<p>Instead of measures per cell, we can also compute some metrics per gene. For example, we can see the percentage of how often a gene was not assigned to any cell. This can help to detect potential biases in our segmentation.</p>
+<p>Dashed lines show the medians.</p>
+</section>
+<section id="Gene-level-metrics">
+<h2>Gene-level metrics<a class="headerlink" href="#Gene-level-metrics" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">perc_unassigned_transcripts_per_gene</span></code> gives the percentage of transcripts of each gene that are not assigned to a cell. It is stored in <code class="docutils literal notranslate"><span class="pre">table.var</span></code>.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">perc_unassigned_transcripts_per_gene</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">perc_unassigned_transcripts_per_gene</span><span class="p">()</span>
-<span class="n">perc_unassigned_transcripts_per_gene</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s2">&quot;perc_unassigned&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">per_gene</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">bl</span><span class="o">.</span><span class="n">perc_unassigned_transcripts_per_gene</span><span class="p">()</span>
+<span class="n">per_gene</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;perc_unassigned&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -1112,7 +755,7 @@ document.write(`
       <th>perc_unassigned</th>
     </tr>
     <tr>
-      <th>gene</th>
+      <th>feature_name</th>
       <th></th>
       <th></th>
       <th></th>
@@ -1120,68 +763,51 @@ document.write(`
   </thead>
   <tbody>
     <tr>
-      <th>HPV16-E7</th>
+      <th>ESM1</th>
+      <td>61</td>
       <td>1</td>
+      <td>1.639344</td>
+    </tr>
+    <tr>
+      <th>FAM49A</th>
+      <td>90</td>
       <td>1</td>
-      <td>100.000000</td>
+      <td>1.111111</td>
     </tr>
     <tr>
-      <th>CIDEC</th>
-      <td>169</td>
-      <td>105</td>
-      <td>62.130178</td>
+      <th>KRT23</th>
+      <td>817</td>
+      <td>9</td>
+      <td>1.101591</td>
     </tr>
     <tr>
-      <th>GHR</th>
-      <td>118</td>
-      <td>69</td>
-      <td>58.474576</td>
+      <th>PIM1</th>
+      <td>91</td>
+      <td>1</td>
+      <td>1.098901</td>
     </tr>
     <tr>
-      <th>PLIN1</th>
-      <td>240</td>
-      <td>137</td>
-      <td>57.083333</td>
-    </tr>
-    <tr>
-      <th>SLC1A1</th>
-      <td>22</td>
-      <td>12</td>
-      <td>54.545455</td>
+      <th>AIF1</th>
+      <td>649</td>
+      <td>7</td>
+      <td>1.078582</td>
     </tr>
   </tbody>
 </table>
 </div></div>
 </div>
-<p>In our example, most transcripts were assigned to a cell. However, if you detected that a large number of transcripts were unassigned, you could follow up with a gene set enrichment analysis (GSEA) to look for specific biases.</p>
-<p>Finally, we can check the anndata object to verify that all of our metrics are stored in there.</p>
+<p>In this crop, at most 2 % of the transcripts of any gene are unassigned.</p>
+</section>
+<section id="Run-the-whole-module">
+<h2>Run the whole module<a class="headerlink" href="#Run-the-whole-module" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">run_baseline</span></code> computes all of the above in one call.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;table&quot;</span><span class="p">]</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
-</pre></div>
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-AnnData object with n_obs × n_vars = 17885 × 5094
-    obs: &#39;cell&#39;, &#39;original_cell_id&#39;, &#39;centroid_x&#39;, &#39;centroid_y&#39;, &#39;centroid_z&#39;, &#39;fov&#39;, &#39;cluster&#39;, &#39;volume&#39;, &#39;scale&#39;, &#39;population&#39;, &#39;region&#39;, &#39;gene_count&#39;, &#39;transcript_count&#39;, &#39;transcript_density&#39;, &#39;mean_transcripts_per_gene&#39;, &#39;num_polygons&#39;, &#39;cell_area&#39;, &#39;perimeter&#39;, &#39;circularity&#39;, &#39;solidity&#39;, &#39;convexity&#39;, &#39;elongation&#39;, &#39;eccentricity&#39;, &#39;compactness&#39;
-    var: &#39;total&#39;, &#39;unassigned&#39;, &#39;perc_unassigned&#39;
-    uns: &#39;spatialdata_attrs&#39;, &#39;num_cells&#39;, &#39;num_transcripts&#39;, &#39;num_genes&#39;, &#39;perc_unassigned_transcripts&#39;
-</pre></div></div>
-</div>
-<p>Alternatively, all <code class="docutils literal notranslate"><span class="pre">bl</span></code> metrics can be computed in one run via <code class="docutils literal notranslate"><span class="pre">run_baseline</span></code>.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">st</span><span class="o">.</span><span class="n">run_baseline</span><span class="p">()</span>
-<span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;table&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">st</span> <span class="o">=</span> <span class="n">segtraq</span><span class="o">.</span><span class="n">SegTraQ</span><span class="p">(</span><span class="n">segtraq</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">xenium_breast</span><span class="p">())</span>
+<span class="n">st</span><span class="o">.</span><span class="n">run_baseline</span><span class="p">()</span>
+<span class="n">st</span><span class="o">.</span><span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;table&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">12</span><span class="p">:]</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
@@ -1189,19 +815,10 @@ AnnData object with n_obs × n_vars = 17885 × 5094
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<script type="application/vnd.jupyter.widget-view+json">{"model_id": "9f8c531c85a44e8bafb037b8ceb2e88d", "version_major": 2, "version_minor": 0}</script></div>
-</div>
-<div class="nboutput docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area stderr docutils container">
-<div class="highlight"><pre>
-/g/huber/users/lazic/src/SegTraQ/src/segtraq/SegTraQ.py:1531: UserWarning: The number of genes differs between points (5095) and tables (5094). Example genes that are missed: [&#39;HPV16-E7&#39;]. If these are control probes, please make sure to include them in the SegTraQ constructor. For example: SegTraQ(filter_kwargs={&#39;control_prefixes&#39;: [...], &#39;control_genes&#39;: [...]}). Storing the number of genes from the points layer.
-  return bl.num_genes(
-</pre></div></div>
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "73f94326caca452c955ab957573fe7a8", "version_major": 2, "version_minor": 0}</script></div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -1223,17 +840,8 @@ AnnData object with n_obs × n_vars = 17885 × 5094
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>cell</th>
-      <th>original_cell_id</th>
-      <th>centroid_x</th>
-      <th>centroid_y</th>
-      <th>centroid_z</th>
-      <th>fov</th>
-      <th>cluster</th>
-      <th>volume</th>
-      <th>scale</th>
-      <th>population</th>
-      <th>...</th>
+      <th>mean_transcripts_per_gene</th>
+      <th>transcript_count</th>
       <th>transcript_density</th>
       <th>num_polygons</th>
       <th>cell_area</th>
@@ -1248,227 +856,94 @@ AnnData object with n_obs × n_vars = 17885 × 5094
   </thead>
   <tbody>
     <tr>
-      <th>0</th>
-      <td>0</td>
-      <td>acjlikbd-1</td>
-      <td>154.66340</td>
-      <td>1053.59360</td>
-      <td>-0.115346</td>
-      <td>Y5</td>
-      <td>8</td>
-      <td>1131.67400</td>
-      <td>1.0</td>
-      <td>540</td>
-      <td>...</td>
-      <td>2.210744</td>
-      <td>2</td>
-      <td>242.0</td>
-      <td>102.0</td>
-      <td>0.292297</td>
-      <td>0.789560</td>
-      <td>0.706671</td>
-      <td>2.106796</td>
-      <td>0.880172</td>
-      <td>42.991735</td>
+      <th>abhmoale-1</th>
+      <td>1.896552</td>
+      <td>55.0</td>
+      <td>2.315576</td>
+      <td>1</td>
+      <td>22.532530</td>
+      <td>19.753666</td>
+      <td>0.725645</td>
+      <td>0.996007</td>
+      <td>0.998398</td>
+      <td>2.117122</td>
+      <td>0.881417</td>
+      <td>17.317510</td>
     </tr>
     <tr>
-      <th>1</th>
-      <td>1</td>
-      <td>jaigfolp-1</td>
-      <td>348.67285</td>
-      <td>287.59875</td>
-      <td>0.524985</td>
-      <td>X5</td>
-      <td>6</td>
-      <td>256.04938</td>
-      <td>1.0</td>
-      <td>47</td>
-      <td>...</td>
-      <td>0.888889</td>
-      <td>1</td>
-      <td>54.0</td>
-      <td>46.0</td>
-      <td>0.320692</td>
-      <td>0.771429</td>
-      <td>0.667452</td>
-      <td>1.111111</td>
-      <td>0.435890</td>
-      <td>39.185184</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2</td>
-      <td>acmaeipl-1</td>
-      <td>720.20215</td>
-      <td>1218.87230</td>
-      <td>0.660745</td>
-      <td>Y6</td>
-      <td>7</td>
-      <td>148.57190</td>
-      <td>1.0</td>
-      <td>5</td>
-      <td>...</td>
-      <td>0.166667</td>
-      <td>3</td>
-      <td>36.0</td>
+      <th>abhmoiko-1</th>
+      <td>1.333333</td>
       <td>44.0</td>
-      <td>0.233672</td>
-      <td>0.734694</td>
-      <td>0.617673</td>
-      <td>1.428571</td>
-      <td>0.714143</td>
-      <td>53.777776</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>3</td>
-      <td>ippkogeb-1</td>
-      <td>877.44590</td>
-      <td>1707.41210</td>
-      <td>-0.980020</td>
-      <td>Z6</td>
-      <td>8</td>
-      <td>233.92108</td>
-      <td>1.0</td>
-      <td>179</td>
-      <td>...</td>
-      <td>2.173913</td>
+      <td>0.508822</td>
       <td>1</td>
-      <td>69.0</td>
-      <td>46.0</td>
-      <td>0.409773</td>
-      <td>0.807018</td>
-      <td>0.787440</td>
-      <td>1.444444</td>
-      <td>0.721602</td>
-      <td>30.666666</td>
+      <td>81.551744</td>
+      <td>37.258820</td>
+      <td>0.738218</td>
+      <td>0.935496</td>
+      <td>0.993885</td>
+      <td>1.362517</td>
+      <td>0.679219</td>
+      <td>17.022563</td>
     </tr>
     <tr>
-      <th>4</th>
-      <td>4</td>
-      <td>icelkgce-1</td>
-      <td>1253.77540</td>
-      <td>1426.49510</td>
-      <td>0.859675</td>
-      <td>Y7</td>
-      <td>0</td>
-      <td>327.17487</td>
-      <td>1.0</td>
-      <td>39</td>
-      <td>...</td>
-      <td>0.528090</td>
+      <th>abhmpemp-1</th>
+      <td>4.645833</td>
+      <td>223.0</td>
+      <td>2.847986</td>
       <td>1</td>
-      <td>89.0</td>
-      <td>60.0</td>
-      <td>0.310669</td>
-      <td>0.780702</td>
-      <td>0.656972</td>
-      <td>1.109589</td>
-      <td>0.433332</td>
-      <td>40.449438</td>
-    </tr>
-  </tbody>
-</table>
-<p>5 rows × 24 columns</p>
-</div></div>
-</div>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;table&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">var</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
-</pre></div>
-</div>
-<div class="output_area rendered_html docutils container">
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>total</th>
-      <th>unassigned</th>
-      <th>perc_unassigned</th>
+      <td>75.320072</td>
+      <td>39.179477</td>
+      <td>0.616600</td>
+      <td>0.856915</td>
+      <td>0.984181</td>
+      <td>1.923127</td>
+      <td>0.854175</td>
+      <td>20.380111</td>
     </tr>
     <tr>
-      <th>gene</th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>A2ML1</th>
-      <td>46</td>
-      <td>2</td>
-      <td>4.347826</td>
-    </tr>
-    <tr>
-      <th>AAMP</th>
-      <td>615</td>
-      <td>5</td>
-      <td>0.813008</td>
-    </tr>
-    <tr>
-      <th>AAR2</th>
-      <td>298</td>
-      <td>5</td>
-      <td>1.677852</td>
-    </tr>
-    <tr>
-      <th>AARSD1</th>
-      <td>273</td>
+      <th>abhnocef-1</th>
+      <td>1.555556</td>
+      <td>42.0</td>
+      <td>0.435646</td>
       <td>1</td>
-      <td>0.366300</td>
+      <td>92.412346</td>
+      <td>37.647636</td>
+      <td>0.819341</td>
+      <td>0.970597</td>
+      <td>0.997697</td>
+      <td>1.669235</td>
+      <td>0.800691</td>
+      <td>15.337177</td>
     </tr>
     <tr>
-      <th>ABAT</th>
-      <td>212</td>
-      <td>5</td>
-      <td>2.358491</td>
+      <th>abhohnfg-1</th>
+      <td>3.290909</td>
+      <td>181.0</td>
+      <td>1.433585</td>
+      <td>1</td>
+      <td>123.434529</td>
+      <td>51.657176</td>
+      <td>0.581280</td>
+      <td>0.886922</td>
+      <td>0.869244</td>
+      <td>1.343858</td>
+      <td>0.668039</td>
+      <td>21.618455</td>
     </tr>
   </tbody>
 </table>
 </div></div>
 </div>
-<section id="Session-Info">
-<h2>Session Info<a class="headerlink" href="#Session-Info" title="Link to this heading">#</a></h2>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">sd</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>  <span class="c1"># spatialdata</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
 </pre></div>
 </div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-0.8.0
-</pre></div></div>
 </div>
 <script type="application/vnd.jupyter.widget-state+json">
-{"state": {"23581bfeb25c4a8d8737bc11249e9c59": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "461c77951f7c409ca08c338d556abf87": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "4ece99e2fcae4057a3bf33f1b9dd2944": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "ProgressStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "5c352b1c05964287a423959297e48efd": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": "2", "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "6ba1ba79f8c646fab05756d4f3f5fcdf": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_461c77951f7c409ca08c338d556abf87", "placeholder": "\u200b", "style": "IPY_MODEL_ec749d466e3d42ada095c3f1a6580009", "tabbable": null, "tooltip": null, "value": "Baseline:\u2007100%"}}, "955e119c91ce4b24a68c802c756c80cf": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "FloatProgressModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_5c352b1c05964287a423959297e48efd", "max": 10.0, "min": 0.0, "orientation": "horizontal", "style": "IPY_MODEL_4ece99e2fcae4057a3bf33f1b9dd2944", "tabbable": null, "tooltip": null, "value": 10.0}}, "9f8c531c85a44e8bafb037b8ceb2e88d": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_6ba1ba79f8c646fab05756d4f3f5fcdf", "IPY_MODEL_955e119c91ce4b24a68c802c756c80cf", "IPY_MODEL_b3a17c01a59f43939c9a551b71898027"], "layout": "IPY_MODEL_d7a68bb1f86f4fbf9c1a3dd60fb9347f", "tabbable": null, "tooltip": null}}, "a303f28b767f41f0ae5332da269ef540": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "b3a17c01a59f43939c9a551b71898027": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_23581bfeb25c4a8d8737bc11249e9c59", "placeholder": "\u200b", "style": "IPY_MODEL_a303f28b767f41f0ae5332da269ef540", "tabbable": null, "tooltip": null, "value": "\u200710/10\u2007[00:02&lt;00:00,\u2007\u20072.38step/s,\u2007done]"}}, "d7a68bb1f86f4fbf9c1a3dd60fb9347f": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": "inline-flex", "flex": null, "flex_flow": "row wrap", "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "100%"}}, "ec749d466e3d42ada095c3f1a6580009": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}}, "version_major": 2, "version_minor": 0}
+{"state": {"32969f223b924b869f2ec3f1fb03866b": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "FloatProgressModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_8359e6a0fef6488ab40df095992d8ca3", "max": 10.0, "min": 0.0, "orientation": "horizontal", "style": "IPY_MODEL_a5f328cdae00496a8c8b3be99a342f3b", "tabbable": null, "tooltip": null, "value": 10.0}}, "6d4a1f17a15e47e7adc14ebce81fcdaf": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "73f94326caca452c955ab957573fe7a8": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_f0cd0b349d4242d0b212d493f5c3e7b2", "IPY_MODEL_32969f223b924b869f2ec3f1fb03866b", "IPY_MODEL_a60986a475ed49daa9b404efe4210f1b"], "layout": "IPY_MODEL_e95e2d86e49848eab69bb5a9965b7bd3", "tabbable": null, "tooltip": null}}, "8359e6a0fef6488ab40df095992d8ca3": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": "2", "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "8d10fcc9f48741778e6ed69059bcfdf5": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "a5f328cdae00496a8c8b3be99a342f3b": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "ProgressStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "a60986a475ed49daa9b404efe4210f1b": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_e70053793fd245619d39cc1ca9d55542", "placeholder": "\u200b", "style": "IPY_MODEL_6d4a1f17a15e47e7adc14ebce81fcdaf", "tabbable": null, "tooltip": null, "value": "\u200710/10\u2007[00:00&lt;00:00,\u200751.11step/s,\u2007done]"}}, "e70053793fd245619d39cc1ca9d55542": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "e95e2d86e49848eab69bb5a9965b7bd3": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": "inline-flex", "flex": null, "flex_flow": "row wrap", "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "100%"}}, "f094c6dbe6f44eaaa7416cf3615570ff": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "f0cd0b349d4242d0b212d493f5c3e7b2": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_f094c6dbe6f44eaaa7416cf3615570ff", "placeholder": "\u200b", "style": "IPY_MODEL_8d10fcc9f48741778e6ed69059bcfdf5", "tabbable": null, "tooltip": null, "value": "Baseline:\u2007100%"}}}, "version_major": 2, "version_minor": 0}
 </script></section>
 </section>
 
@@ -1484,20 +959,20 @@ AnnData object with n_obs × n_vars = 17885 × 5094
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="io.html"
+       href="visium_hd.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Data Preparation</p>
+        <p class="prev-next-title">Applying SegTraQ to sequencing based data (Visium HD)</p>
       </div>
     </a>
     <a class="right-next"
-       href="clustering_stability.html"
+       href="region_similarity.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Module: Clustering Stability</p>
+        <p class="prev-next-title">Module: region similarity</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1517,7 +992,10 @@ AnnData object with n_obs × n_vars = 17885 × 5094
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Session-Info">Session Info</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Sample-level-metrics">Sample-level metrics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Cell-level-metrics">Cell-level metrics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Gene-level-metrics">Gene-level metrics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Run-the-whole-module">Run the whole module</a></li>
 </ul>
   </nav></div>
 

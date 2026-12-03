@@ -1,0 +1,1034 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Appendix: making segmentation methods comparable &#8212; SegTraQ</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=c73c0f3e"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/harmonising_methods';</script>
+    <link rel="icon" href="../_static/icon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="Datasets" href="../modules/datasets.html" />
+    <link href="../_static/style.css" rel="stylesheet" type="text/css">
+
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_light.png" class="logo__image only-light" alt="SegTraQ - Home"/>
+    <script>document.write(`<img src="../_static/logo_dark.png" class="logo__image only-dark" alt="SegTraQ - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Loading data</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="segmentation_comparison.html">Comparing segmentation methods on Xenium data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multi_sample.html">Identifying low-quality samples in a CosMx TMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visium_hd.html">Applying SegTraQ to sequencing based data (Visium HD)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Modules</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="baseline.html">Module: baseline</a></li>
+<li class="toctree-l1"><a class="reference internal" href="region_similarity.html">Module: region similarity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supervised.html">Module: supervised</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clustering_stability.html">Module: clustering stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="volume.html">Module: volume</a></li>
+<li class="toctree-l1"><a class="reference internal" href="point_statistics.html">Module: point statistics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../modules/baseline.html">The baseline (<code class="code docutils literal notranslate"><span class="pre">bl</span></code>) accessor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/clustering_stability.html">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/region_similarity.html">The region similarity (<code class="code docutils literal notranslate"><span class="pre">rs</span></code>) accessor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/supervised.html">The supervised (<code class="code docutils literal notranslate"><span class="pre">sp</span></code>) accessor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/point_statistics.html">The point statistics (<code class="code docutils literal notranslate"><span class="pre">ps</span></code>) accessor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/volume.html">The volume (<code class="code docutils literal notranslate"><span class="pre">vl</span></code>) accessor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/plotting.html">The plotting (<code class="code docutils literal notranslate"><span class="pre">pl</span></code>) accessor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/segtraq_class.html">The SegTraQ (<code class="code docutils literal notranslate"><span class="pre">SegTraQ</span></code>) class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/utils.html">Utility functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/datasets.html">Datasets</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Appendix: making segmentation methods comparable</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/notebooks/harmonising_methods.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Appendix: making segmentation methods comparable</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Xenium">Xenium</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Proseg">Proseg</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Cell-boundaries-per-z-layer">Cell boundaries per z layer</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Visium-HD">Visium HD</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="Appendix:-making-segmentation-methods-comparable">
+<h1>Appendix: making segmentation methods comparable<a class="headerlink" href="#Appendix:-making-segmentation-methods-comparable" title="Link to this heading">#</a></h1>
+<p>Each spatial transcriptomics platform, and each segmentation method applied to its output, stores its results in its own way. Many segmentation methods also change the underlying data: they remove transcripts (for example those of low quality or far from any cell), move transcripts towards the cells they assign them to, or rescale their coordinates. The objects of two methods therefore often no longer contain the same transcripts at the same positions, even when both come from the same sample.</p>
+<p>Some of these issues are described <a class="reference external" href="https://github.com/LazDaria/SegTraQ/issues/195#event-29754989187">here</a>. We are actively working on these <a class="reference external" href="https://github.com/dcjones/proseg/issues/136">inconsistencies</a> with the developers of segmentation methods.</p>
+<p>Meanwhile, this tutorial shows how to remove such differences, so that the objects of all segmentation methods contain the same (raw) transcripts at the same positions. We also add nucleus boundaries to every object, so that SegTraQ can compute all metrics. We do this for a Xenium and a Proseg object of the same sample, and then for Visium HD. Read the <a class="reference internal" href="io.html"><span class="doc">loading data tutorial</span></a> first.</p>
+<p>As in the basic tutorial, we show code that reads the original outputs but load small, prepared crops instead (<code class="docutils literal notranslate"><span class="pre">segtraq.datasets</span></code>).</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">spatialdata.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">PointsModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">spatialdata.transformations</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_transformation</span><span class="p">,</span> <span class="n">set_transformation</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">segtraq</span>
+
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<section id="Xenium">
+<h2>Xenium<a class="headerlink" href="#Xenium" title="Link to this heading">#</a></h2>
+<p>A Xenium output folder is read with <a class="reference external" href="https://spatialdata.scverse.org/projects/io">spatialdata-io</a>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">spatialdata_io</span>
+
+<span class="n">xenium</span> <span class="o">=</span> <span class="n">spatialdata_io</span><span class="o">.</span><span class="n">xenium</span><span class="p">(</span><span class="s2">&quot;path/to/xenium_output&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Here we load a crop of a Xenium human breast cancer sample that we already read into a SpatialData object with the code above. The Xenium object is the reference: other segmentation methods, such as Proseg, are run on the Xenium output, so its transcripts are the original ones. It also contains the nucleus boundaries and the DAPI image.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xenium</span> <span class="o">=</span> <span class="n">segtraq</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">xenium_breast</span><span class="p">()</span>
+<span class="n">xenium</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+SpatialData object, with associated Zarr store: /scratch/lazic/snakemake-cache/segtraq/xenium_breast_crop.zarr
+├── Images
+│     └── &#39;morphology_focus&#39;: DataTree[cyx] (1, 2118, 2118), (1, 1059, 1058), (1, 530, 529), (1, 265, 265), (1, 132, 132)
+├── Points
+│     └── &#39;transcripts&#39;: DataFrame with shape: (205697, 10) (3D points)
+├── Shapes
+│     ├── &#39;cell_boundaries&#39;: GeoDataFrame shape: (2016, 2) (2D shapes)
+│     └── &#39;nucleus_boundaries&#39;: GeoDataFrame shape: (1971, 2) (2D shapes)
+└── Tables
+      └── &#39;table&#39;: AnnData (2016, 280)
+with coordinate systems:
+    ▸ &#39;global&#39;, with elements:
+        morphology_focus (Images), transcripts (Points), cell_boundaries (Shapes), nucleus_boundaries (Shapes)
+</pre></div></div>
+</div>
+</section>
+<section id="Proseg">
+<h2>Proseg<a class="headerlink" href="#Proseg" title="Link to this heading">#</a></h2>
+<p>Proseg already writes its results as a SpatialData object, which is read with <code class="docutils literal notranslate"><span class="pre">spatialdata</span></code> as shown below:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">spatialdata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sd</span>
+
+<span class="n">proseg</span> <span class="o">=</span> <span class="n">sd</span><span class="o">.</span><span class="n">read_zarr</span><span class="p">(</span><span class="s2">&quot;path/to/proseg_output.zarr&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>We load a crop of this object and compare it with the Xenium object. There are four differences.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">proseg</span> <span class="o">=</span> <span class="n">segtraq</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">proseg_breast</span><span class="p">(</span><span class="n">raw</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">transcripts</span> <span class="o">=</span> <span class="n">proseg</span><span class="o">.</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;transcripts&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
+<span class="n">transcripts</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>transcript_id</th>
+      <th>qv</th>
+      <th>x</th>
+      <th>y</th>
+      <th>z</th>
+      <th>observed_x</th>
+      <th>observed_y</th>
+      <th>observed_z</th>
+      <th>gene</th>
+      <th>assignment</th>
+      <th>background</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2894108</th>
+      <td>281603825731959</td>
+      <td>40.00000</td>
+      <td>2181.590332</td>
+      <td>1606.093018</td>
+      <td>0.757392</td>
+      <td>2178.590332</td>
+      <td>1607.093018</td>
+      <td>0.757392</td>
+      <td>LUM</td>
+      <td>15987.0</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>2894113</th>
+      <td>281603825731977</td>
+      <td>40.00000</td>
+      <td>2181.211426</td>
+      <td>1716.281494</td>
+      <td>0.542893</td>
+      <td>2181.211426</td>
+      <td>1716.281494</td>
+      <td>0.542893</td>
+      <td>LUM</td>
+      <td>NaN</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <th>2894115</th>
+      <td>281603825731979</td>
+      <td>40.00000</td>
+      <td>2181.496582</td>
+      <td>1690.157959</td>
+      <td>0.380981</td>
+      <td>2181.496582</td>
+      <td>1690.157959</td>
+      <td>0.380981</td>
+      <td>LUM</td>
+      <td>16004.0</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>2894118</th>
+      <td>281603825731987</td>
+      <td>35.52824</td>
+      <td>2182.684082</td>
+      <td>1622.209839</td>
+      <td>0.526421</td>
+      <td>2182.684082</td>
+      <td>1620.209839</td>
+      <td>0.776421</td>
+      <td>LUM</td>
+      <td>15988.0</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <th>2894121</th>
+      <td>281603825731997</td>
+      <td>40.00000</td>
+      <td>2184.535400</td>
+      <td>1618.487793</td>
+      <td>0.793595</td>
+      <td>2183.535400</td>
+      <td>1619.487793</td>
+      <td>0.793595</td>
+      <td>LUM</td>
+      <td>15987.0</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<p><strong>1. Positions.</strong> Proseg moves each transcript towards the cell it is assigned to. <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">z</span></code> are these moved positions; <code class="docutils literal notranslate"><span class="pre">observed_x</span></code>, <code class="docutils literal notranslate"><span class="pre">observed_y</span></code> and <code class="docutils literal notranslate"><span class="pre">observed_z</span></code> are the true ones. SegTraQ metrics such as the distance of tr’anscripts to the cell membrane should use the true positions. We rename the columns, so that <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">z</span></code> are the true positions and the moved ones are kept as <code class="docutils literal notranslate"><span class="pre">repositioned_x</span></code>, <code class="docutils literal notranslate"><span class="pre">repositioned_y</span></code> and <code class="docutils literal notranslate"><span class="pre">repositioned_z</span></code>.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">transcripts</span> <span class="o">=</span> <span class="n">transcripts</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="s2">&quot;repositioned_x&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="s2">&quot;repositioned_y&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="s2">&quot;repositioned_z&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;observed_x&quot;</span><span class="p">:</span> <span class="s2">&quot;x&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;observed_y&quot;</span><span class="p">:</span> <span class="s2">&quot;y&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;observed_z&quot;</span><span class="p">:</span> <span class="s2">&quot;z&quot;</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><strong>2. z positions.</strong> In addition, the <code class="docutils literal notranslate"><span class="pre">observed_z</span></code> (now renamed to <code class="docutils literal notranslate"><span class="pre">z</span></code>) is not the true z position: Proseg rescales z to values between 0 and 1 and sets values outside this range to 0 or 1. When we compare the z positions between Xenium and Proseg, we can see that they were changed. This will affect the metrics of the <a class="reference internal" href="volume.html"><span class="doc">volume module</span></a>.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xenium_transcripts</span> <span class="o">=</span> <span class="n">xenium</span><span class="o">.</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;transcripts&quot;</span><span class="p">][[</span><span class="s2">&quot;transcript_id&quot;</span><span class="p">,</span> <span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">,</span> <span class="s2">&quot;feature_name&quot;</span><span class="p">,</span> <span class="s2">&quot;qv&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;Proseg&quot;</span><span class="p">:</span> <span class="n">transcripts</span><span class="p">[</span><span class="s2">&quot;z&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">(),</span> <span class="s2">&quot;Xenium&quot;</span><span class="p">:</span> <span class="n">xenium_transcripts</span><span class="p">[</span><span class="s2">&quot;z&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">()})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Proseg</th>
+      <th>Xenium</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>169579.00</td>
+      <td>205697.00</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>0.58</td>
+      <td>23.75</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>0.20</td>
+      <td>3.23</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>0.00</td>
+      <td>12.59</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>0.46</td>
+      <td>21.77</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>0.61</td>
+      <td>24.07</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>0.73</td>
+      <td>26.04</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>1.00</td>
+      <td>33.07</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<p>Both objects keep the Xenium <code class="docutils literal notranslate"><span class="pre">transcript_id</span></code>, so we take the true <code class="docutils literal notranslate"><span class="pre">z</span></code> from the Xenium object, as SegTraQ metrics evaluating the distribution of transcripts across depth (such as the vertical signal integrity) should use the true <code class="docutils literal notranslate"><span class="pre">z</span></code> position in µm.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">transcripts</span><span class="p">[</span><span class="s2">&quot;z&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">transcripts</span><span class="p">[</span><span class="s2">&quot;transcript_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">xenium_transcripts</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;transcript_id&quot;</span><span class="p">)[</span><span class="s2">&quot;z&quot;</span><span class="p">])</span>
+<span class="n">transcripts</span> <span class="o">=</span> <span class="n">transcripts</span><span class="p">[</span><span class="n">transcripts</span><span class="p">[</span><span class="s2">&quot;z&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span> <span class="c1">#remove out-of-crop transcripts that proseg moved into the crop</span>
+</pre></div>
+</div>
+</div>
+<p><strong>3. Missing transcripts.</strong> Proseg removes transcripts with a quality value below 20 and control probes. It also removes transcripts that are more than 60 µm away from the initial cell centroids.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">left_out</span> <span class="o">=</span> <span class="n">xenium_transcripts</span><span class="p">[</span><span class="o">~</span><span class="n">xenium_transcripts</span><span class="p">[</span><span class="s2">&quot;transcript_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">transcripts</span><span class="p">[</span><span class="s2">&quot;transcript_id&quot;</span><span class="p">])]</span>
+</pre></div>
+</div>
+</div>
+<p>We add all left-out transcripts back, as transcripts outside cells. Otherwise Proseg would start from fewer transcripts than Xenium, and metrics such as the percentage of unassigned transcripts would not be comparable.</p>
+<p>We add the DAPI image and the nucleus boundaries (point 4 below) from Xenium to be able to compute all SegTraQ metrics. For aligned elements, we use the xenium transformation for all of them.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">left_out</span> <span class="o">=</span> <span class="n">left_out</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;feature_name&quot;</span><span class="p">:</span> <span class="s2">&quot;gene&quot;</span><span class="p">})</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">assignment</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="s2">&quot;nan&quot;</span><span class="p">),</span> <span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">transcripts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">transcripts</span><span class="p">,</span> <span class="n">left_out</span><span class="p">],</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">transcripts</span><span class="p">[</span><span class="s2">&quot;gene&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">transcripts</span><span class="p">[</span><span class="s2">&quot;gene&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;category&quot;</span><span class="p">)</span>
+
+<span class="n">xenium_transformation</span> <span class="o">=</span> <span class="n">get_transformation</span><span class="p">(</span><span class="n">xenium</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="s2">&quot;cell_boundaries&quot;</span><span class="p">],</span> <span class="n">get_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">proseg</span><span class="o">.</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;transcripts&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">PointsModel</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span>
+    <span class="n">transcripts</span><span class="p">,</span>
+    <span class="n">coordinates</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="s2">&quot;y&quot;</span><span class="p">,</span> <span class="s2">&quot;z&quot;</span><span class="p">:</span> <span class="s2">&quot;z&quot;</span><span class="p">},</span>
+    <span class="n">feature_key</span><span class="o">=</span><span class="s2">&quot;gene&quot;</span><span class="p">,</span>
+    <span class="n">instance_key</span><span class="o">=</span><span class="s2">&quot;assignment&quot;</span><span class="p">,</span>
+    <span class="n">transformations</span><span class="o">=</span><span class="n">xenium_transformation</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">set_transformation</span><span class="p">(</span><span class="n">proseg</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="s2">&quot;cell_boundaries&quot;</span><span class="p">],</span> <span class="n">xenium_transformation</span><span class="p">,</span> <span class="n">set_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Proseg now has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">transcripts</span><span class="p">)</span><span class="si">}</span><span class="s2"> transcripts, Xenium </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">xenium_transcripts</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Proseg now has 205697 transcripts, Xenium 205697
+</pre></div></div>
+</div>
+<p><strong>4. Nuclei.</strong> Proseg does not write nucleus boundaries. To compute the nucleus-based metrics, we add the nucleus boundaries of the Xenium object, and the DAPI image for plots.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">proseg</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="s2">&quot;nucleus_boundaries&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">xenium</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="s2">&quot;nucleus_boundaries&quot;</span><span class="p">]</span>
+<span class="n">proseg</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="s2">&quot;morphology_focus&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">xenium</span><span class="o">.</span><span class="n">images</span><span class="p">[</span><span class="s2">&quot;morphology_focus&quot;</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<section id="Cell-boundaries-per-z-layer">
+<h3>Cell boundaries per z layer<a class="headerlink" href="#Cell-boundaries-per-z-layer" title="Link to this heading">#</a></h3>
+<p>Proseg segments cells in several z layers. Optionally, the boundaries per layer can be added to be able to compute the heterotypic overlap fraction of the volume module, the only metric that uses them. Proseg writes them to a separate file when it is run with <code class="docutils literal notranslate"><span class="pre">--output-cell-polygon-layers</span></code>. We read it as in the <a class="reference internal" href="io.html"><span class="doc">loading data tutorial</span></a>, here with the Xenium transformation (for alignment with the other layers copied from Xenium):</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">gzip</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">spatialdata.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShapesModel</span>
+
+<span class="k">with</span> <span class="n">gzip</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">segtraq</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">proseg_breast_cell_layers</span><span class="p">(),</span> <span class="s2">&quot;rt&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>  <span class="c1"># replace with your path/to/cell-polygons-layers.geojson.gz</span>
+    <span class="n">layers</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="o">.</span><span class="n">from_features</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)[</span><span class="s2">&quot;features&quot;</span><span class="p">])</span>
+
+<span class="k">for</span> <span class="n">layer</span><span class="p">,</span> <span class="n">polygons</span> <span class="ow">in</span> <span class="n">layers</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;layer&quot;</span><span class="p">):</span>
+    <span class="n">shapes</span> <span class="o">=</span> <span class="n">ShapesModel</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">polygons</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;cell&quot;</span><span class="p">)[[</span><span class="s2">&quot;geometry&quot;</span><span class="p">]])</span>
+    <span class="n">set_transformation</span><span class="p">(</span><span class="n">shapes</span><span class="p">,</span> <span class="n">xenium_transformation</span><span class="p">,</span> <span class="n">set_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">proseg</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;cell_boundaries_z</span><span class="si">{</span><span class="n">layer</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">shapes</span>
+<span class="n">proseg</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+SpatialData object, with associated Zarr store: /scratch/lazic/snakemake-cache/segtraq/proseg_breast_crop_raw.zarr
+├── Images
+│     └── &#39;morphology_focus&#39;: DataTree[cyx] (1, 2118, 2118), (1, 1059, 1058), (1, 530, 529), (1, 265, 265), (1, 132, 132)
+├── Points
+│     └── &#39;transcripts&#39;: DataFrame with shape: (&lt;Delayed&gt;, 11) (3D points)
+├── Shapes
+│     ├── &#39;cell_boundaries&#39;: GeoDataFrame shape: (1984, 2) (2D shapes)
+│     ├── &#39;cell_boundaries_z0&#39;: GeoDataFrame shape: (1864, 1) (2D shapes)
+│     ├── &#39;cell_boundaries_z1&#39;: GeoDataFrame shape: (1970, 1) (2D shapes)
+│     ├── &#39;cell_boundaries_z2&#39;: GeoDataFrame shape: (1984, 1) (2D shapes)
+│     ├── &#39;cell_boundaries_z3&#39;: GeoDataFrame shape: (1947, 1) (2D shapes)
+│     └── &#39;nucleus_boundaries&#39;: GeoDataFrame shape: (1971, 2) (2D shapes)
+└── Tables
+      └── &#39;table&#39;: AnnData (1984, 467)
+with coordinate systems:
+    ▸ &#39;global&#39;, with elements:
+        morphology_focus (Images), transcripts (Points), cell_boundaries (Shapes), cell_boundaries_z0 (Shapes), cell_boundaries_z1 (Shapes), cell_boundaries_z2 (Shapes), cell_boundaries_z3 (Shapes), nucleus_boundaries (Shapes)
+with the following Dask-backed elements not being self-contained:
+    ▸ morphology_focus: /scratch/lazic/snakemake-cache/segtraq/xenium_breast_crop.zarr/images/morphology_focus
+with the following elements not in the Zarr store:
+    ▸ nucleus_boundaries (Shapes)
+    ▸ cell_boundaries_z0 (Shapes)
+    ▸ cell_boundaries_z1 (Shapes)
+    ▸ morphology_focus (Images)
+    ▸ cell_boundaries_z3 (Shapes)
+    ▸ cell_boundaries_z2 (Shapes)
+</pre></div></div>
+</div>
+<p>The Proseg object now contains the same transcripts at the same positions as the Xenium object, the nucleus boundaries, the DAPI image and the cell boundaries per z layer, so that SegTraQ can compute all metrics for both methods.</p>
+</section>
+</section>
+<section id="Visium-HD">
+<h2>Visium HD<a class="headerlink" href="#Visium-HD" title="Link to this heading">#</a></h2>
+<p>As in the <a class="reference internal" href="io.html"><span class="doc">basic tutorial</span></a>, we load a crop of a Visium HD human ovarian cancer sample, read with</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">spatialdata_io</span>
+
+<span class="n">visium</span> <span class="o">=</span> <span class="n">spatialdata_io</span><span class="o">.</span><span class="n">visium_hd</span><span class="p">(</span>
+    <span class="s2">&quot;path/to/spaceranger_output&quot;</span><span class="p">,</span>
+    <span class="n">bin_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">load_nucleus_segmentations</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">filtered_counts_file</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">visium</span> <span class="o">=</span> <span class="n">segtraq</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">visium_hd_ovarian</span><span class="p">(</span><span class="n">raw</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">visium</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+SpatialData object, with associated Zarr store: /scratch/lazic/snakemake-cache/segtraq/visium_hd_ovarian_crop_raw.zarr
+├── Images
+│     ├── &#39;Visium_HD_Human_Ovarian_Cancer_FF_hires_image&#39;: DataArray[cyx] (3, 359, 359)
+│     └── &#39;Visium_HD_Human_Ovarian_Cancer_FF_lowres_image&#39;: DataArray[cyx] (3, 36, 36)
+├── Shapes
+│     ├── &#39;Visium_HD_Human_Ovarian_Cancer_FF_cell_segmentations&#39;: GeoDataFrame shape: (1306, 2) (2D shapes)
+│     ├── &#39;Visium_HD_Human_Ovarian_Cancer_FF_nucleus_segmentations&#39;: GeoDataFrame shape: (1150, 2) (2D shapes)
+│     └── &#39;Visium_HD_Human_Ovarian_Cancer_FF_square_002um&#39;: GeoDataFrame shape: (63006, 1) (2D shapes)
+└── Tables
+      ├── &#39;cell_segmentations&#39;: AnnData (1306, 18132)
+      ├── &#39;nucleus_segmentations&#39;: AnnData (1150, 18132)
+      └── &#39;square_002um&#39;: AnnData (63006, 39125)
+with coordinate systems:
+    ▸ &#39;Visium_HD_Human_Ovarian_Cancer_FF&#39;, with elements:
+        Visium_HD_Human_Ovarian_Cancer_FF_hires_image (Images), Visium_HD_Human_Ovarian_Cancer_FF_lowres_image (Images), Visium_HD_Human_Ovarian_Cancer_FF_cell_segmentations (Shapes), Visium_HD_Human_Ovarian_Cancer_FF_nucleus_segmentations (Shapes), Visium_HD_Human_Ovarian_Cancer_FF_square_002um (Shapes)
+    ▸ &#39;Visium_HD_Human_Ovarian_Cancer_FF_downscaled_hires&#39;, with elements:
+        Visium_HD_Human_Ovarian_Cancer_FF_hires_image (Images), Visium_HD_Human_Ovarian_Cancer_FF_cell_segmentations (Shapes), Visium_HD_Human_Ovarian_Cancer_FF_nucleus_segmentations (Shapes), Visium_HD_Human_Ovarian_Cancer_FF_square_002um (Shapes)
+    ▸ &#39;Visium_HD_Human_Ovarian_Cancer_FF_downscaled_lowres&#39;, with elements:
+        Visium_HD_Human_Ovarian_Cancer_FF_lowres_image (Images), Visium_HD_Human_Ovarian_Cancer_FF_cell_segmentations (Shapes), Visium_HD_Human_Ovarian_Cancer_FF_nucleus_segmentations (Shapes), Visium_HD_Human_Ovarian_Cancer_FF_square_002um (Shapes)
+</pre></div></div>
+</div>
+<p><strong>Which bins.</strong> With <code class="docutils literal notranslate"><span class="pre">filtered_counts_file=False</span></code>, spatialdata-io reads all bins, not only those under the tissue. Segmentation methods that are run on the Visium HD bins, such as Proseg in its Visium HD mode, also use all bins. Reading all bins keeps the transcripts of the Space Ranger cells and of these methods the same.</p>
+<p><strong>Genes.</strong> The bin table contains more genes than the Space Ranger cell table, including probes that 10x marks as deprecated (gene names starting with <code class="docutils literal notranslate"><span class="pre">DEPRECATED_</span></code>). Space Ranger leaves the deprecated probes out of its cell table:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bins</span> <span class="o">=</span> <span class="n">visium</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;square_002um&quot;</span><span class="p">]</span>
+<span class="n">deprecated</span> <span class="o">=</span> <span class="n">bins</span><span class="o">.</span><span class="n">var_names</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;DEPRECATED_&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;deprecated probes in the bins: </span><span class="si">{</span><span class="n">deprecated</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">, with </span><span class="si">{</span><span class="n">bins</span><span class="p">[:,</span><span class="w"> </span><span class="n">deprecated</span><span class="p">]</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">bins</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> of all counts&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+deprecated probes in the bins: 481, with 1.0% of all counts
+</pre></div></div>
+</div>
+<p><strong>Positions.</strong> <code class="docutils literal notranslate"><span class="pre">segtraq.bins_to_transcripts</span></code> creates one transcript per count, placed at the centre of its 2 µm bin. All transcripts of a bin share one position, and they are assigned to the cell whose boundary contains the bin centre. Distances below the bin size are therefore not meaningful. The transcripts are created from the bin table, so they include the deprecated probes.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">DATASET</span> <span class="o">=</span> <span class="s2">&quot;Visium_HD_Human_Ovarian_Cancer_FF&quot;</span>
+
+<span class="n">visium</span> <span class="o">=</span> <span class="n">segtraq</span><span class="o">.</span><span class="n">bins_to_transcripts</span><span class="p">(</span>
+    <span class="n">visium</span><span class="p">,</span>
+    <span class="n">bins_tables_key</span><span class="o">=</span><span class="s2">&quot;square_002um&quot;</span><span class="p">,</span>
+    <span class="n">cells_tables_key</span><span class="o">=</span><span class="s2">&quot;cell_segmentations&quot;</span><span class="p">,</span>
+    <span class="n">bins_shapes_key</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">DATASET</span><span class="si">}</span><span class="s2">_square_002um&quot;</span><span class="p">,</span>
+    <span class="n">cell_shapes_key</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">DATASET</span><span class="si">}</span><span class="s2">_cell_segmentations&quot;</span><span class="p">,</span>
+    <span class="n">coordinate_system</span><span class="o">=</span><span class="n">DATASET</span><span class="p">,</span>
+    <span class="n">background_id</span><span class="o">=</span><span class="s2">&quot;UNASSIGNED&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">visium</span><span class="o">.</span><span class="n">points</span><span class="p">[</span><span class="s2">&quot;transcripts&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>x</th>
+      <th>y</th>
+      <th>feature_name</th>
+      <th>cell_id</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>10611.147461</td>
+      <td>12204.84668</td>
+      <td>AGRN</td>
+      <td>cellid_000049184-1</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>10611.147461</td>
+      <td>12204.84668</td>
+      <td>RERE</td>
+      <td>cellid_000049184-1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>10611.147461</td>
+      <td>12204.84668</td>
+      <td>KIAA2013</td>
+      <td>cellid_000049184-1</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>10611.147461</td>
+      <td>12204.84668</td>
+      <td>OSCP1</td>
+      <td>cellid_000049184-1</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>10611.147461</td>
+      <td>12204.84668</td>
+      <td>GRIK3</td>
+      <td>cellid_000049184-1</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+</div>
+<p>We remove the deprecated probes when running SegTraQ, with its control-probe filter, for all segmentation methods in the same way. The <a class="reference internal" href="visium_hd.html"><span class="doc">Visium HD tutorial</span></a> shows how.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../modules/datasets.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Datasets</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Xenium">Xenium</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Proseg">Proseg</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Cell-boundaries-per-z-layer">Cell boundaries per z layer</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Visium-HD">Visium HD</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Daria Lazic, Matthias Meyer-Bender, Martin Emons
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025, Daria Lazic, Matthias Meyer-Bender, Martin Emons.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

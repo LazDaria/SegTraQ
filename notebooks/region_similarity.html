@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Module: Region Similarity &#8212; SegTraQ</title>
+    <title>Module: region similarity &#8212; SegTraQ</title>
   
   
   
@@ -49,8 +49,8 @@
     <link rel="icon" href="../_static/icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Module: Volume (3D)" href="volume.html" />
-    <link rel="prev" title="Module: Clustering Stability" href="clustering_stability.html" />
+    <link rel="next" title="Module: supervised" href="supervised.html" />
+    <link rel="prev" title="Module: baseline" href="baseline.html" />
     <link href="../_static/style.css" rel="stylesheet" type="text/css">
 
   </head>
@@ -160,7 +160,27 @@
  </script></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
-        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="io.html">Loading data</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="segmentation_comparison.html">Comparing segmentation methods on Xenium data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multi_sample.html">Identifying low-quality samples in a CosMx TMA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visium_hd.html">Applying SegTraQ to sequencing based data (Visium HD)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Modules</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="baseline.html">Module: baseline</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Module: region similarity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supervised.html">Module: supervised</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clustering_stability.html">Module: clustering stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="volume.html">Module: volume</a></li>
+<li class="toctree-l1"><a class="reference internal" href="point_statistics.html">Module: point statistics</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API reference</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../modules/baseline.html">The baseline (<code class="code docutils literal notranslate"><span class="pre">bl</span></code>) accessor</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../modules/clustering_stability.html">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a></li>
@@ -171,23 +191,11 @@
 <li class="toctree-l1"><a class="reference internal" href="../modules/plotting.html">The plotting (<code class="code docutils literal notranslate"><span class="pre">pl</span></code>) accessor</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../modules/segtraq_class.html">The SegTraQ (<code class="code docutils literal notranslate"><span class="pre">SegTraQ</span></code>) class</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../modules/utils.html">Utility functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/datasets.html">Datasets</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials:</span></p>
-<ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
-
-<li class="toctree-l1"><a class="reference internal" href="io.html">Data Preparation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="baseline.html">Module: Baseline Metrics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="clustering_stability.html">Module: Clustering Stability</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Module: Region Similarity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="volume.html">Module: Volume (3D)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="supervised.html">Module: Supervised Metrics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="point_statistics.html">Module: Point Statistics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="plotting.html">Module: Plotting</a></li>
-
-
-<li class="toctree-l1"><a class="reference internal" href="10x_xenium_focus_simplified.html">Technology Focus: 10x Genomics Xenium (Simplified)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="10x_xenium_focus.html">Technology Focus: 10x Genomics Xenium</a></li>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="harmonising_methods.html">Appendix: making segmentation methods comparable</a></li>
 </ul>
 
     </div>
@@ -326,7 +334,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Module: Region Similarity</h1>
+    <h1>Module: region similarity</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -336,14 +344,11 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Helpers">Helpers</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Intersection-over-Union-between-cell-and-nucleus-masks">Intersection over Union between cell and nucleus masks</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Expression-similarity-between-cell-and-nucleus">Expression similarity between cell and nucleus</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Similarity-between-nucleus-and-cytoplasm">Similarity between nucleus and cytoplasm</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Border-admixture-score">Border admixture score</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Session-Info">Session Info</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Overlap-of-cell-and-nucleus">Overlap of cell and nucleus</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Nucleus-and-cell">Nucleus and cell</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Nucleus-and-cytoplasm">Nucleus and cytoplasm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Border-admixture">Border admixture</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Run-the-whole-module">Run the whole module</a></li>
 </ul>
             </nav>
         </div>
@@ -355,244 +360,98 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="Module:-Region-Similarity">
-<h1>Module: Region Similarity<a class="headerlink" href="#Module:-Region-Similarity" title="Link to this heading">#</a></h1>
-<p>Assuming that transcripts are homogeneously distributed throughout the cell, we expect there to be similar expression of genes in the nucleus and in the rest of the cell. If this is not the case, it can be indicative of transcript spillover from adjacent cells.</p>
-<center><p><img alt="5d90dbba651e495aaa0f4db5bcc9413e" class="no-scaled-link" src="../_images/region_similarity.png" style="width: 90%;" /></p>
-</center><p>The <code class="docutils literal notranslate"><span class="pre">region</span> <span class="pre">similarity</span></code> (<code class="docutils literal notranslate"><span class="pre">rs</span></code>) module compares transcript composition between different subcellular regions to identify cells with unexpected spatial differences in expression.</p>
-<p>Because profiles with fewer transcripts are inherently more variable and therefore tend to appear less similar even when sampled from the same underlying expression profile, SegTraQ accounts for this finite-count effect using a permutation-based expectation. The reported scores measure similarity relative to this expectation: values around zero indicate the expected level of similarity, negative values indicate lower similarity than expected, and positive values indicate higher similarity than
-expected. The accompanying p-value identifies cells with unusually low similarity.</p>
-<p>To follow along with this tutorial, you can download the data from <a class="reference external" href="https://oc.embl.de/index.php/s/YSvZTt8AArh4c5a">here</a>.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">load_ext</span> autoreload
-<span class="o">%</span><span class="k">autoreload</span> 2
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-The autoreload extension is already loaded. To reload it, use:
-  %reload_ext autoreload
-</pre></div></div>
-</div>
+  <section id="Module:-region-similarity">
+<h1>Module: region similarity<a class="headerlink" href="#Module:-region-similarity" title="Link to this heading">#</a></h1>
+<p>If transcripts are spread evenly within a cell, different parts of the cell should have a similar gene expression. If they do not, transcripts of neighbouring cells may have been assigned to the cell. The region similarity module (<code class="docutils literal notranslate"><span class="pre">rs</span></code>) compares the transcripts of different parts of each cell.</p>
+<center><p><img alt="c5acf255aa7c4031b7f775e56b872bdb" class="no-scaled-link" src="../_images/region_similarity.png" style="width: 90%;" /></p>
+</center><p>Regions with few transcripts can look different by chance. SegTraQ therefore subtracts the similarity expected by chance, estimated by randomly redistributing each cell’s transcripts between its regions. A score around 0 means “as expected”. A small p-value (for example below 0.05) means that random redistributions rarely give a similarity this low, so the difference between the regions is unlikely to be due to chance alone.</p>
+<p>We use a crop of a Xenium human breast cancer sample. Most metrics need nucleus boundaries.</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">anndata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ad</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mpl</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">spatialdata</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sd</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">spatialdata_plot</span>  <span class="c1"># noqa</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">linregress</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spatialdata_plot</span>  <span class="c1"># noqa: F401  (adds the .pl accessor to SpatialData)</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">segtraq</span>
 
-<span class="n">segtraq</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">n_jobs</span> <span class="o">=</span> <span class="mi">8</span>  <span class="c1"># Use 8 CPU cores (-1 for all available cores)</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">&quot;ignore&quot;</span><span class="p">)</span>
+<span class="n">segtraq</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">n_jobs</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># number of CPU cores</span>
+
+<span class="n">sdata</span> <span class="o">=</span> <span class="n">segtraq</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">xenium_breast</span><span class="p">()</span>
+<span class="n">st</span> <span class="o">=</span> <span class="n">segtraq</span><span class="o">.</span><span class="n">SegTraQ</span><span class="p">(</span><span class="n">sdata</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
-<section id="Helpers">
-<h2>Helpers<a class="headerlink" href="#Helpers" title="Link to this heading">#</a></h2>
+<p>We plot the results in a 150 µm × 150 µm window of the crop. The helper function below draws the cells in this window and colours them by a metric, on top of nuclei (or cell centers) and transcripts of selected <code class="docutils literal notranslate"><span class="pre">genes</span></code>:</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># helper functions for plotting</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">plot_histogram</span><span class="p">(</span>
-    <span class="n">df</span><span class="p">,</span>
-    <span class="n">column</span><span class="p">,</span>
-    <span class="n">bins</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span>
-    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;steelblue&quot;</span><span class="p">,</span>
-    <span class="n">edgecolor</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-    <span class="n">show_median</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">median_kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">median_color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">,</span>
-    <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;Count&quot;</span><span class="p">,</span>
-    <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<span class="p">):</span>
-    <span class="n">values</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
-    <span class="n">median_value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">PX_PER_UM</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="mf">0.2125</span>
+<span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="mf">2330.125</span> <span class="o">*</span> <span class="n">PX_PER_UM</span><span class="p">,</span> <span class="mf">1755.0625</span> <span class="o">*</span> <span class="n">PX_PER_UM</span><span class="p">,</span> <span class="mi">150</span> <span class="o">*</span> <span class="n">PX_PER_UM</span>
 
-    <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">,</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="c1"># marker transcripts stromal cells</span>
+<span class="n">GENES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;LUM&quot;</span><span class="p">:</span> <span class="s2">&quot;#1b7837&quot;</span><span class="p">,</span> <span class="s2">&quot;POSTN&quot;</span><span class="p">:</span> <span class="s2">&quot;#1b7837&quot;</span><span class="p">}</span>
 
-    <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="n">edgecolor</span><span class="p">)</span>
+<span class="c1"># outline drawn on top of the cells: the cell centres that the border admixture score compares with the</span>
+<span class="c1"># border (stored by border_admixture_score), nuclei for the other metrics</span>
+<span class="n">OUTLINES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;border_admixture_score&quot;</span><span class="p">:</span> <span class="s2">&quot;cell_centers&quot;</span><span class="p">}</span>
 
-    <span class="k">if</span> <span class="n">show_median</span><span class="p">:</span>
-        <span class="n">median_kwargs</span> <span class="o">=</span> <span class="n">median_kwargs</span> <span class="ow">or</span> <span class="p">{}</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span>
-            <span class="n">median_value</span><span class="p">,</span>
-            <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span>
-            <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-            <span class="n">color</span><span class="o">=</span><span class="n">median_color</span><span class="p">,</span>
-            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Median = </span><span class="si">{</span><span class="n">median_value</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-            <span class="o">**</span><span class="n">median_kwargs</span><span class="p">,</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">plot_cells</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">titles</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span> <span class="n">centred</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">genes</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">window</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">sdata</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">bounding_box</span><span class="p">(</span>
+        <span class="n">axes</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">),</span>
+        <span class="n">min_coordinate</span><span class="o">=</span><span class="p">[</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">],</span>
+        <span class="n">max_coordinate</span><span class="o">=</span><span class="p">[</span><span class="n">x0</span> <span class="o">+</span> <span class="n">size</span><span class="p">,</span> <span class="n">y0</span> <span class="o">+</span> <span class="n">size</span><span class="p">],</span>
+        <span class="n">target_coordinate_system</span><span class="o">=</span><span class="s2">&quot;global&quot;</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">),</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">columns</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">column</span><span class="p">,</span> <span class="n">title</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">columns</span><span class="p">,</span> <span class="n">titles</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">norm</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">centred</span><span class="p">:</span>  <span class="c1"># symmetric colour scale around 0</span>
+            <span class="n">limit</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanpercentile</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">window</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;table&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)),</span> <span class="mi">99</span><span class="p">)</span>
+            <span class="n">norm</span> <span class="o">=</span> <span class="n">mpl</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">Normalize</span><span class="p">(</span><span class="o">-</span><span class="n">limit</span><span class="p">,</span> <span class="n">limit</span><span class="p">)</span>
+        <span class="n">plot</span> <span class="o">=</span> <span class="n">window</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
+            <span class="s2">&quot;cell_boundaries&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">column</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span> <span class="n">norm</span><span class="o">=</span><span class="n">norm</span><span class="p">,</span> <span class="n">outline_alpha</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.3</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>  <span class="c1"># nuclei as black outlines on top of the cells</span>
+            <span class="n">OUTLINES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="s2">&quot;nucleus_boundaries&quot;</span><span class="p">),</span><span class="c1"># nuclei or cell centres as black outlines on top of the cells</span>
+            <span class="n">fill_alpha</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">outline_alpha</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.4</span>
         <span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
-
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">&quot;Distribution of </span><span class="si">{</span><span class="n">column</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">xlabel</span> <span class="ow">or</span> <span class="n">column</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">ylabel</span><span class="p">)</span>
-
-    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">plot_regression</span><span class="p">(</span>
-    <span class="n">df</span><span class="p">,</span>
-    <span class="n">x</span><span class="p">,</span>
-    <span class="n">y</span><span class="p">,</span>
-    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
-    <span class="n">dropna</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">ci</span><span class="o">=</span><span class="mi">95</span><span class="p">,</span>
-    <span class="n">scatter_kws</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">line_kws</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">title</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">r2_loc</span><span class="o">=</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">),</span>
-    <span class="n">r2_fmt</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">{:.3f}</span><span class="s2">&quot;</span><span class="p">,</span>
-    <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<span class="p">):</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">]]</span>
-    <span class="k">if</span> <span class="n">dropna</span><span class="p">:</span>
-        <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
-
-    <span class="c1"># Regression stats</span>
-    <span class="n">slope</span><span class="p">,</span> <span class="n">intercept</span><span class="p">,</span> <span class="n">r_value</span><span class="p">,</span> <span class="n">p_value</span><span class="p">,</span> <span class="n">std_err</span> <span class="o">=</span> <span class="n">linregress</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">x</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="n">y</span><span class="p">])</span>
-    <span class="n">r_squared</span> <span class="o">=</span> <span class="n">r_value</span><span class="o">**</span><span class="mi">2</span>
-
-    <span class="k">if</span> <span class="n">ax</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">figsize</span><span class="p">,</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-    <span class="n">scatter_kws</span> <span class="o">=</span> <span class="n">scatter_kws</span> <span class="ow">or</span> <span class="p">{</span><span class="s2">&quot;alpha&quot;</span><span class="p">:</span> <span class="mf">0.6</span><span class="p">}</span>
-    <span class="n">line_kws</span> <span class="o">=</span> <span class="n">line_kws</span> <span class="ow">or</span> <span class="p">{</span><span class="s2">&quot;color&quot;</span><span class="p">:</span> <span class="s2">&quot;red&quot;</span><span class="p">}</span>
-
-    <span class="n">sns</span><span class="o">.</span><span class="n">regplot</span><span class="p">(</span>
-        <span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span>
-        <span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span>
-        <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span>
-        <span class="n">ci</span><span class="o">=</span><span class="n">ci</span><span class="p">,</span>
-        <span class="n">scatter_kws</span><span class="o">=</span><span class="n">scatter_kws</span><span class="p">,</span>
-        <span class="n">line_kws</span><span class="o">=</span><span class="n">line_kws</span><span class="p">,</span>
-        <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
-    <span class="p">)</span>
-
-    <span class="c1"># R² annotation</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
-        <span class="n">r2_loc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-        <span class="n">r2_loc</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-        <span class="sa">rf</span><span class="s2">&quot;$R^2 = </span><span class="si">{</span><span class="n">r2_fmt</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">r_squared</span><span class="p">)</span><span class="si">}</span><span class="s2">$&quot;</span><span class="p">,</span>
-        <span class="n">transform</span><span class="o">=</span><span class="n">ax</span><span class="o">.</span><span class="n">transAxes</span><span class="p">,</span>
-        <span class="n">verticalalignment</span><span class="o">=</span><span class="s2">&quot;top&quot;</span><span class="p">,</span>
-        <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
-        <span class="n">bbox</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">boxstyle</span><span class="o">=</span><span class="s2">&quot;round,pad=0.3&quot;</span><span class="p">,</span> <span class="n">facecolor</span><span class="o">=</span><span class="s2">&quot;white&quot;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.8</span><span class="p">),</span>
-    <span class="p">)</span>
-
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">xlabel</span> <span class="ow">or</span> <span class="n">x</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">ylabel</span> <span class="ow">or</span> <span class="n">y</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2"> vs. </span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
-
+        <span class="k">if</span> <span class="n">genes</span><span class="p">:</span>  <span class="c1"># marker transcripts on top</span>
+            <span class="n">plot</span> <span class="o">=</span> <span class="n">plot</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_points</span><span class="p">(</span>
+                <span class="s2">&quot;transcripts&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;feature_name&quot;</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">genes</span><span class="p">),</span> <span class="n">palette</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">genes</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="n">size</span><span class="o">=</span><span class="mf">1.5</span>
+            <span class="p">)</span>
+        <span class="n">plot</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span> <span class="n">colorbar_params</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">})</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="n">x0</span><span class="p">,</span> <span class="n">x0</span> <span class="o">+</span> <span class="n">size</span><span class="p">),</span> <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="n">y0</span> <span class="o">+</span> <span class="n">size</span><span class="p">,</span> <span class="n">y0</span><span class="p">),</span> <span class="n">xticks</span><span class="o">=</span><span class="p">[],</span> <span class="n">yticks</span><span class="o">=</span><span class="p">[],</span> <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
-<p>We start out by loading the data into a <code class="docutils literal notranslate"><span class="pre">SegTraQ</span></code> object.</p>
+<section id="Overlap-of-cell-and-nucleus">
+<h2>Overlap of cell and nucleus<a class="headerlink" href="#Overlap-of-cell-and-nucleus" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">match_nuclei_to_cells</span></code> matches each cell to the nucleus it overlaps most and measures the overlap:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">nucleus_fraction</span></code>: the fraction of the nucleus covered by the cell. A low value means that the cell covers only part of a nucleus (e.g. due to oversegmentation).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">iou</span></code>: intersection over union of cell and nucleus. A low value means that the cell extends far beyond the nucleus.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">num_nuclei</span></code>: the number of nuclei the cell overlaps.</p></li>
+</ul>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sdata</span> <span class="o">=</span> <span class="n">sd</span><span class="o">.</span><span class="n">read_zarr</span><span class="p">(</span><span class="s2">&quot;../../data/xenium_v1_data/sdata_xenium_crop.zarr/&quot;</span><span class="p">)</span>
-<span class="n">st</span> <span class="o">=</span> <span class="n">segtraq</span><span class="o">.</span><span class="n">SegTraQ</span><span class="p">(</span>
-    <span class="n">sdata</span><span class="p">,</span>
-    <span class="n">tables_centroid_x_key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">tables_centroid_y_key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">points_background_id</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>  <span class="c1"># &quot;UNASSIGNED&quot; for Xenium prime</span>
-<span class="p">)</span>
-
-<span class="n">st</span><span class="o">.</span><span class="n">sdata</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area stderr docutils container">
-<div class="highlight"><pre>
-/g/huber/users/lazic/src/SegTraQ/src/segtraq/SegTraQ.py:160: RuntimeWarning: No centroids specified for tables. Centroids will be automatically computed from shapes.
-  validate_spatialdata(
-/g/huber/users/lazic/src/SegTraQ/src/segtraq/SegTraQ.py:188: UserWarning: Filtering control probes matching prefixes (&#39;NegControlProbe_&#39;, &#39;antisense_&#39;, &#39;NegControlCodeword&#39;, &#39;BLANK_&#39;, &#39;Blank-&#39;, &#39;NegPrb&#39;, &#39;DeprecatedCodeword_&#39;, &#39;UnassignedCodeword_&#39;, &#39;Intergenic_Region_&#39;) and transcripts with qv &lt; 20 from transcript points in-place; control probes are also removed from the expression table if present. Configure `min_qv`, `control_prefixes`, and `inplace` via `filter_kwargs`.
-  sdata_new = _filter_control_and_low_quality_transcripts(
-/g/huber/users/lazic/src/SegTraQ/src/segtraq/SegTraQ.py:188: RuntimeWarning: Cell IDs differ between assigned transcript points and the expression table. 0 cells occur only in points (e.g. []), and 14 occur only in the table (e.g. [np.int32(94563), np.int32(77508), np.int32(95363), np.int32(77512), np.int32(76683)]). Cells only occuring in the table can reflect zero-count cells, but differences may also be due to the filtering used to generate the transcript data and expression matrix. Please check that `filter_kwargs`, particularly `min_qv` and `control_prefixes`, are consistent with the filtering used to generate the expression table.
-  sdata_new = _filter_control_and_low_quality_transcripts(
-</pre></div></div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
-</pre></div>
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-SpatialData object, with associated Zarr store: /g/huber/projects/CODEX/segtraq/data/20260204_SegTraQ_sdata/xenium_v1_data/sdata_xenium_crop.zarr
-├── Images
-│     └── &#39;morphology_focus&#39;: DataTree[cyx] (1, 2500, 2500), (1, 1250, 1250), (1, 625, 625), (1, 313, 313), (1, 156, 156)
-├── Points
-│     └── &#39;transcripts&#39;: DataFrame with shape: (&lt;Delayed&gt;, 8) (3D points)
-├── Shapes
-│     ├── &#39;cell_boundaries&#39;: GeoDataFrame shape: (1563, 1) (2D shapes)
-│     └── &#39;nucleus_boundaries&#39;: GeoDataFrame shape: (1501, 1) (2D shapes)
-└── Tables
-      └── &#39;table&#39;: AnnData (1563, 313)
-with coordinate systems:
-    ▸ &#39;global&#39;, with elements:
-        morphology_focus (Images), transcripts (Points), cell_boundaries (Shapes), nucleus_boundaries (Shapes)
-</pre></div></div>
-</div>
-<p>We can optionally transfer cell-type labels from a scRNA-seq reference. These labels are not required to compute the <code class="docutils literal notranslate"><span class="pre">region_similarity</span></code> metrics, but help interpret them—for example, by assessing whether low similarity is more common at boundaries between different cell types.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">adata_ref</span> <span class="o">=</span> <span class="n">ad</span><span class="o">.</span><span class="n">read_h5ad</span><span class="p">(</span><span class="s2">&quot;../../data/xenium_5K_data/BC_scRNAseq_Janesick.h5ad&quot;</span><span class="p">)</span>
-
-<span class="n">st</span><span class="o">.</span><span class="n">run_label_transfer</span><span class="p">(</span><span class="n">adata_ref</span><span class="p">,</span> <span class="n">ref_cell_type</span><span class="o">=</span><span class="s2">&quot;celltype_major&quot;</span><span class="p">,</span> <span class="n">ref_raw_counts_layer</span><span class="o">=</span><span class="s2">&quot;raw&quot;</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">st</span><span class="o">.</span><span class="n">rs</span><span class="o">.</span><span class="n">match_nuclei_to_cells</span><span class="p">()</span>
+<span class="n">st</span><span class="o">.</span><span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;table&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span><span class="p">[[</span><span class="s2">&quot;num_nuclei&quot;</span><span class="p">,</span> <span class="s2">&quot;iou&quot;</span><span class="p">,</span> <span class="s2">&quot;nucleus_fraction&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-WARNING: adata.X seems to be already log-transformed.
-</pre></div></div>
-</div>
-<p>As you can see, the <code class="docutils literal notranslate"><span class="pre">spatialdata</span></code>dataset contains cell and nuclear masks as <code class="docutils literal notranslate"><span class="pre">shapes</span></code>. It is important that you have a nuclear segmentation in your object, otherwise you will not be able to compute the metrics below.</p>
-<section id="Intersection-over-Union-between-cell-and-nucleus-masks">
-<h3>Intersection over Union between cell and nucleus masks<a class="headerlink" href="#Intersection-over-Union-between-cell-and-nucleus-masks" title="Link to this heading">#</a></h3>
-<p>First, we match each cell to its most overlapping nucleus using <code class="docutils literal notranslate"><span class="pre">match_nuclei_to_cells()</span></code> and quantify the overlap using the Intersection over Union (<code class="docutils literal notranslate"><span class="pre">iou</span></code>) and <code class="docutils literal notranslate"><span class="pre">nucleus_fraction</span></code>, the fraction of the nucleus area covered by the cell. These measures can highlight poor morphological segmentation: oversegmented cells may cover only part of a nucleus, resulting in a low <code class="docutils literal notranslate"><span class="pre">nucleus_fraction</span></code>, whereas undersegmented cells may extend far beyond the nucleus, resulting in a low <code class="docutils literal notranslate"><span class="pre">iou</span></code>.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">results_df</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">rs</span><span class="o">.</span><span class="n">match_nuclei_to_cells</span><span class="p">()</span>
-<span class="n">results_df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -614,433 +473,69 @@ WARNING: adata.X seems to be already log-transformed.
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>cell_id</th>
-      <th>nucleus_id</th>
-      <th>iou</th>
-      <th>nucleus_fraction</th>
       <th>num_nuclei</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>6327</td>
-      <td>6327.0</td>
-      <td>0.051420</td>
-      <td>1.0</td>
-      <td>1.0</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>6328</td>
-      <td>6328.0</td>
-      <td>0.064608</td>
-      <td>1.0</td>
-      <td>1.0</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>6330</td>
-      <td>6330.0</td>
-      <td>0.047572</td>
-      <td>1.0</td>
-      <td>1.0</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>6331</td>
-      <td>6331.0</td>
-      <td>0.042835</td>
-      <td>1.0</td>
-      <td>1.0</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>6332</td>
-      <td>6332.0</td>
-      <td>0.041484</td>
-      <td>1.0</td>
-      <td>1.0</td>
-    </tr>
-  </tbody>
-</table>
-</div></div>
-</div>
-<p>For each <code class="docutils literal notranslate"><span class="pre">cell_id</span></code>, we count the number of nuclei and obtain the ID (<code class="docutils literal notranslate"><span class="pre">nucleus_id</span></code>) of the nucleus mask with the highest <code class="docutils literal notranslate"><span class="pre">nucleus_fraction</span></code>. If a cell does not overlap with any nucleus, the function returns a missing value for <code class="docutils literal notranslate"><span class="pre">nucleus_id</span></code>. If the nucleus has an invalid geometry, <code class="docutils literal notranslate"><span class="pre">iou</span></code> and <code class="docutils literal notranslate"><span class="pre">nucleus_fraction</span></code> are reported as <code class="docutils literal notranslate"><span class="pre">NA</span></code>.</p>
-<p>Let’s see what this looks like when we plot <code class="docutils literal notranslate"><span class="pre">num_nuclei</span></code>, <code class="docutils literal notranslate"><span class="pre">iou</span></code> and <code class="docutils literal notranslate"><span class="pre">nucleus_fraction</span></code> spatially.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># link annotations with cell boundaries</span>
-<span class="n">st</span><span class="o">.</span><span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">tables_key</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">&quot;region&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span>
-<span class="n">st</span><span class="o">.</span><span class="n">sdata</span><span class="o">.</span><span class="n">set_table_annotates_spatialelement</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">tables_key</span><span class="p">,</span> <span class="n">region</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">)</span>
-
-<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">22</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-<span class="c1"># IoU</span>
-<span class="n">st</span><span class="o">.</span><span class="n">sdata</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;iou&quot;</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">nucleus_shapes_key</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">(</span>
-    <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Intersection over Union (IoU)&quot;</span><span class="p">,</span>
-    <span class="n">colorbar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># Nucleus fraction</span>
-<span class="n">st</span><span class="o">.</span><span class="n">sdata</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;nucleus_fraction&quot;</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">nucleus_shapes_key</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">(</span>
-    <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Nucleus fraction&quot;</span><span class="p">,</span>
-    <span class="n">colorbar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># Number of nuclei</span>
-<span class="n">st</span><span class="o">.</span><span class="n">sdata</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;num_nuclei&quot;</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">nucleus_shapes_key</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">(</span>
-    <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Number of nuclei&quot;</span><span class="p">,</span>
-    <span class="n">colorbar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-<span class="ansi-yellow-fg">WARNING </span> render_shapes: Found <span class="ansi-cyan-intense-fg ansi-bold">64</span> NaN values in color data. These observations will be colored with the <span class="ansi-green-fg">&#39;na_color&#39;</span>.
-</pre></div></div>
-</div>
-<div class="nboutput docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area stderr docutils container">
-<div class="highlight"><pre>
-/home/lazic/.venvs/allen/lib/python3.13/site-packages/spatialdata/_core/spatialdata.py:477: UserWarning: Converting `region_key: region` to categorical dtype.
-  convert_region_column_to_categorical(table)
-</pre></div></div>
-</div>
-<div class="nboutput docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-<span class="ansi-yellow-fg">WARNING </span> render_shapes: Found <span class="ansi-cyan-intense-fg ansi-bold">64</span> NaN values in color data. These observations will be colored with the <span class="ansi-green-fg">&#39;na_color&#39;</span>.
-<span class="ansi-yellow-fg">WARNING </span> render_shapes: Found <span class="ansi-cyan-intense-fg ansi-bold">35</span> NaN values in color data. These observations will be colored with the <span class="ansi-green-fg">&#39;na_color&#39;</span>.
-</pre></div></div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<img alt="../_images/notebooks_region_similarity_15_3.png" src="../_images/notebooks_region_similarity_15_3.png" />
-</div>
-</div>
-<p>Since the legacy Xenium segmentation algorithm generates cell masks by expanding nuclear boundaries, most cells have a <code class="docutils literal notranslate"><span class="pre">nucleus_fraction</span></code> close to 1.</p>
-<p>We can now investigate what the distribution of IoUs looks like.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_histogram</span><span class="p">(</span>
-    <span class="n">df</span><span class="o">=</span><span class="n">sdata</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">tables_key</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span><span class="p">,</span>
-    <span class="n">column</span><span class="o">=</span><span class="s2">&quot;iou&quot;</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;Intersection over Union (IoU)&quot;</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<img alt="../_images/notebooks_region_similarity_18_0.png" src="../_images/notebooks_region_similarity_18_0.png" />
-</div>
-</div>
-</section>
-<section id="Expression-similarity-between-cell-and-nucleus">
-<h3>Expression similarity between cell and nucleus<a class="headerlink" href="#Expression-similarity-between-cell-and-nucleus" title="Link to this heading">#</a></h3>
-<p>While IoU and <code class="docutils literal notranslate"><span class="pre">nucleus_fraction</span></code> assess whether the cell and nucleus are morphologically well matched, <code class="docutils literal notranslate"><span class="pre">similarity_nucleus_cell()</span></code> asks whether they are also molecularly consistent. It compares the transcript composition of the whole cell with that of its matched nucleus and determines whether they are less similar than expected given their transcript counts and overlap. For transcript-informed segmentation methods the whole cell may also include transcripts beyond morphological boundaries.</p>
-<p>A negative residual indicates unexpectedly different transcript compositions, which can arise, for example, when transcripts from neighboring cells are incorrectly assigned to the cell or when transcripts from the cell are incorrectly excluded, even if the cell and nucleus boundaries appear well matched.</p>
-<div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nucleus_cell_df</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">rs</span><span class="o">.</span><span class="n">similarity_nucleus_cell</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_histogram</span><span class="p">(</span>
-    <span class="n">df</span><span class="o">=</span><span class="n">sdata</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">tables_key</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span><span class="p">,</span>
-    <span class="n">column</span><span class="o">=</span><span class="s2">&quot;similarity_nucleus_cell&quot;</span><span class="p">,</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Residual similarity between cell and nucleus&quot;</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;Cell–nucleus similarity residual&quot;</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<img alt="../_images/notebooks_region_similarity_22_0.png" src="../_images/notebooks_region_similarity_22_0.png" />
-</div>
-</div>
-<p>We can visualize the similarity residual spatially to identify cells whose nucleus and whole-cell transcript profiles are less similar than expected. The residual indicates the magnitude of this difference, while the p-value indicates how strongly the data support it. Cells with both a negative residual and a low p-value therefore provide the strongest evidence for unexpectedly different nucleus–cell transcript composition.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">obs</span> <span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">tables_key</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span>
-
-<span class="c1"># Get significant cell IDs</span>
-<span class="n">significant_ids</span> <span class="o">=</span> <span class="n">obs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-    <span class="n">obs</span><span class="p">[</span><span class="s2">&quot;similarity_nucleus_cell_p_value&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">,</span>
-    <span class="n">st</span><span class="o">.</span><span class="n">tables_cell_id_key</span><span class="p">,</span>
-<span class="p">]</span>
-
-<span class="c1"># Create a temporary shapes element containing only significant cells</span>
-<span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="s2">&quot;significant_cells&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">]</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">significant_ids</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="p">)</span>
-
-<span class="c1"># plot</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-<span class="c1"># IoU</span>
-<span class="n">sdata</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">nucleus_shapes_key</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;iou&quot;</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">(</span>
-    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Nuclei and cell masks colored by IoU&quot;</span><span class="p">,</span>
-    <span class="n">colorbar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># Cell–nucleus similarity residual</span>
-<span class="n">sdata</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">nucleus_shapes_key</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;similarity_nucleus_cell&quot;</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="s2">&quot;significant_cells&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">(</span>
-    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Cell–nucleus similarity residual (red: p &lt; 0.05)&quot;</span><span class="p">,</span>
-    <span class="n">colorbar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># Transferred cell type</span>
-<span class="n">sdata</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;transferred_cell_type&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-    <span class="n">na_color</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">(</span>
-    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Transferred cell type&quot;</span><span class="p">,</span>
-    <span class="n">colorbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-<span class="ansi-yellow-fg">WARNING </span> render_shapes: Found <span class="ansi-cyan-intense-fg ansi-bold">64</span> NaN values in color data. These observations will be colored with the <span class="ansi-green-fg">&#39;na_color&#39;</span>.
-<span class="ansi-yellow-fg">WARNING </span> render_shapes: Found <span class="ansi-cyan-intense-fg ansi-bold">127</span> NaN values in color data. These observations will be colored with the <span class="ansi-green-fg">&#39;na_color&#39;</span>.
-</pre></div></div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<img alt="../_images/notebooks_region_similarity_24_1.png" src="../_images/notebooks_region_similarity_24_1.png" />
-</div>
-</div>
-</section>
-<section id="Similarity-between-nucleus-and-cytoplasm">
-<h3>Similarity between nucleus and cytoplasm<a class="headerlink" href="#Similarity-between-nucleus-and-cytoplasm" title="Link to this heading">#</a></h3>
-<p>Because nuclear transcripts are part of the whole-cell profile, nucleus–cell similarity is partly driven by transcripts shared between the two profiles. We therefore also compare the nucleus with the remaining non-nuclear part of the cell (referred to here as the cytoplasm).</p>
-<p>While <code class="docutils literal notranslate"><span class="pre">similarity_nucleus_cell</span></code> evaluates whether the final cell-level expression profile is molecularly consistent with its matched nucleus, <code class="docutils literal notranslate"><span class="pre">similarity_nucleus_cytoplasm</span></code> provides a more direct comparison of transcript composition between the two compartments. Low residual values may indicate transcript misassignment or contamination, but can also reflect genuine subcellular RNA localization.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">nuc_cyto_df</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">rs</span><span class="o">.</span><span class="n">similarity_nucleus_cytoplasm</span><span class="p">()</span>
-<span class="n">nuc_cyto_df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
-</pre></div>
-</div>
-<div class="output_area rendered_html docutils container">
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>cell_id</th>
-      <th>nucleus_id</th>
       <th>iou</th>
       <th>nucleus_fraction</th>
-      <th>similarity_nucleus_cytoplasm</th>
-      <th>similarity_nucleus_cytoplasm_p_value</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <th>0</th>
-      <td>6327</td>
-      <td>6327.0</td>
-      <td>0.051420</td>
-      <td>1.0</td>
-      <td>-0.144197</td>
-      <td>0.004975</td>
+      <th>count</th>
+      <td>1998.00</td>
+      <td>1971.00</td>
+      <td>1971.00</td>
     </tr>
     <tr>
-      <th>1</th>
-      <td>6328</td>
-      <td>6328.0</td>
-      <td>0.064608</td>
-      <td>1.0</td>
-      <td>-0.028276</td>
-      <td>0.308458</td>
+      <th>mean</th>
+      <td>1.38</td>
+      <td>0.40</td>
+      <td>0.97</td>
     </tr>
     <tr>
-      <th>2</th>
-      <td>6330</td>
-      <td>6330.0</td>
-      <td>0.047572</td>
-      <td>1.0</td>
-      <td>-0.085832</td>
-      <td>0.039801</td>
+      <th>std</th>
+      <td>0.71</td>
+      <td>0.20</td>
+      <td>0.07</td>
     </tr>
     <tr>
-      <th>3</th>
-      <td>6331</td>
-      <td>6331.0</td>
-      <td>0.042835</td>
-      <td>1.0</td>
-      <td>-0.069625</td>
-      <td>0.049751</td>
+      <th>min</th>
+      <td>0.00</td>
+      <td>0.02</td>
+      <td>0.41</td>
     </tr>
     <tr>
-      <th>4</th>
-      <td>6332</td>
-      <td>6332.0</td>
-      <td>0.041484</td>
-      <td>1.0</td>
-      <td>-0.044115</td>
-      <td>0.159204</td>
+      <th>25%</th>
+      <td>1.00</td>
+      <td>0.21</td>
+      <td>0.99</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>1.00</td>
+      <td>0.41</td>
+      <td>1.00</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>2.00</td>
+      <td>0.57</td>
+      <td>1.00</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>6.00</td>
+      <td>0.91</td>
+      <td>1.00</td>
     </tr>
   </tbody>
 </table>
 </div></div>
 </div>
-<p>The histogram below shows the distribution of nucleus–cytoplasm similarity residuals. For most cells, the observed similarity is close to that expected under the null model.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_histogram</span><span class="p">(</span>
-    <span class="n">df</span><span class="o">=</span><span class="n">sdata</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">tables_key</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span><span class="p">,</span>
-    <span class="n">column</span><span class="o">=</span><span class="s2">&quot;similarity_nucleus_cytoplasm&quot;</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;Nucleus–cytoplasm similarity residual&quot;</span><span class="p">,</span>
-<span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_cells</span><span class="p">([</span><span class="s2">&quot;iou&quot;</span><span class="p">,</span> <span class="s2">&quot;nucleus_fraction&quot;</span><span class="p">],</span> <span class="p">[</span><span class="s2">&quot;IoU&quot;</span><span class="p">,</span> <span class="s2">&quot;Nucleus fraction&quot;</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -1048,161 +543,54 @@ WARNING: adata.X seems to be already log-transformed.
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../_images/notebooks_region_similarity_28_0.png" src="../_images/notebooks_region_similarity_28_0.png" />
+<img alt="../_images/notebooks_region_similarity_6_0.png" src="../_images/notebooks_region_similarity_6_0.png" />
 </div>
 </div>
-<p>We can look at the correlation between the <code class="docutils literal notranslate"><span class="pre">similarity_nucleus_cell</span></code> and <code class="docutils literal notranslate"><span class="pre">similarity_nucleus_cytoplasm</span></code>. As expected, <code class="docutils literal notranslate"><span class="pre">similarity_nucleus_cell</span></code> and <code class="docutils literal notranslate"><span class="pre">similarity_nucleus_cytoplasm</span></code> are strongly correlated, as both capture molecular differences between the nucleus and the rest of the cell. They can diverge when the nucleus contributes strongly to the whole-cell profile: even if nucleus and cytoplasm differ substantially, the whole-cell profile may remain similar to the nucleus because it
-contains the nuclear transcripts themselves.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_regression</span><span class="p">(</span>
-    <span class="n">df</span><span class="o">=</span><span class="n">sdata</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">tables_key</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span><span class="p">,</span>
-    <span class="n">x</span><span class="o">=</span><span class="s2">&quot;similarity_nucleus_cell&quot;</span><span class="p">,</span>
-    <span class="n">y</span><span class="o">=</span><span class="s2">&quot;similarity_nucleus_cytoplasm&quot;</span><span class="p">,</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Nucleus–cytoplasm similarity residual vs. Nucleus–cell similarity residual&quot;</span><span class="p">,</span>
-    <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;Nucleus–cytoplasm similarity residual&quot;</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<img alt="../_images/notebooks_region_similarity_30_0.png" src="../_images/notebooks_region_similarity_30_0.png" />
-</div>
-</div>
-<p>Let’s visualize this in a spatial plot.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">obs</span> <span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">tables_key</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span>
-
-<span class="c1"># Get significant cell IDs for each similarity metric</span>
-<span class="n">significant_nucleus_cell_ids</span> <span class="o">=</span> <span class="n">obs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-    <span class="n">obs</span><span class="p">[</span><span class="s2">&quot;similarity_nucleus_cell_p_value&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">,</span>
-    <span class="n">st</span><span class="o">.</span><span class="n">tables_cell_id_key</span><span class="p">,</span>
-<span class="p">]</span>
-
-<span class="n">significant_nucleus_cytoplasm_ids</span> <span class="o">=</span> <span class="n">obs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-    <span class="n">obs</span><span class="p">[</span><span class="s2">&quot;similarity_nucleus_cytoplasm_p_value&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">,</span>
-    <span class="n">st</span><span class="o">.</span><span class="n">tables_cell_id_key</span><span class="p">,</span>
-<span class="p">]</span>
-
-<span class="c1"># Create temporary shapes elements containing only significant cells</span>
-<span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="s2">&quot;significant_nucleus_cell&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">]</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">significant_nucleus_cell_ids</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="p">)</span>
-
-<span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="s2">&quot;significant_nucleus_cytoplasm&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">]</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">significant_nucleus_cytoplasm_ids</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="p">)</span>
-
-
-<span class="c1"># Plot</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-<span class="c1"># Cell–nucleus similarity residual</span>
-<span class="n">sdata</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;similarity_nucleus_cell&quot;</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="s2">&quot;significant_nucleus_cell&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">(</span>
-    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Nucleus–cell similarity residual (red: p &lt; 0.05)&quot;</span><span class="p">,</span>
-    <span class="n">colorbar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># Nucleus–cytoplasm similarity residual</span>
-<span class="n">sdata</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;similarity_nucleus_cytoplasm&quot;</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="s2">&quot;significant_nucleus_cytoplasm&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">(</span>
-    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Nucleus–cytoplasm similarity residual (red: p &lt; 0.05)&quot;</span><span class="p">,</span>
-    <span class="n">colorbar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># Transferred cell type</span>
-<span class="n">sdata</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;transferred_cell_type&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-    <span class="n">na_color</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">(</span>
-    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Transferred cell type&quot;</span><span class="p">,</span>
-    <span class="n">colorbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-<span class="ansi-yellow-fg">WARNING </span> render_shapes: Found <span class="ansi-cyan-intense-fg ansi-bold">127</span> NaN values in color data. These observations will be colored with the <span class="ansi-green-fg">&#39;na_color&#39;</span>.
-<span class="ansi-yellow-fg">WARNING </span> render_shapes: Found <span class="ansi-cyan-intense-fg ansi-bold">143</span> NaN values in color data. These observations will be colored with the <span class="ansi-green-fg">&#39;na_color&#39;</span>.
-</pre></div></div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<img alt="../_images/notebooks_region_similarity_32_1.png" src="../_images/notebooks_region_similarity_32_1.png" />
-</div>
-</div>
-<p>We observe more cells with significantly reduced <code class="docutils literal notranslate"><span class="pre">similarity_nucleus_cytoplasm</span></code> than <code class="docutils literal notranslate"><span class="pre">similarity_nucleus_cell</span></code>, particularly in regions with heterogeneous cell-type composition.</p>
+<p>Xenium grows cells from the nuclei, so the nucleus fraction is close to 1 for most cells.</p>
 </section>
-<section id="Border-admixture-score">
-<h3>Border admixture score<a class="headerlink" href="#Border-admixture-score" title="Link to this heading">#</a></h3>
-<p>A cell’s border can differ from its center for many reasons, including genuine intracellular RNA localization. Therefore, low center–border similarity alone does not show that neighboring cells contributed to that difference.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">border_admixture_score()</span></code> tests this more directly by asking whether the border is better explained as a mixture of the cell center and its neighborhood:</p>
-<div class="math notranslate nohighlight">
-\[p_{\text{border}} \approx (1 - \alpha)\,p_{\text{center}}
-+ \alpha\,p_{\text{neighborhood}}\]</div>
-<p>The observed admixture score measures how much better this mixture explains the border compared with the center alone. Because some apparent admixture can arise simply from finite transcript sampling, SegTraQ subtracts the mean score expected under a permutation null. The reported <code class="docutils literal notranslate"><span class="pre">border_admixture_score</span></code> therefore reflects <strong>excess neighborhood-like admixture beyond what is expected by chance</strong>.</p>
-<p>Values around zero are close to the null expectation, while positive residuals indicate stronger neighborhood contribution than expected. The accompanying upper-tail p-value identifies cells with unusually strong admixture.</p>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+<section id="Nucleus-and-cell">
+<h2>Nucleus and cell<a class="headerlink" href="#Nucleus-and-cell" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">similarity_nucleus_cell</span></code> compares the transcripts of the whole cell with those in its nucleus. A negative score means that the two are less similar than expected, for example because transcripts of a neighbouring cell were assigned to the cell.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">st</span><span class="o">.</span><span class="n">rs</span><span class="o">.</span><span class="n">border_admixture_score</span><span class="p">()</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">rs</span><span class="o">.</span><span class="n">similarity_nucleus_cell</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Nucleus-and-cytoplasm">
+<h2>Nucleus and cytoplasm<a class="headerlink" href="#Nucleus-and-cytoplasm" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">similarity_nucleus_cytoplasm</span></code> splits the transcripts of each cell into two parts: those in the part of the cell that overlaps its nucleus, and those in the rest of the cell (the cytoplasm). It then compares the two parts. Unlike the nucleus-cell similarity, the two parts share no transcripts, so the comparison is not inflated by transcripts counted in both. Low values can point to transcripts of neighbouring cells in the cytoplasm, but also to real differences between nucleus and cytoplasm,
+for example genes whose transcripts stay mostly in the nucleus.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">rs</span><span class="o">.</span><span class="n">similarity_nucleus_cytoplasm</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Border-admixture">
+<h2>Border admixture<a class="headerlink" href="#Border-admixture" title="Link to this heading">#</a></h2>
+<p>A cell border can differ from the cell centre for many reasons. <code class="docutils literal notranslate"><span class="pre">border_admixture_score</span></code> asks whether the border is better explained as a mixture of the cell centre and the neighbouring cells:</p>
+<div class="math notranslate nohighlight">
+\[p_{\text{border}} \approx (1 - \alpha)\,p_{\text{centre}} + \alpha\,p_{\text{neighbourhood}}\]</div>
+<p>The score is how much better this mixture describes the border than the centre alone, minus the improvement expected by chance. Positive values mean that the border looks more like the neighbourhood than expected. This metric does not need nucleus boundaries.</p>
+<p>Cells are not evaluated (NaN) if the centre, the border or the neighbourhood contains fewer than 10 transcripts, or if these three parts together contain fewer than 5 genes.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">scores</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">rs</span><span class="o">.</span><span class="n">border_admixture_score</span><span class="p">()</span>
+<span class="n">scores</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -1231,322 +619,210 @@ contains the nuclear transcripts themselves.</p>
   </thead>
   <tbody>
     <tr>
-      <th>0</th>
-      <td>6327</td>
-      <td>0.159445</td>
-      <td>0.054726</td>
+      <th>9</th>
+      <td>gpkjplnl-1</td>
+      <td>0.191512</td>
+      <td>0.044776</td>
     </tr>
     <tr>
-      <th>1</th>
-      <td>6328</td>
-      <td>0.254368</td>
-      <td>0.034826</td>
+      <th>10</th>
+      <td>gpkjafin-1</td>
+      <td>0.151054</td>
+      <td>0.094527</td>
     </tr>
     <tr>
-      <th>2</th>
-      <td>6330</td>
-      <td>-0.138623</td>
-      <td>0.950249</td>
+      <th>17</th>
+      <td>gojknojo-1</td>
+      <td>-0.089843</td>
+      <td>0.810945</td>
     </tr>
     <tr>
-      <th>3</th>
-      <td>6331</td>
-      <td>0.398344</td>
-      <td>0.004975</td>
+      <th>18</th>
+      <td>goonhckn-1</td>
+      <td>0.225105</td>
+      <td>0.014925</td>
     </tr>
     <tr>
-      <th>4</th>
-      <td>6332</td>
-      <td>0.021678</td>
-      <td>0.343284</td>
-    </tr>
-    <tr>
-      <th>...</th>
-      <td>...</td>
-      <td>...</td>
-      <td>...</td>
-    </tr>
-    <tr>
-      <th>1557</th>
-      <td>95953</td>
-      <td>0.425392</td>
-      <td>0.004975</td>
-    </tr>
-    <tr>
-      <th>1558</th>
-      <td>95954</td>
-      <td>0.228820</td>
-      <td>0.004975</td>
-    </tr>
-    <tr>
-      <th>1559</th>
-      <td>95955</td>
-      <td>0.006287</td>
-      <td>0.293532</td>
-    </tr>
-    <tr>
-      <th>1560</th>
-      <td>95959</td>
-      <td>0.188381</td>
-      <td>0.019900</td>
-    </tr>
-    <tr>
-      <th>1561</th>
-      <td>95960</td>
-      <td>0.185627</td>
-      <td>0.024876</td>
+      <th>27</th>
+      <td>gojlpohn-1</td>
+      <td>-0.083191</td>
+      <td>0.751244</td>
     </tr>
   </tbody>
 </table>
-<p>1562 rows × 3 columns</p>
 </div></div>
 </div>
-<p>The histogram below shows the distribution of the border_admixture_score.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_histogram</span><span class="p">(</span>
-    <span class="n">df</span><span class="o">=</span><span class="n">sdata</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">tables_key</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span><span class="p">,</span>
-    <span class="n">column</span><span class="o">=</span><span class="s2">&quot;border_admixture_score&quot;</span><span class="p">,</span>
-    <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;Border admixture score (residual)&quot;</span><span class="p">,</span>
-<span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<img alt="../_images/notebooks_region_similarity_37_0.png" src="../_images/notebooks_region_similarity_37_0.png" />
-</div>
-</div>
-<div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
-</pre></div>
-</div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">obs</span> <span class="o">=</span> <span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">tables_key</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span>
-
-<span class="c1"># Get significant cell IDs for nucleus-cell similarity</span>
-<span class="n">significant_nucleus_cell_ids</span> <span class="o">=</span> <span class="n">obs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-    <span class="n">obs</span><span class="p">[</span><span class="s2">&quot;similarity_nucleus_cell_p_value&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">,</span>
-    <span class="n">st</span><span class="o">.</span><span class="n">tables_cell_id_key</span><span class="p">,</span>
-<span class="p">]</span>
-
-<span class="c1"># Get significant cell IDs for border admixture</span>
-<span class="n">significant_border_admixture_ids</span> <span class="o">=</span> <span class="n">obs</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-    <span class="n">obs</span><span class="p">[</span><span class="s2">&quot;border_admixture_p_value&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">,</span>
-    <span class="n">st</span><span class="o">.</span><span class="n">tables_cell_id_key</span><span class="p">,</span>
-<span class="p">]</span>
-
-<span class="c1"># Create temporary shapes elements containing significant cells</span>
-<span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="s2">&quot;significant_nucleus_cell&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">]</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">significant_nucleus_cell_ids</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="p">)</span>
-
-<span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="s2">&quot;significant_border_admixture&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">]</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">sdata</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">significant_border_admixture_ids</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="p">)</span>
-
-<span class="c1"># Link annotations with cell boundaries</span>
-<span class="n">obs</span><span class="p">[</span><span class="s2">&quot;region&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span>
-<span class="n">sdata</span><span class="o">.</span><span class="n">set_table_annotates_spatialelement</span><span class="p">(</span>
-    <span class="n">st</span><span class="o">.</span><span class="n">tables_key</span><span class="p">,</span>
-    <span class="n">region</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># Plot</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span>
-    <span class="mi">1</span><span class="p">,</span>
-    <span class="mi">3</span><span class="p">,</span>
-    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
-    <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># 1. Nucleus-cell similarity residual</span>
-<span class="n">sdata</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;similarity_nucleus_cell&quot;</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="s2">&quot;significant_nucleus_cell&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">(</span>
-    <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Nucleus–cell similarity residual (red: p &lt; 0.05)&quot;</span><span class="p">,</span>
-    <span class="n">colorbar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># 2. Border admixture residual</span>
-<span class="n">sdata</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="s2">&quot;cell_centers&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="s2">&quot;cell_borders&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;border_admixture_score&quot;</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;viridis&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="s2">&quot;significant_border_admixture&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">(</span>
-    <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Border admixture residual (red: p &lt; 0.05)&quot;</span><span class="p">,</span>
-    <span class="n">colorbar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="c1"># 3. Transferred cell type</span>
-<span class="n">sdata</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">render_shapes</span><span class="p">(</span>
-    <span class="n">element</span><span class="o">=</span><span class="n">st</span><span class="o">.</span><span class="n">shapes_key</span><span class="p">,</span>
-    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;transferred_cell_type&quot;</span><span class="p">,</span>
-    <span class="n">fill_alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_alpha</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="n">outline_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
-    <span class="n">outline_color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span>
-    <span class="n">na_color</span><span class="o">=</span><span class="s2">&quot;gray&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">show</span><span class="p">(</span>
-    <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Transferred cell type&quot;</span><span class="p">,</span>
-    <span class="n">colorbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<span class="p">)</span>
-
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">residuals</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;similarity_nucleus_cell&quot;</span><span class="p">:</span> <span class="s2">&quot;Nucleus-cell similarity&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;similarity_nucleus_cytoplasm&quot;</span><span class="p">:</span> <span class="s2">&quot;Nucleus-cytoplasm similarity&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;border_admixture_score&quot;</span><span class="p">:</span> <span class="s2">&quot;Border admixture&quot;</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">obs</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;table&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">residuals</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">(),</span> <span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#99a3b5&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;black&quot;</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;Cells&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">&quot;top&quot;</span><span class="p">,</span> <span class="s2">&quot;right&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
-<div class="nboutput docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-<span class="ansi-yellow-fg">WARNING </span> render_shapes: Found <span class="ansi-cyan-intense-fg ansi-bold">127</span> NaN values in color data. These observations will be colored with the <span class="ansi-green-fg">&#39;na_color&#39;</span>.
-</pre></div></div>
-</div>
-<div class="nboutput docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area stderr docutils container">
-<div class="highlight"><pre>
-/g/huber/users/lazic/src/SegTraQ/.venv/lib/python3.13/site-packages/spatialdata/_core/spatialdata.py:477: UserWarning: Converting `region_key: region` to categorical dtype.
-  convert_region_column_to_categorical(table)
-</pre></div></div>
-</div>
-<div class="nboutput docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area docutils container">
-<div class="highlight"><pre>
-<span class="ansi-yellow-fg">WARNING </span> render_shapes: Found <span class="ansi-cyan-intense-fg ansi-bold">132</span> NaN values in color data. These observations will be colored with the <span class="ansi-green-fg">&#39;na_color&#39;</span>.
-</pre></div></div>
-</div>
 <div class="nboutput nblast docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<img alt="../_images/notebooks_region_similarity_38_3.png" src="../_images/notebooks_region_similarity_38_3.png" />
+<img alt="../_images/notebooks_region_similarity_13_0.png" src="../_images/notebooks_region_similarity_13_0.png" />
 </div>
 </div>
-<p>For convenience, <code class="docutils literal notranslate"><span class="pre">SegTraQ</span></code> also provides a wrapper to run all <code class="docutils literal notranslate"><span class="pre">region_similarity</span></code> metrics.</p>
+<p>In the window below, we show transcripts of two example genes (LUM, POSTN). We can see that they are often not aligned with the inferred cell boundaries.</p>
+<p>Cells are plotted on top of nuclei for nucleus-based metrics and cell centers for the border admixture score. Grey cells are not evaluated, for example because they have too few transcripts or no nucleus.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sdata</span> <span class="o">=</span> <span class="n">sd</span><span class="o">.</span><span class="n">read_zarr</span><span class="p">(</span><span class="s2">&quot;../../data/xenium_v1_data/sdata_xenium_crop.zarr/&quot;</span><span class="p">)</span>
-<span class="n">st</span> <span class="o">=</span> <span class="n">segtraq</span><span class="o">.</span><span class="n">SegTraQ</span><span class="p">(</span>
-    <span class="n">sdata</span><span class="p">,</span>
-    <span class="n">tables_centroid_x_key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">tables_centroid_y_key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">points_background_id</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>  <span class="c1"># &quot;UNASSIGNED&quot; for Xenium prime</span>
-<span class="p">)</span>
-
-<span class="n">st</span><span class="o">.</span><span class="n">run_region_similarity</span><span class="p">()</span>
-
-<span class="n">st</span><span class="o">.</span><span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="n">st</span><span class="o">.</span><span class="n">tables_key</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">columns</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plot_cells</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">residuals</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">residuals</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;coolwarm&quot;</span><span class="p">,</span> <span class="n">centred</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">genes</span><span class="o">=</span><span class="n">GENES</span><span class="p">)</span>
 </pre></div>
 </div>
-</div>
-<div class="nboutput docutils container">
-<div class="prompt empty docutils container">
-</div>
-<div class="output_area stderr docutils container">
-<div class="highlight"><pre>
-/g/huber/users/lazic/src/SegTraQ/src/segtraq/SegTraQ.py:160: RuntimeWarning: No centroids specified for tables. Centroids will be automatically computed from shapes.
-  validate_spatialdata(
-/g/huber/users/lazic/src/SegTraQ/src/segtraq/SegTraQ.py:188: UserWarning: Filtering control probes matching prefixes (&#39;NegControlProbe_&#39;, &#39;antisense_&#39;, &#39;NegControlCodeword&#39;, &#39;BLANK_&#39;, &#39;Blank-&#39;, &#39;NegPrb&#39;, &#39;DeprecatedCodeword_&#39;, &#39;UnassignedCodeword_&#39;, &#39;Intergenic_Region_&#39;) and transcripts with qv &lt; 20 from transcript points in-place; control probes are also removed from the expression table if present. Configure `min_qv`, `control_prefixes`, and `inplace` via `filter_kwargs`.
-  sdata_new = _filter_control_and_low_quality_transcripts(
-/g/huber/users/lazic/src/SegTraQ/src/segtraq/SegTraQ.py:188: RuntimeWarning: Cell IDs differ between assigned transcript points and the expression table. 0 cells occur only in points (e.g. []), and 14 occur only in the table (e.g. [np.int32(94563), np.int32(77508), np.int32(95363), np.int32(77512), np.int32(76683)]). Cells only occuring in the table can reflect zero-count cells, but differences may also be due to the filtering used to generate the transcript data and expression matrix. Please check that `filter_kwargs`, particularly `min_qv` and `control_prefixes`, are consistent with the filtering used to generate the expression table.
-  sdata_new = _filter_control_and_low_quality_transcripts(
-</pre></div></div>
 </div>
 <div class="nboutput docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<script type="application/vnd.jupyter.widget-view+json">{"model_id": "8b0dce741c3d4d1ab3ea65e33ce5ada6", "version_major": 2, "version_minor": 0}</script></div>
+<div class="highlight"><pre>
+<span class="ansi-yellow-fg">WARNING </span> render_shapes: Found <span class="ansi-cyan-intense-fg ansi-bold">57</span> NaN values in color data. These observations will be colored with the <span class="ansi-green-fg">&#39;na_color&#39;</span>.
+<span class="ansi-yellow-fg">WARNING </span> render_shapes: Found <span class="ansi-cyan-intense-fg ansi-bold">62</span> NaN values in color data. These observations will be colored with the <span class="ansi-green-fg">&#39;na_color&#39;</span>.
+<span class="ansi-yellow-fg">WARNING </span> render_shapes: Found <span class="ansi-cyan-intense-fg ansi-bold">55</span> NaN values in color data. These observations will be colored with the <span class="ansi-green-fg">&#39;na_color&#39;</span>.
+</pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
-</pre></div>
+<div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<div class="highlight"><pre>
-Index([&#39;cell_id&#39;, &#39;transcript_counts&#39;, &#39;control_probe_counts&#39;,
-       &#39;control_codeword_counts&#39;, &#39;total_counts&#39;, &#39;cell_area&#39;, &#39;nucleus_area&#39;,
-       &#39;region&#39;, &#39;centroid_x&#39;, &#39;centroid_y&#39;, &#39;num_nuclei&#39;,
-       &#39;similarity_nucleus_cell&#39;, &#39;similarity_nucleus_cell_p_value&#39;,
-       &#39;nucleus_id&#39;, &#39;iou&#39;, &#39;nucleus_fraction&#39;, &#39;similarity_nucleus_cytoplasm&#39;,
-       &#39;similarity_nucleus_cytoplasm_p_value&#39;, &#39;border_admixture_score&#39;,
-       &#39;border_admixture_p_value&#39;],
-      dtype=&#39;object&#39;)
-</pre></div></div>
+<img alt="../_images/notebooks_region_similarity_15_1.png" src="../_images/notebooks_region_similarity_15_1.png" />
+</div>
 </div>
 </section>
-<section id="Session-Info">
-<h3>Session Info<a class="headerlink" href="#Session-Info" title="Link to this heading">#</a></h3>
+<section id="Run-the-whole-module">
+<h2>Run the whole module<a class="headerlink" href="#Run-the-whole-module" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">run_region_similarity</span></code> computes all of the above in one call.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">sd</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>  <span class="c1"># spatialdata</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">spatialdata_plot</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">st</span> <span class="o">=</span> <span class="n">segtraq</span><span class="o">.</span><span class="n">SegTraQ</span><span class="p">(</span><span class="n">segtraq</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">xenium_breast</span><span class="p">())</span>
+<span class="n">st</span><span class="o">.</span><span class="n">run_region_similarity</span><span class="p">()</span>
+<span class="n">st</span><span class="o">.</span><span class="n">sdata</span><span class="o">.</span><span class="n">tables</span><span class="p">[</span><span class="s2">&quot;table&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">obs</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">regex</span><span class="o">=</span><span class="s2">&quot;iou|nucleus_fraction|similarity|admixture&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
-<div class="nboutput nblast docutils container">
+<div class="nboutput docutils container">
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area docutils container">
-<div class="highlight"><pre>
-0.8.0
-0.4.0
-</pre></div></div>
+<script type="application/vnd.jupyter.widget-view+json">{"model_id": "39936d17b0814eee965ed53fe1d57187", "version_major": 2, "version_minor": 0}</script></div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>similarity_nucleus_cell</th>
+      <th>similarity_nucleus_cell_p_value</th>
+      <th>iou</th>
+      <th>nucleus_fraction</th>
+      <th>similarity_nucleus_cytoplasm</th>
+      <th>similarity_nucleus_cytoplasm_p_value</th>
+      <th>border_admixture_score</th>
+      <th>border_admixture_p_value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>abhmoale-1</th>
+      <td>0.029950</td>
+      <td>0.786070</td>
+      <td>0.314636</td>
+      <td>1.000000</td>
+      <td>0.059873</td>
+      <td>0.815920</td>
+      <td>0.107697</td>
+      <td>0.149254</td>
+    </tr>
+    <tr>
+      <th>abhmoiko-1</th>
+      <td>-0.041364</td>
+      <td>0.074627</td>
+      <td>0.288088</td>
+      <td>0.999681</td>
+      <td>-0.043629</td>
+      <td>0.298507</td>
+      <td>0.070377</td>
+      <td>0.223881</td>
+    </tr>
+    <tr>
+      <th>abhmpemp-1</th>
+      <td>-0.000931</td>
+      <td>0.502488</td>
+      <td>0.487726</td>
+      <td>0.997954</td>
+      <td>-0.033920</td>
+      <td>0.169154</td>
+      <td>0.011174</td>
+      <td>0.412935</td>
+    </tr>
+    <tr>
+      <th>abhnocef-1</th>
+      <td>0.006455</td>
+      <td>0.597015</td>
+      <td>0.221104</td>
+      <td>1.000000</td>
+      <td>0.044863</td>
+      <td>0.656716</td>
+      <td>0.014342</td>
+      <td>0.388060</td>
+    </tr>
+    <tr>
+      <th>abhohnfg-1</th>
+      <td>-0.018165</td>
+      <td>0.238806</td>
+      <td>0.379245</td>
+      <td>0.858065</td>
+      <td>0.016307</td>
+      <td>0.621891</td>
+      <td>0.141208</td>
+      <td>0.074627</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
 </div>
 <script type="application/vnd.jupyter.widget-state+json">
-{"state": {"3a67c3982fa34bc9bbac88c7bad27e50": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "3e2dc39556a54bf0bc4ea9eb933ba32d": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "3ed56227fb6348d6b24acee57397a00a": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": "inline-flex", "flex": null, "flex_flow": "row wrap", "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "100%"}}, "3f79047bb96d447a9fde1e90099765ff": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": "2", "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "4de38847a0cf4a77ae7b481f7edec5f7": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "FloatProgressModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_3f79047bb96d447a9fde1e90099765ff", "max": 4, "min": 0, "orientation": "horizontal", "style": "IPY_MODEL_bdd902f92a214d9fa6d2cc3c1bd96f56", "tabbable": null, "tooltip": null, "value": 4}}, "8b0dce741c3d4d1ab3ea65e33ce5ada6": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_a5a2a097c87245d3b2a3f27c2aabce0e", "IPY_MODEL_4de38847a0cf4a77ae7b481f7edec5f7", "IPY_MODEL_df2d0cbc3b924046bac53c87b8f09f21"], "layout": "IPY_MODEL_3ed56227fb6348d6b24acee57397a00a", "tabbable": null, "tooltip": null}}, "a5a2a097c87245d3b2a3f27c2aabce0e": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_f1cadc96159a4d45af70130ebf936ab9", "placeholder": "\u200b", "style": "IPY_MODEL_3e2dc39556a54bf0bc4ea9eb933ba32d", "tabbable": null, "tooltip": null, "value": "Region\u2007similarity:\u2007100%"}}, "b62a265e87d9460d9756e0d115cb3677": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "bdd902f92a214d9fa6d2cc3c1bd96f56": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "ProgressStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "df2d0cbc3b924046bac53c87b8f09f21": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_b62a265e87d9460d9756e0d115cb3677", "placeholder": "\u200b", "style": "IPY_MODEL_3a67c3982fa34bc9bbac88c7bad27e50", "tabbable": null, "tooltip": null, "value": "\u20074/4\u2007[00:07&lt;00:00,\u2007\u20071.81s/step,\u2007done]"}}, "f1cadc96159a4d45af70130ebf936ab9": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}}, "version_major": 2, "version_minor": 0}
+{"state": {"0890a45bd9ba4f6fba534c41e571f601": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "ProgressStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "ProgressStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "bar_color": null, "description_width": ""}}, "22ab40434c7942219d8431e57d507287": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "39936d17b0814eee965ed53fe1d57187": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HBoxModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HBoxModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HBoxView", "box_style": "", "children": ["IPY_MODEL_8f69496326444a018320b50c40e5abd9", "IPY_MODEL_e056504b1958408a8b7394c0c78b8de8", "IPY_MODEL_510ec249d7d64a4ca9651f12b6f3b746"], "layout": "IPY_MODEL_7ff7f9c0cc274fa394cad44f7bbe0d22", "tabbable": null, "tooltip": null}}, "510ec249d7d64a4ca9651f12b6f3b746": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_22ab40434c7942219d8431e57d507287", "placeholder": "\u200b", "style": "IPY_MODEL_f45f977c450e4d3aa593adab251caf7c", "tabbable": null, "tooltip": null, "value": "\u20074/4\u2007[00:07&lt;00:00,\u2007\u20071.85s/step,\u2007done]"}}, "7ff7f9c0cc274fa394cad44f7bbe0d22": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": "inline-flex", "flex": null, "flex_flow": "row wrap", "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": "100%"}}, "86e5ae2c86ad43f8b94934895e440f3a": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": null, "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "8f69496326444a018320b50c40e5abd9": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "HTMLView", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_86e5ae2c86ad43f8b94934895e440f3a", "placeholder": "\u200b", "style": "IPY_MODEL_94a97d6286b6491b9428d7c57bd46937", "tabbable": null, "tooltip": null, "value": "Region\u2007similarity:\u2007100%"}}, "94a97d6286b6491b9428d7c57bd46937": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}, "bdc9e90465b440389555e1e5335ce805": {"model_module": "@jupyter-widgets/base", "model_module_version": "2.0.0", "model_name": "LayoutModel", "state": {"_model_module": "@jupyter-widgets/base", "_model_module_version": "2.0.0", "_model_name": "LayoutModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "LayoutView", "align_content": null, "align_items": null, "align_self": null, "border_bottom": null, "border_left": null, "border_right": null, "border_top": null, "bottom": null, "display": null, "flex": "2", "flex_flow": null, "grid_area": null, "grid_auto_columns": null, "grid_auto_flow": null, "grid_auto_rows": null, "grid_column": null, "grid_gap": null, "grid_row": null, "grid_template_areas": null, "grid_template_columns": null, "grid_template_rows": null, "height": null, "justify_content": null, "justify_items": null, "left": null, "margin": null, "max_height": null, "max_width": null, "min_height": null, "min_width": null, "object_fit": null, "object_position": null, "order": null, "overflow": null, "padding": null, "right": null, "top": null, "visibility": null, "width": null}}, "e056504b1958408a8b7394c0c78b8de8": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "FloatProgressModel", "state": {"_dom_classes": [], "_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "FloatProgressModel", "_view_count": null, "_view_module": "@jupyter-widgets/controls", "_view_module_version": "2.0.0", "_view_name": "ProgressView", "bar_style": "success", "description": "", "description_allow_html": false, "layout": "IPY_MODEL_bdc9e90465b440389555e1e5335ce805", "max": 4.0, "min": 0.0, "orientation": "horizontal", "style": "IPY_MODEL_0890a45bd9ba4f6fba534c41e571f601", "tabbable": null, "tooltip": null, "value": 4.0}}, "f45f977c450e4d3aa593adab251caf7c": {"model_module": "@jupyter-widgets/controls", "model_module_version": "2.0.0", "model_name": "HTMLStyleModel", "state": {"_model_module": "@jupyter-widgets/controls", "_model_module_version": "2.0.0", "_model_name": "HTMLStyleModel", "_view_count": null, "_view_module": "@jupyter-widgets/base", "_view_module_version": "2.0.0", "_view_name": "StyleView", "background": null, "description_width": "", "font_size": null, "text_color": null}}}, "version_major": 2, "version_minor": 0}
 </script></section>
-</section>
 </section>
 
 
@@ -1561,20 +837,20 @@ Index([&#39;cell_id&#39;, &#39;transcript_counts&#39;, &#39;control_probe_counts
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="clustering_stability.html"
+       href="baseline.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Module: Clustering Stability</p>
+        <p class="prev-next-title">Module: baseline</p>
       </div>
     </a>
     <a class="right-next"
-       href="volume.html"
+       href="supervised.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Module: Volume (3D)</p>
+        <p class="prev-next-title">Module: supervised</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1594,14 +870,11 @@ Index([&#39;cell_id&#39;, &#39;transcript_counts&#39;, &#39;control_probe_counts
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Helpers">Helpers</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Intersection-over-Union-between-cell-and-nucleus-masks">Intersection over Union between cell and nucleus masks</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Expression-similarity-between-cell-and-nucleus">Expression similarity between cell and nucleus</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Similarity-between-nucleus-and-cytoplasm">Similarity between nucleus and cytoplasm</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Border-admixture-score">Border admixture score</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Session-Info">Session Info</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Overlap-of-cell-and-nucleus">Overlap of cell and nucleus</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Nucleus-and-cell">Nucleus and cell</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Nucleus-and-cytoplasm">Nucleus and cytoplasm</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Border-admixture">Border admixture</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Run-the-whole-module">Run the whole module</a></li>
 </ul>
   </nav></div>
 
