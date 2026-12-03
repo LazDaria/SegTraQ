@@ -41,7 +41,6 @@
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/supervised';</script>
     <link rel="icon" href="../_static/icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -391,15 +390,20 @@ If a layer is specified, it must exist and contain count-like values.</p></li>
 expressed in at least one neighboring cell of the source type.</p></li>
 <li><p><strong>neighbors_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;spatial_connectivities&quot;</span></code>) – Key in <cite>adata.obsp</cite> containing a cell x cell adjacency / connectivity
 matrix that defines the spatial neighborhood.</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store <cite>contamination_strength</cite> in <cite>.obs</cite> and the strength and
-evaluable-cell matrices in <cite>.uns</cite> of the selected table.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store <cite>contamination_strength</cite> in <cite>sdata.tables[tables_key].obs</cite> and the matrices in
+<cite>sdata.tables[tables_key].uns[“contamination_strength_matrix”]</cite> and
+<cite>sdata.tables[tables_key].uns[“contamination_evaluable_cells_matrix”]</cite>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><ul class="simple">
-<li><p><strong>per_cell_df</strong> (<a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a>) – Per-cell contamination strength.</p></li>
-<li><p><strong>contamination_strength_matrix_df</strong> (<a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a>) – Source-target matrix with mean source-specific contamination strength.</p></li>
-<li><p><strong>contamination_evaluable_cells_matrix_df</strong> (<a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a>) – Source-target matrix with the number of evaluable target cells per pair.</p></li>
+<li><p><strong>per_cell_df</strong> (<a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a>) – One row per cell with <cite>tables_cell_id_key</cite> and <cite>contamination_strength</cite>.</p></li>
+<li><p><strong>contamination_strength_matrix_df</strong> (<a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a>) – Mean contamination strength per source (rows) and target (columns) cell type.</p></li>
+<li><p><strong>contamination_evaluable_cells_matrix_df</strong> (<a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a>) – Number of evaluable target cells per source (rows) and target (columns) cell type.</p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">If</span> <span class="pre">`inplace=True`</span></code>, <cite>contamination_strength</cite> is also stored in <cite>sdata.tables[tables_key].obs</cite> and <code class="xref py py-class docutils literal notranslate"><span class="pre">the</span> <span class="pre">matrices</span></code></p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">in</span> <span class="pre">`sdata.tables[tables_key].uns[``</span></code>”contamination_strength_matrix”<a href="#id1"><span class="problematic" id="id2">``</span></a><code class="xref py py-class docutils literal notranslate"><span class="pre">]</span></code> and`</p></li>
+<li><p>:class:<code class="docutils literal notranslate"><span class="pre">sdata.tables[tables_key].uns[`</span></code>”contamination_evaluable_cells_matrix”<a href="#id3"><span class="problematic" id="id4">``</span></a><code class="xref py py-class docutils literal notranslate"><span class="pre">]</span></code>. If the table has no spatial neighbor`</p></li>
+<li><p><code class="xref py py-class docutils literal notranslate"><span class="pre">graph</span> <span class="pre">(`neighbors_key</span></code>)`, <code class="xref py py-class docutils literal notranslate"><span class="pre">a</span> <span class="pre">Delaunay</span> <span class="pre">graph</span> <span class="pre">is</span> <span class="pre">computed</span></code> and <code class="xref py py-class docutils literal notranslate"><span class="pre">added</span></code> to <code class="xref py py-class docutils literal notranslate"><span class="pre">the</span> <span class="pre">table</span> <span class="pre">in</span> <span class="pre">any</span> <span class="pre">case.</span></code></p></li>
 </ul>
 </p>
 </dd>
@@ -435,22 +439,18 @@ If a layer is specified, it must exist and contain count-like values.</p></li>
 expressed in at least one neighboring cell of the source type.</p></li>
 <li><p><strong>neighbors_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;spatial_connectivities&quot;</span></code>) – Key in <cite>adata.obsp</cite> containing a cell x cell adjacency / connectivity
 matrix that defines the spatial neighborhood.</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store marker purity results in <cite>sdata.tables[tables_key].obs</cite>.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store the returned columns in <cite>sdata.tables[tables_key].obs</cite>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><dl class="simple">
-<dt>Cell identifier (<cite>tables_cell_id_key</cite>) and:</dt><dd><ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">marker_balanced_accuracy</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">n_evaluated_positive_markers</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">n_evaluated_negative_markers</span></code></p></li>
-</ul>
-</dd>
-</dl>
-</p>
+<dd class="field-even"><p>One row per cell with <cite>tables_cell_id_key</cite>, <cite>marker_balanced_accuracy</cite>,
+<cite>n_evaluated_positive_markers</cite> and <cite>n_evaluated_negative_markers</cite>.
+If <cite>inplace=True</cite>, the columns are also stored in <cite>sdata.tables[tables_key].obs</cite>. If the
+table has no spatial neighbor graph (<cite>neighbors_key</cite>), a Delaunay graph is computed and
+added to the table in any case.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -487,7 +487,7 @@ If None, <cite>tables_gene_key</cite> is used.</p></li>
 in which a positive marker must be detected.</p></li>
 <li><p><strong>max_ref_coexpression_ratio</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">0.75</span></code>) – Maximum ratio of observed to expected co-expression in the reference
 for a candidate pair to be considered mutually exclusive.</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store the result in
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store the table in
 <cite>sdata.tables[tables_key].uns[“mutually_exclusive_coexpression_rate”]</cite>.</p></li>
 </ul>
 </dd>
@@ -499,7 +499,9 @@ columns <cite>gene1</cite>, <cite>gene2</cite>, <cite>odds_ratio</cite>, <cite>p
 <cite>c</cite> gene2 only, and <cite>d</cite> neither. Odds ratios greater than 1 indicate
 positive association in the spatial data. <cite>pvalue</cite> is the one-sided
 Fisher exact p-value and <cite>pvalue_adj</cite> its Benjamini-Hochberg-adjusted
-value. <cite>coexpression_fraction</cite> is the fraction of cells expressing both genes.</p>
+value. <cite>coexpression_fraction</cite> is the fraction of cells expressing both genes.
+If <cite>inplace=True</cite>, also stored in
+<cite>sdata.tables[tables_key].uns[“mutually_exclusive_coexpression_rate”]</cite>.</p>
 </p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
@@ -538,18 +540,16 @@ If None, <cite>tables_gene_key</cite> is used.</p></li>
 Defaults use the Xenium query thresholds from Bilous et al. (2026):
 UMI_min=10 and UMI_min_sigma=100. User-provided settings override
 these values. All other arguments use RCTD defaults.</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store <cite>rctd_contamination</cite> in
-<cite>sdata.tables[tables_key].obs</cite>.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store <cite>rctd_contamination</cite> in <cite>sdata.tables[tables_key].obs</cite>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>One row per cell with columns <cite>tables_cell_id_key</cite>
-and <cite>rctd_contamination</cite>.
-Cells excluded by RCTD, non-converged fits, and fits with invalid or
-zero-total weights receive NaN.</p>
+<dd class="field-even"><p>One row per cell with <cite>tables_cell_id_key</cite> and <cite>rctd_contamination</cite>. Cells that RCTD excludes
+or cannot fit get NaN.
+If <cite>inplace=True</cite>, <cite>rctd_contamination</cite> is also stored in <cite>sdata.tables[tables_key].obs</cite>.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></p>
 </dd>
 </dl>
 <p class="rubric">Notes</p>

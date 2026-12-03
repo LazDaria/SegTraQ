@@ -41,7 +41,6 @@
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'modules/segtraq_class';</script>
     <link rel="icon" href="../_static/icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -417,22 +416,19 @@ renamed to “segtraq_id”.</p></li>
 If None, nuclei can be segmented with <cite>segtraq.cellpose</cite>.</p></li>
 <li><p><strong>nucleus_shapes_cell_id_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;cell_id&quot;</span></code>) – Cell ID key for <cite>sdata.shapes[nucleus_shapes_key]</cite>. Must match either the shapes
 index name or a column name (which will be set as the index if needed).</p></li>
+<li><p><strong>filter_low_quality_transcripts</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – Whether to filter out low-quality and control transcripts that would otherwise skew metrics.</p></li>
+<li><p><strong>filter_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – If <cite>filter_low_quality_transcripts</cite> is True, these keyword arguments are forwarded
+to the filtering function.
+Possible keys are <cite>min_qv</cite>, <cite>control_prefixes</cite> and <cite>inplace</cite>; see
+<a class="reference internal" href="#segtraq.SegTraQ.filter_control_and_low_quality_transcripts" title="segtraq.SegTraQ.filter_control_and_low_quality_transcripts"><code class="xref py py-meth docutils literal notranslate"><span class="pre">filter_control_and_low_quality_transcripts()</span></code></a>.</p></li>
 </ul>
 </dd>
 </dl>
-<dl class="simple">
-<dt>filter_low_quality_transcripts<span class="classifier">bool, default=True</span></dt><dd><p>Whether to filter out low-quality and control transcripts that would otherwise skew metrics.</p>
-</dd>
-<dt>filter_kwargs<span class="classifier">dict or None, default=None</span></dt><dd><p>If <cite>filter_low_quality_transcripts</cite> is True, these keyword arguments are forwarded
-to the filtering function.
-Possible keys are: <cite>min_qv</cite>, <cite>control_prefixes</cite>, <cite>inplace</cite>.
-Please refer to the function <cite>_filter_control_and_low_quality_transcripts</cite> for details.</p>
-</dd>
-</dl>
 <p class="rubric">Notes</p>
-<p>After initializing a SegTraQ instance, all SegTraQ modules can be run
-directly from the object using its module facades.</p>
-<p>Wrappers (run_baseline, run_nuclear_correlation, etc.) to run all metrics of a module are provided below.</p>
+<p>The functions of each module can be called from the object with its keys, e.g.
+<cite>st.bl.num_cells()</cite>. <cite>run_baseline</cite>, <cite>run_region_similarity</cite>, <cite>run_volume</cite>,
+<cite>run_clustering_stability</cite>, <cite>run_supervised</cite> and <cite>run_point_statistics</cite> run all metrics of a
+module, and <cite>run_all</cite> runs all modules.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="segtraq.SegTraQ.filter_cells">
 <span class="sig-name descname"><span class="pre">filter_cells</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.SegTraQ.filter_cells" title="Link to this definition">#</a></dt>
@@ -443,22 +439,20 @@ directly from the object using its module facades.</p>
 <li><p><strong>col</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – Column in the cell table to apply the filtering function on.</p></li>
 <li><p><strong>func</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code>) – Function that takes the column (a pandas Series) and returns a boolean mask of the
 cells to keep, for example <cite>lambda x: x &gt; 100</cite>.</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, modifies <cite>self.sdata</cite> in place.
-If False, returns a new SpatialData object with the filtered cells.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, replace the cell x gene table of <cite>self.sdata</cite> by the filtered one. If False,
+return a filtered copy.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p>If <cite>inplace=True</cite>: returns None after modifying <cite>self.sdata</cite>.</p></li>
-<li><p>If <cite>inplace=False</cite>: returns a new SpatialData object with filtered cells.</p></li>
-</ul>
-</p>
+<dd class="field-even"><p>If <cite>inplace=True</cite>, returns None; the cell x gene table of <cite>self.sdata</cite> is replaced by the
+filtered one. If <cite>inplace=False</cite>, a copy with the filtered table. Only the table is
+filtered, not the shapes and transcripts.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a> or <a class="reference external" href="https://spatialdata.scverse.org/en/stable/api/SpatialData.html#spatialdata.SpatialData" title="(in spatialdata v0.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpatialData</span></code></a></p>
 </dd>
 </dl>
-<p class="rubric">Example</p>
+<p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">st</span><span class="o">.</span><span class="n">filter_cells</span><span class="p">(</span><span class="n">col</span><span class="o">=</span><span class="s1">&#39;cell_area&#39;</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -477,16 +471,13 @@ transcripts only from the transcripts.</p>
 filtered by quality.</p></li>
 <li><p><strong>control_prefixes</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <code class="xref py py-class docutils literal notranslate"><span class="pre">DEFAULT_CONTROL_PREFIXES</span></code>) – Gene-name prefixes identifying control probes to remove. The default covers the control
 probes of Xenium, CosMx and MERSCOPE and the deprecated probes of Visium HD (<code class="docutils literal notranslate"><span class="pre">DEPRECATED_</span></code>).</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, modifies <cite>self.sdata</cite> in place.
-If False, returns a new SpatialData object with filtered transcripts.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, filter the transcripts (<cite>points</cite>) and the cell x gene table of <cite>self.sdata</cite>. If
+False, return a filtered copy.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p>If <cite>inplace=True</cite>: returns None after modifying <cite>self.sdata</cite>.</p></li>
-<li><p>If <cite>inplace=False</cite>: returns a new SpatialData object with filtered transcripts.</p></li>
-</ul>
-</p>
+<dd class="field-even"><p>If <cite>inplace=True</cite>, returns None; the transcripts (<cite>points</cite>) and the cell x gene table of
+<cite>self.sdata</cite> are filtered. If <cite>inplace=False</cite>, a filtered copy.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a> or <a class="reference external" href="https://spatialdata.scverse.org/en/stable/api/SpatialData.html#spatialdata.SpatialData" title="(in spatialdata v0.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpatialData</span></code></a></p>
@@ -502,12 +493,13 @@ If False, returns a new SpatialData object with filtered transcripts.</p></li>
 see there for all other parameters.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, the markers are also stored in <cite>sdata.tables[tables_key].uns[“segtraq_markers”]</cite>,
-where the supervised metrics find them.</p>
+<dd class="field-odd"><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store the markers in <cite>sdata.tables[tables_key].uns[“segtraq_markers”]</cite>, where the
+supervised metrics find them.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Positive and negative markers per cell type:
-<cite>{cell_type: {“positive”: [genes], “negative”: [genes]}}</cite>.</p>
+<cite>{cell_type: {“positive”: [genes], “negative”: [genes]}}</cite>. If <cite>inplace=True</cite>, also stored
+in <cite>sdata.tables[tables_key].uns[“segtraq_markers”]</cite>.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></p>
@@ -556,8 +548,8 @@ label transfer is run once upfront and its result is used instead.</p></li>
 If <cite>None</cite>, markers stored in
 <cite>sdata.tables[tables_key].uns[“segtraq_markers”]</cite> are used if available.
 Otherwise, markers are derived from <cite>adata_ref</cite>.</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If <cite>True</cite>, results of every successfully run module are merged into <cite>sdata</cite> and
-<cite>None</cite> is returned. If <cite>False</cite>, per-module results are returned in a dict.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store the results in the SpatialData object (see the module functions) and
+return None. If False, return them in a dict.</p></li>
 <li><p><strong>label_transfer_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Extra keyword arguments forwarded to the single, shared <cite>self.run_label_transfer()</cite> call.</p></li>
 <li><p><strong>baseline_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Extra keyword arguments forwarded to <cite>run_baseline</cite>.</p></li>
 <li><p><strong>region_similarity_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Extra keyword arguments forwarded to <cite>run_region_similarity</cite>.</p></li>
@@ -568,7 +560,7 @@ Otherwise, markers are derived from <cite>adata_ref</cite>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>If <cite>inplace=True</cite>, returns <cite>None</cite>.
+<dd class="field-even"><p>If <cite>inplace=True</cite>, returns None; the results are stored in the SpatialData object.
 If <cite>inplace=False</cite>, returns a dict with keys <cite>“baseline”</cite>, <cite>“region_similarity”</cite>,
 <cite>“volume”</cite>, <cite>“clustering_stability”</cite>, <cite>“supervised”</cite>, and <cite>“point_statistics”</cite>
 (each <cite>None</cite> for a module that was skipped), plus a <cite>“skipped”</cite> dict mapping the
@@ -601,14 +593,15 @@ name of every skipped module to the reason it could not be computed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, results are merged into <cite>.uns</cite>, <cite>.obs</cite>, and/or <cite>.var</cite> as implemented
-by each metric, and None is returned.
-If False, per-metric results are returned in a dict.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store the results in <cite>uns</cite> (sample-level metrics), <cite>obs</cite> (per cell) and <cite>var</cite>
+(per gene) of <cite>sdata.tables[tables_key]</cite> (see the module functions) and return None. If
+False, return them in a dict.</p></li>
 <li><p><strong>morphological_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Extra arguments forwarded to <code class="xref py py-meth docutils literal notranslate"><span class="pre">bl.morphological_features()</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>If <cite>inplace=True</cite>, returns None.
+<dd class="field-even"><p>If <cite>inplace=True</cite>, returns None; the results are stored in <cite>uns</cite> (sample-level metrics),
+<cite>obs</cite> (per cell) and <cite>var</cite> (per gene) of <cite>sdata.tables[tables_key]</cite>.
 If <cite>inplace=False</cite>, returns a dict with keys:
 - <cite>“num_cells”</cite>
 - <cite>“num_transcripts”</cite>
@@ -667,9 +660,8 @@ genes. If None, <cite>tables_gene_key</cite> is used.</p></li>
 <li><p><strong>use_hvg</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – If <cite>None</cite>, use 2,000 HVGs for PCA when the panel contains more than
 8,000 genes. If <cite>True</cite>, always use HVGs. If <cite>False</cite>, use all genes
 remaining after <cite>exclude_gene_prefixes</cite> filtering.</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, metrics are written to <cite>sdata.tables[“table”].uns</cite> by the
-underlying methods and this function returns None. If False, the
-computed metrics are returned as a dictionary.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store the results in <cite>sdata.tables[tables_key].uns</cite> (see the module functions)
+and return None. If False, return them in a dict.</p></li>
 <li><p><strong>label_transfer_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Extra keyword arguments forwarded to <cite>self.run_label_transfer()</cite>.
 Do not include reference parameters, <cite>cell_type_key</cite>, or <cite>inplace</cite>.</p></li>
 <li><p><strong>connectedness_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Additional keyword arguments forwarded to <code class="xref py py-meth docutils literal notranslate"><span class="pre">cs.connectedness()</span></code>.</p></li>
@@ -684,14 +676,11 @@ Results are only reproducible for a fixed number of threads.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><p>If <cite>inplace=True</cite>, returns None.
-If <cite>inplace=False</cite>, returns a dictionary with keys:</p>
-<ul class="simple">
-<li><p><cite>”connectedness_leiden”</cite> or <cite>“connectedness_{cell_type_key}”</cite> : float</p></li>
-<li><p><cite>”silhouette_score_leiden”</cite> or <cite>“silhouette_score_{cell_type_key}”</cite> : float</p></li>
-<li><p><cite>”label_transfer”</cite> : pandas.DataFrame, only if label transfer was performed</p></li>
-</ul>
-</p>
+<dd class="field-even"><p>If <cite>inplace=True</cite>, returns None; the results are stored in <cite>sdata.tables[tables_key].uns</cite>.
+If <cite>inplace=False</cite>, returns a dict with keys:
+- <cite>“connectedness_leiden”</cite> or <cite>“connectedness_{cell_type_key}”</cite> : float
+- <cite>“silhouette_score_leiden”</cite> or <cite>“silhouette_score_{cell_type_key}”</cite> : float
+- <cite>“label_transfer”</cite> : pandas.DataFrame, only if label transfer was run</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></p>
@@ -739,19 +728,18 @@ more than 8,000 genes are shared between query and reference. If
 <li><p><strong>exclude_gene_prefixes</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <code class="xref py py-class docutils literal notranslate"><span class="pre">(``</span></code>”MT-”<code class="docutils literal notranslate"><span class="pre">,</span> <span class="pre">``&quot;RPL&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;RPS&quot;</span></code><code class="xref py py-class docutils literal notranslate"><span class="pre">)</span></code>) – Gene prefixes excluded from label transfer. By default (<code class="docutils literal notranslate"><span class="pre">(&quot;MT-&quot;,</span> <span class="pre">&quot;RPL&quot;,</span> <span class="pre">&quot;RPS&quot;)</span></code>), mitochondrial
 and ribosomal genes are excluded. This filtering is applied independently
 of HVG selection. Set to None to use all shared genes.</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If <cite>True</cite>, write transferred labels to
-<cite>sdata.tables[tables_key].obs[cell_type_key]</cite> and return <cite>None</cite>.
-If <cite>False</cite>, return a DataFrame with transferred labels and Pearson
-correlation scores.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store the cell types (<cite>cell_type_key</cite>) and <cite>pearson_score</cite> in
+<cite>sdata.tables[tables_key].obs</cite> and return None.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>If <cite>inplace=False</cite>, returns a DataFrame with columns including
-<cite>tables_cell_id_key</cite>, <cite>cell_type_key</cite>, and <cite>“pearson_score”</cite>.
-If <cite>inplace=True</cite>, modifies <cite>sdata</cite> in place and returns <cite>None</cite>.</p>
+<dd class="field-even"><p>If <cite>inplace=True</cite>, None; the cell types (<cite>cell_type_key</cite>) and <cite>pearson_score</cite> are stored in
+<cite>sdata.tables[tables_key].obs</cite>. If <cite>inplace=False</cite>, one row per labelled cell with
+<cite>tables_cell_id_key</cite>, <cite>cell_type_key</cite> and <cite>pearson_score</cite>. If <cite>transcript_count</cite> or
+<cite>gene_count</cite> are not in <cite>obs</cite>, they are computed and stored there in any case.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -777,8 +765,8 @@ exist in <cite>sdata.shapes</cite>, a warning is raised and step 1 is skipped.</
 <li><p><strong>cell_type_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;transferred_cell_type&quot;</span></code>) – Column in <cite>sdata.tables[tables_key].obs</cite> with the cell types. Only used with
 <cite>cell_type_query</cite>.</p></li>
 <li><p><strong>cell_type_query</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – If provided, the metrics are only computed for cells of these cell type(s).</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, the results are merged into <cite>sdata.tables[tables_key].obs</cite> and None is
-returned. If False, the results are returned in a dictionary.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store the results in <cite>sdata.tables[tables_key].obs</cite> (see the module functions)
+and return None. If False, return them in a dict.</p></li>
 <li><p><strong>centroid_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Additional keyword arguments forwarded to <code class="xref py py-meth docutils literal notranslate"><span class="pre">ps.distance_to_centroid()</span></code>.</p></li>
 <li><p><strong>membrane_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Additional keyword arguments forwarded to <code class="xref py py-meth docutils literal notranslate"><span class="pre">ps.distance_to_membrane()</span></code>.</p></li>
 <li><p><strong>skew_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Additional keyword arguments forwarded to <code class="xref py py-meth docutils literal notranslate"><span class="pre">ps.membrane_distance_skewness()</span></code>.</p></li>
@@ -787,7 +775,7 @@ returned. If False, the results are returned in a dictionary.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>If <cite>inplace=True</cite>, returns None.
+<dd class="field-even"><p>If <cite>inplace=True</cite>, returns None; the results are stored in <cite>sdata.tables[tables_key].obs</cite>.
 If <cite>inplace=False</cite>, returns a dict with keys:
 - <cite>“percentage_transcripts_in_compartments”</cite> (<cite>None</cite> if skipped)
 - <cite>“distance_to_centroid”</cite>
@@ -819,8 +807,8 @@ the border admixture score is computed.</p>
 <li><p><strong>n_jobs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Number of CPU cores. If None, <cite>segtraq.settings.n_jobs</cite> is used (default 1); -1 uses all
 cores.</p></li>
 <li><p><strong>parallel_backend</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;threading&quot;</span></code>) – Backend used by joblib for parallelization.</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, the results are merged into <cite>sdata.tables[tables_key].obs</cite> and None is
-returned. If False, the results are returned in a dictionary.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store the results in <cite>sdata.tables[tables_key].obs</cite> (see the module functions)
+and return None. If False, return them in a dict.</p></li>
 <li><p><strong>iou_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Additional keyword arguments forwarded to <code class="xref py py-meth docutils literal notranslate"><span class="pre">rs.match_nuclei_to_cells()</span></code>.</p></li>
 <li><p><strong>similarity_nucleus_cell_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Additional keyword arguments forwarded to <code class="xref py py-meth docutils literal notranslate"><span class="pre">rs.similarity_nucleus_cell()</span></code>.</p></li>
 <li><p><strong>similarity_nucleus_cytoplasm_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Additional keyword arguments forwarded to <code class="xref py py-meth docutils literal notranslate"><span class="pre">rs.similarity_nucleus_cytoplasm()</span></code>.</p></li>
@@ -828,9 +816,13 @@ returned. If False, the results are returned in a dictionary.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>If <cite>inplace=True</cite>, returns None after writing to <cite>sdata</cite>.
-If <cite>inplace=False</cite>, returns a dictionary of DataFrames. Entries for metrics
-that were skipped because no nucleus shapes were available are <cite>None</cite>.</p>
+<dd class="field-even"><p>If <cite>inplace=True</cite>, returns None; the results are stored in <cite>sdata.tables[tables_key].obs</cite>.
+If <cite>inplace=False</cite>, returns a dict of DataFrames with keys:
+- <cite>“ious”</cite> (nucleus matching)
+- <cite>“similarity_nucleus_cell”</cite>
+- <cite>“similarity_nucleus_cytoplasm”</cite>
+- <cite>“border_admixture_score”</cite>
+The first three are None without nucleus shapes.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></p>
@@ -877,9 +869,8 @@ Otherwise, markers are derived from <cite>adata_ref</cite>.</p></li>
 If <cite>None</cite>, label transfer is run first using <cite>adata_ref</cite> and
 <cite>ref_cell_type</cite>, and the transferred labels are stored under
 <cite>“transferred_cell_type”</cite>.</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If <cite>True</cite>, writes results into <cite>.obs</cite> and/or <cite>.uns</cite> as implemented
-by the underlying functions and returns <cite>None</cite>. If <cite>False</cite>, returns
-all results as a dictionary.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store the results in <cite>obs</cite> (per cell) and <cite>uns</cite> of <cite>sdata.tables[tables_key]</cite>
+(see the module functions) and return None. If False, return them in a dict.</p></li>
 <li><p><strong>label_transfer_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Extra keyword arguments forwarded to <cite>self.run_label_transfer()</cite>.
 Must not contain arguments that <cite>run_supervised</cite> passes explicitly
 (the reference arguments, <cite>cell_type_key</cite>, <cite>inplace</cite>); pass the
@@ -899,10 +890,15 @@ If False, this step is skipped and <cite>rctd_kwargs</cite> are ignored.</p></li
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>If <cite>inplace=True</cite>, returns <cite>None</cite>. If <cite>inplace=False</cite>, returns a
-dictionary with keys <cite>“label_transfer”</cite>, <cite>“markers”</cite>,
-<cite>“marker_balanced_accuracy”</cite>, <cite>“contamination_strength”</cite>, and
-<cite>“mutually_exclusive_coexpression_rate”</cite>, “rctd_contamination”.</p>
+<dd class="field-even"><p>If <cite>inplace=True</cite>, returns None; the results are stored in <cite>obs</cite> (per cell) and <cite>uns</cite> of
+<cite>sdata.tables[tables_key]</cite>.
+If <cite>inplace=False</cite>, returns a dict with keys:
+- <cite>“label_transfer”</cite> (None if <cite>cell_type_key</cite> was given)
+- <cite>“markers”</cite>
+- <cite>“marker_balanced_accuracy”</cite>
+- <cite>“contamination_strength”</cite>: dict with <cite>“per_cell”</cite> and the two matrices of <cite>sp.contamination_strength</cite>
+- <cite>“mutually_exclusive_coexpression_rate”</cite>
+- <cite>“rctd_contamination”</cite> (None unless <cite>run_rctd=True</cite>)</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></p>
@@ -950,9 +946,8 @@ this column is used for <cite>fraction_heterotypic_overlap</cite> and to infer o
 and labels are stored under <cite>“transferred_cell_type”</cite>.</p></li>
 <li><p><strong>run_ovrlpy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#False" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">False</span></code></a>) – If <cite>True</cite>, runs ovrlpy to compute vertical signal integrity per cell. If <cite>False</cite>,
 this step is skipped and <cite>vsi_kwargs</cite> are ignored.</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If <cite>True</cite>, writes results into <cite>sdata.tables[tables_key].obs</cite> as implemented by
-the underlying functions and returns <cite>None</cite>. If <cite>False</cite>, returns all results as
-a dictionary.</p></li>
+<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store the results in <cite>sdata.tables[tables_key].obs</cite> (see the module functions)
+and return None. If False, return them in a dict.</p></li>
 <li><p><strong>label_transfer_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Extra keyword arguments forwarded to <cite>self.run_label_transfer()</cite>. Do not include
 <cite>adata_ref</cite> or <cite>ref_cell_type</cite> here; pass them directly to <cite>run_volume</cite>.</p></li>
 <li><p><strong>similarity_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Extra keyword arguments forwarded to <cite>vl.similarity_top_bottom</cite>.</p></li>
@@ -962,12 +957,15 @@ To use a precomputed ovrlpy object, pass it here as <cite>{“ovrlp”: ovrlp}</
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><p>If <cite>inplace=True</cite>, returns <cite>None</cite>.</p>
-<p>If <cite>inplace=False</cite>, returns a dictionary with available metric results.</p>
-</p>
+<dd class="field-even"><p>If <cite>inplace=True</cite>, returns None; the results are stored in <cite>sdata.tables[tables_key].obs</cite>.
+If <cite>inplace=False</cite>, returns a dict of DataFrames with keys:
+- <cite>“similarity_top_bottom”</cite>
+- <cite>“vertical_signal_integrity_per_cell”</cite> (None unless <cite>run_ovrlpy=True</cite>)
+- <cite>“label_transfer”</cite>, only if label transfer was run
+- <cite>“fraction_heterotypic_overlap”</cite>, only if it was computed</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a> or <code class="xref py py-class docutils literal notranslate"><span class="pre">dict[str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">object]</span></code></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></p>
 </dd>
 </dl>
 </dd></dl>
