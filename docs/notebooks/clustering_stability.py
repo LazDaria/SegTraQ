@@ -16,8 +16,7 @@
 # # Module: clustering stability
 # 
 # Cells are usually clustered into cell types by their expression. Segmentation errors mix the expression of neighbouring cells and make clusters less distinct. With a good segmentation, the
-# clusters should be more separated and stable: clustering a random subset of the cells should give
-# similar clusters. 
+# clusters should be more clearly separated.
 # The clustering stability module (`cs`) measures this.
 # 
 # <center>
@@ -65,8 +64,13 @@ st = {
 # 
 # ## Cluster connectedness
 # 
-# `connectedness` is the fraction of each cell's neighbours in the expression graph that are in the
-# same cluster. Higher is better.
+# `connectedness` measures how well the cells of each cluster are connected in the expression graph.
+# For every cell, it computes the fraction of its neighbours that are in the same cluster. These
+# fractions are averaged within each cluster and then across clusters, so that every cluster counts
+# equally and one large cluster cannot dominate the score. Clusters with fewer than 10 cells
+# (`min_cluster_size`) are left out. Finally, the score is corrected for chance: 1 means that all
+# neighbours are in the same cluster, 0 that the clusters are no better than randomly assigned
+# labels. Higher is better.
 
 # %%
 for method, s in st.items():
@@ -81,20 +85,6 @@ for method, s in st.items():
 # %%
 for method, s in st.items():
     print(method, round(s.cs.silhouette_score(), 3))
-
-# %% [markdown]
-# ## Purity and adjusted Rand index
-# 
-# These two metrics cluster five random subsets of 63 % of the cells and compare the clusterings:
-# 
-# - `purity`: for each cluster of one clustering, the largest fraction of its cells that falls into
-#   one cluster of another clustering. 1 means identical clusters.
-# - `adjusted_rand_index`: the agreement of two clusterings, corrected for chance. 1 means identical
-#   clusters, 0 means chance agreement.
-
-# %%
-for method, s in st.items():
-    print(method, "purity:", round(s.cs.purity(), 3), "ARI:", round(s.cs.adjusted_rand_index(), 3))
 
 # %% [markdown]
 # ## Using cell types instead of clusters
@@ -147,8 +137,3 @@ pd.Series({k: v for k, v in st_xenium.sdata.tables["table"].uns.items() if isins
 # %%
 st_xenium.run_clustering_stability(adata_ref=adata_ref, ref_cell_type="celltype_major")
 pd.Series({k: v for k, v in st_xenium.sdata.tables["table"].uns.items() if isinstance(v, float)})
-
-# %%
-
-
-

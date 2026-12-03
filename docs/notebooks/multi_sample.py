@@ -13,10 +13,9 @@
 # ---
 
 # %% [markdown]
-# # Finding low-quality samples
+# # Identifying low-quality samples in a CosMx TMA
 #
-# Large studies contain many samples, and some of them may be of poor segmentation quality. SegTraQ
-# summarises each sample with quality metrics, so that samples can be compared side by side.
+# Large studies contain many samples, and some of them may be of poor segmentation quality. SegTraQ provides several quality metrics to identify low quality samples. 
 #
 # We use a CosMx tissue microarray of lung adenocarcinoma (GEO GSM9046088): 18 cores imaged as
 # 36 fields of view (FOVs). Each FOV is one SpatialData object.
@@ -25,11 +24,9 @@
 #
 # 1. Run SegTraQ on one FOV. This is what you would do for each of your samples.
 # 2. Compare all 36 FOVs. Here we download the objects with all SegTraQ metrics already computed.
-#    This happens in two steps. We first use a baseline metric (the number of transcripts per cell)
-#    to remove FOVs with too low coverage. We then use the expression purity metrics to rank the
-#    remaining FOVs and to find those whose cells contain transcripts of other cells.
-#
-# This analysis is described in the SegTraQ manuscript (Fig. 3).
+#    Quality assessment is then performed in two steps. We first use baseline metrics to identify low-coverage FoVs.
+#    We then use the expression purity metrics to rank the
+#    remaining FOVs and identify likely contaminated ones.
 
 # %%
 import warnings
@@ -86,7 +83,7 @@ adata_ref.obs["author_cell_type_level_1"].value_counts().head()
 # `run_all` runs every module that applies to the data. Modules that need missing inputs, such as
 # nucleus boundaries, are skipped with a message.
 #
-# The RCTD contamination metric is slow and therefore off by default. To compute it, pass
+# The RCTD contamination metric has a longer runtime and therefore off by default. To compute it, pass
 # `supervised_kwargs={"run_rctd": True}`; see the [supervised module](supervised.ipynb). The
 # precomputed objects in part 2 include it.
 
@@ -98,20 +95,17 @@ st.run_all(
 )
 
 # %% [markdown]
-# The results are stored in the table of the SpatialData object: one value per cell in `obs`, and
-# one value per sample in `uns`.
+# The results are stored in the table of the SpatialData object: cell-level metrics in `obs`, and
+# sample-level metrics in `uns`.
 
 # %%
 table = st.sdata.tables["table"]
 table.obs[["transcript_count", "gene_count", "transferred_cell_type", "marker_balanced_accuracy"]].head()
 
 # %%
-for k in ["num_cells", "num_transcripts", "perc_unassigned_transcripts", "mean_ari_leiden"]:
+for k in ["num_cells", "num_transcripts", "perc_unassigned_transcripts", "connectedness_transferred_cell_type"]:
     value = float(table.uns[k])
     print(f"{k}: {value:,.0f}" if value.is_integer() else f"{k}: {value:.3g}")
-
-# %% [markdown]
-# Save the object to keep the metrics, for example with `st.sdata.write("fov11_segtraq.zarr")`.
 
 # %% [markdown]
 # ## 2. Compare all FOVs
@@ -131,8 +125,6 @@ UNS_METRICS = [
     "num_cells",
     "num_transcripts",
     "perc_unassigned_transcripts",
-    "mean_ari_leiden",
-    "mean_purity_leiden",
     "silhouette_score_transferred_cell_type",
     "connectedness_transferred_cell_type",
 ]
@@ -182,23 +174,20 @@ print("removed FOVs:", low_coverage)
 # ### Step 2: find contaminated FOVs with the expression purity metrics
 #
 # In the remaining FOVs, we look for cells that contain transcripts of other cells. For this we
-# only use the expression purity metrics: border admixture and contamination strength (point
-# statistics), top-bottom similarity (volume), RCTD contamination and marker balanced accuracy
-# (supervised), and the clustering metrics (ARI, purity, silhouette score and connectedness). The
-# baseline metrics, such as the number of cells or the percentage of unassigned transcripts, are
-# not used here: they mainly describe the coverage, which we already checked in step 1.
+# only use the expression purity metrics: border admixture (region similarity), top-bottom similarity (volume), 
+# RCTD contamination, contamination strength and marker balanced accuracy (supervised), and the clustering metrics (silhouette score and connectedness). 
 #
 # `segtraq.pl.sample_anomaly_scores` compares each FOV with the median of all FOVs:
 #
 # - Each metric becomes a robust z-score. It is multiplied by the direction of the metric, so that
-#   positive values are always better than the median.
-# - Values better than the median are set to 0. Only deviations towards poor quality count.
+#   positive values are always "better" than the median.
+# - To avoid flagging positive outliers, we set all positive values to 0, so that only deviations towards poor quality contributed
 # - An isolation forest scores how isolated each FOV is from the others. A high score means that
 #   the FOV is unusual.
 #
 # The isolation forest assumes that most samples are typical, so it needs many samples (here 27).
 #
-# For each metric we give its direction: +1 if higher is better, -1 if lower is better.
+# For each metric we define its direction: +1 if higher is better, -1 if lower is better.
 
 # %%
 DIRECTIONS = {
@@ -207,14 +196,12 @@ DIRECTIONS = {
     "contamination_strength_mean": -1,
     "rctd_contamination_med": -1,
     "marker_balanced_accuracy_med": +1,
-    "mean_ari_leiden": +1,
-    "mean_purity_leiden": +1,
     "silhouette_score_transferred_cell_type": +1,
     "connectedness_transferred_cell_type": +1,
 }
 
 # %% [markdown]
-# The function returns the z-scores, the anomaly scores and a figure: a heatmap of the z-scores of
+# The function `sample_anomaly_scores` returns the z-scores, the anomaly scores and a figure: a heatmap of the z-scores of
 # each FOV (columns), sorted by the anomaly score (bars). Pink means worse than the median, green
 # better.
 
@@ -222,19 +209,3 @@ DIRECTIONS = {
 kept = metrics.drop(index=low_coverage)
 z, anomaly, fig = segtraq.pl.sample_anomaly_scores(kept, DIRECTIONS, sample_label="FOV")
 anomaly.sort_values(ascending=False).head().round(3)
-
-# %% [markdown]
-# The four FOVs with the highest scores (16, 44, 43 and 5) are the same as in the manuscript
-# (Fig. 3d):
-#
-# - FOV 16 has the highest score. The top and bottom of its cells differ most (top-bottom
-#   similarity), its cell types form poorly connected clusters (connectedness), and it scores
-#   poorly on RCTD contamination and marker balanced accuracy.
-# - FOVs 44 and 43 follow. Their clusters are less stable (ARI, purity), and their marker balanced
-#   accuracy is lower. In FOV 43, cells also contain more transcripts of other cell types
-#   (contamination strength).
-# - In FOV 5, cells contain more transcripts of other cell types at their borders (border admixture)
-#   and overall (contamination strength).
-# - FOVs 26, 25 and 12 have the lowest scores. Their metrics are close to or better than the median.
-#
-# These FOVs are worth a closer look before they are used in downstream analyses.

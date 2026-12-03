@@ -81,7 +81,7 @@ table = st.sdata.tables["table"]
 table.obs.iloc[:, 9:].head()
 
 # %%
-for key in ["num_cells", "perc_unassigned_transcripts", "mean_ari_leiden", "mean_purity_leiden"]:
+for key in ["num_cells", "perc_unassigned_transcripts", "connectedness_transferred_cell_type"]:
     value = float(table.uns[key])
     print(f"{key}: {value:,.0f}" if value.is_integer() else f"{key}: {value:.3g}")
 
