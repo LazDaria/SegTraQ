@@ -353,17 +353,27 @@ def contamination_strength(
     Returns
     -------
     per_cell_df : pd.DataFrame
-        One row per cell with `tables_cell_id_key` and `contamination_strength`.
+        One row per cell with `tables_cell_id_key` and
+        `contamination_strength`.
     contamination_strength_matrix_df : pd.DataFrame
-        Mean contamination strength per source (rows) and target (columns) cell type.
+        Mean contamination strength per source (rows) and target (columns)
+        cell type.
     contamination_evaluable_cells_matrix_df : pd.DataFrame
-        Number of evaluable target cells per source (rows) and target (columns) cell type.
+        Number of evaluable target cells per source (rows) and target
+        (columns) cell type.
 
-    If `inplace=True`, `contamination_strength` is also stored in `sdata.tables[tables_key].obs` and the matrices
-    in `sdata.tables[tables_key].uns["contamination_strength_matrix"]` and
-    `sdata.tables[tables_key].uns["contamination_evaluable_cells_matrix"]`. If the table has no spatial neighbor
-    graph (`neighbors_key`), a Delaunay graph is computed and added to the table in any case.
+    Notes
+    -----
+    If `inplace=True`, `contamination_strength` is also stored in
+    `sdata.tables[tables_key].obs`. The matrices are stored in
+    `sdata.tables[tables_key].uns["contamination_strength_matrix"]` and
+    `sdata.tables[tables_key].uns["contamination_evaluable_cells_matrix"]`.
+
+    If the table has no spatial neighbor graph (`neighbors_key`), a
+    Delaunay graph is computed and added to the table regardless of
+    `inplace`.
     """
+
     contamination_strength_matrix_key = "contamination_strength_matrix"
     contamination_evaluable_cells_matrix_key = "contamination_evaluable_cells_matrix"
 
