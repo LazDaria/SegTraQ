@@ -57,10 +57,11 @@ class SegTraQ:
         filter_kwargs: dict | None = None,  # setting this to None avoids having mutable default arguments
     ):
         """
-        Initialize a SegTraQ object, the core interface for computing SegTraQ metrics.
-        Defaults target 10x Genomics Xenium; override keys for other technologies.
-        By default, this removes low-quality and control transcripts that would otherwise skew metrics,
-        but this can be configured via the `filter_low_quality_transcripts` and `filter_kwargs` arguments.
+        Create a SegTraQ object, the main interface for computing the metrics.
+
+        The default keys match Xenium output; pass other keys for other technologies. Control probes and
+        low-quality transcripts are removed when the object is created (see
+        `filter_low_quality_transcripts` and `filter_kwargs`).
 
         Parameters
         ----------
@@ -256,7 +257,7 @@ class SegTraQ:
         """
         Run baseline (bl) metrics.
 
-        Convenience wrapper around global and per-cell summary metrics. Runs, in order:
+        Runs, in order:
 
         1) number of cells
         2) number of transcripts
@@ -475,8 +476,6 @@ class SegTraQ:
     ):
         """
         Run volume (vl) metrics.
-
-        Convenience wrapper around segtraq.vl functions via the instance facade `self.vl`.
 
         If `cell_type_key` is provided, it is used for cell-type-aware metrics and to infer
         the number of ovrlpy components from `sdata.tables[tables_key].obs[cell_type_key]`.
@@ -707,8 +706,6 @@ class SegTraQ:
         """
         Run clustering stability (cs) metrics.
 
-        Convenience wrapper around segtraq.cs functions via the instance facade `self.cs`.
-
         If `cell_type_key` is provided, it is used to compute connectedness and silhouette score
         based on existing cell-type annotations.
 
@@ -908,7 +905,7 @@ class SegTraQ:
         3) marker_balanced_accuracy
         4) contamination_strength
         5) mutually_exclusive_coexpression_rate
-        6) rctd_contamination
+        6) rctd_contamination (only with `run_rctd=True`)
 
         Progress is reported via tqdm unless disabled through `segtraq.settings.progress`.
         Only the steps that will actually run are counted.
@@ -1105,8 +1102,7 @@ class SegTraQ:
         """
         Run point-statistics (ps) metrics.
 
-        Convenience wrapper around point-level spatial statistics. Applies shared
-        transcript and cell filtering (by gene(s) and cell type) and runs, in order:
+        Applies shared transcript and cell filtering (by gene(s) and cell type) and runs, in order:
 
         1) percentage of transcripts in compartments (nucleus overlap, cytoplasm, outside)
         2) distance to centroid (cell or nucleus)
@@ -1224,9 +1220,8 @@ class SegTraQ:
         """
         Run all SegTraQ metrics across all modules.
 
-        Convenience wrapper that calls, in order, `run_baseline`, `run_region_similarity`,
-        `run_volume`, `run_clustering_stability`, `run_supervised`, and `run_point_statistics`
-        via their respective facades.
+        Calls, in order, `run_baseline`, `run_region_similarity`, `run_volume`,
+        `run_clustering_stability`, `run_supervised` and `run_point_statistics`.
 
         If `cell_type_key` is `None` and both `adata_ref` and `ref_cell_type` are provided,
         label transfer is run once upfront via `self.run_label_transfer()`, and the resulting
@@ -1506,7 +1501,10 @@ class SegTraQ:
         inplace: bool = True,
     ):
         """
-        Calls segtraq.run_label_transfer().
+        Transfer cell types from a reference to the cells by correlation.
+
+        Wrapper around :func:`segtraq.run_label_transfer` that uses the keys of this object; see there
+        for the parameters.
         """
 
         # Delegate to utility (aliased to avoid name confusion)
@@ -1545,15 +1543,15 @@ class SegTraQ:
         inplace: bool = True,
     ):
         """
-        Filter cells from the cell table based on a user-defined function.
+        Keep the cells for which `func(obs[col])` is True.
 
         Parameters
         ----------
         col : str
             Column in the cell table to apply the filtering function on.
         func : Callable
-            A function that takes a single argument (the column value) and returns
-            True if the cell should be kept, False otherwise.
+            Function that takes the column (a pandas Series) and returns a boolean mask of the
+            cells to keep, for example `lambda x: x > 100`.
         inplace : bool, default=True
             If True, modifies `self.sdata` in place.
             If False, returns a new SpatialData object with the filtered cells.
@@ -1595,19 +1593,24 @@ class SegTraQ:
 
     def filter_control_and_low_quality_transcripts(
         self,
-        min_qv: float = 20.0,
+        min_qv: float | None = 20.0,
         control_prefixes: tuple | list | None = DEFAULT_CONTROL_PREFIXES,
         inplace: bool = True,
     ):
         """
-        Filter control and low-quality transcripts from the SpatialData object.
+        Remove control probes and low-quality transcripts.
+
+        Control probes are removed from the transcripts and the cell x gene table, low-quality
+        transcripts only from the transcripts.
 
         Parameters
         ----------
-        min_qv : float, default=20.0
-            Minimum quality value (QV) threshold for transcripts to be retained.
-        control_prefixes : tuple or list, default=DEFAULT_CONTROL_PREFIXES
-            List of gene name prefixes indicating control transcripts to be filtered out.
+        min_qv : float or None, default=20.0
+            Minimum quality value (QV) of the transcripts to keep. If None, transcripts are not
+            filtered by quality.
+        control_prefixes : tuple, list or None, default=DEFAULT_CONTROL_PREFIXES
+            Gene-name prefixes identifying control probes to remove. The default covers the control
+            probes of Xenium, CosMx and MERSCOPE and the deprecated probes of Visium HD (``DEPRECATED_``).
         inplace : bool, default=True
             If True, modifies `self.sdata` in place.
             If False, returns a new SpatialData object with filtered transcripts.
@@ -1618,7 +1621,7 @@ class SegTraQ:
             - If `inplace=True`: returns None after modifying `self.sdata`.
             - If `inplace=False`: returns a new SpatialData object with filtered transcripts.
         """
-        _filter_control_and_low_quality_transcripts(
+        sdata = _filter_control_and_low_quality_transcripts(
             sdata=self.sdata,
             min_qv=min_qv,
             control_prefixes=control_prefixes,
@@ -1631,8 +1634,7 @@ class SegTraQ:
             tables_gene_key=self.tables_gene_key,
             inplace=inplace,
         )
-
-    filter_control_and_low_quality_transcripts.__doc__ = _filter_control_and_low_quality_transcripts.__doc__
+        return None if inplace else sdata
 
 
 class _BLFacade:

@@ -13,7 +13,7 @@ from .utils import _safe_divide, count_polygons
 
 def num_cells(sdata: sd.SpatialData, tables_key: str = "table", inplace: bool = True) -> int:
     """
-    Counts the number of cells in the given SpatialData object based on the specified table key.
+    Count the cells in the cell x gene table.
 
     Parameters
     ----------
@@ -40,7 +40,7 @@ def num_transcripts(
     sdata: sd.SpatialData, points_key: str = "transcripts", tables_key: str = "table", inplace: bool = True
 ) -> int:
     """
-    Counts the total number of transcripts in the given SpatialData object.
+    Count all transcripts, assigned and unassigned.
 
     Parameters
     ----------
@@ -76,9 +76,10 @@ def num_genes(
     inplace: bool = True,
 ) -> int:
     """
-    Counts the number of unique genes in the given SpatialData object.
-    This checks both the `points` and `tables` attributes of the SpatialData object to
-    ensure that the gene information is consistent across both.
+    Count the genes of the transcripts.
+
+    A warning is raised if the cell x gene table contains a different number of genes, for example
+    because control probes were removed from only one of them.
 
     Parameters
     ----------
@@ -138,7 +139,7 @@ def perc_unassigned_transcripts(
     inplace: bool = True,
 ) -> float:
     """
-    Calculates the percentage of unassigned transcripts in a SpatialData object.
+    Compute the percentage of transcripts that are not assigned to a cell.
 
     Parameters
     ----------
@@ -187,7 +188,7 @@ def perc_unassigned_transcripts_per_gene(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Calculates the number and percentage of unassigned transcripts per gene in a SpatialData object.
+    Compute the number and percentage of unassigned transcripts per gene.
 
     Parameters
     ----------
@@ -253,7 +254,7 @@ def transcripts_per_cell(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Counts the number of transcripts assigned to each cell (excluding unassigned transcripts).
+    Count the transcripts assigned to each cell.
 
     Parameters
     ----------
@@ -306,7 +307,7 @@ def genes_per_cell(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Calculates the number of unique genes detected per cell (excluding unassigned transcripts).
+    Count the genes detected in each cell.
 
     Parameters
     ----------
@@ -362,11 +363,10 @@ def mean_transcripts_per_gene_per_cell(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Computes the mean number of transcripts per gene per cell (excluding unassigned transcripts).
+    Compute the mean number of transcripts per detected gene in each cell.
 
-    Transcripts are first counted per (cell, gene). Then, for each cell,
-    we compute the mean of these per-gene transcript counts across genes
-    detected in that cell.
+    Only genes with at least one transcript in the cell are counted, so the value equals the
+    transcripts per cell divided by the genes per cell.
 
     Notes
     -----
@@ -441,8 +441,9 @@ def transcript_density(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Calculates the transcript density for each cell in a SpatialData object.
-    Transcript density is defined as the number of transcripts per unit area for each cell.
+    Compute the number of transcripts per unit cell area for each cell.
+
+    The transcripts per cell are computed first if `transcript_count` is not in `obs`.
 
     Parameters
     ----------
@@ -514,7 +515,10 @@ def morphological_features(
     inplace: bool = True,
 ):
     """
-    Compute morphological features for cell shapes in a spatial transcriptomics dataset.
+    Compute shape features of each cell from its boundary.
+
+    The features are area, perimeter, circularity, solidity, convexity, elongation, eccentricity,
+    compactness, the number of polygons and, if needed, the centroid (see `features_to_compute`).
 
     Parameters
     ----------
@@ -559,7 +563,6 @@ def morphological_features(
 
     Notes
     -----
-    - Requires `geopandas`, `shapely`, `numpy`, `pandas`, and `joblib`.
     - For multi-part geometries (MultiPolygon), "solidity", "convexity", "elongation", and
       "eccentricity" are computed on the convex hull of the *entire* geometry.
     - Invalid or null geometries are filtered out before computation.

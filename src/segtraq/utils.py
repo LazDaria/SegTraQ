@@ -505,13 +505,12 @@ def run_label_transfer(
     inplace: bool = True,
 ) -> pd.DataFrame | None:
     """
-    Transfer cell type labels from a reference AnnData object to cells in a
-    SpatialData table using Pearson correlation to reference mean expression profiles.
+    Transfer cell types from a reference to the cells by correlation.
 
-    Raw counts are selected first, normalized with `sc.pp.normalize_total`,
-    log-transformed with `sc.pp.log1p`, and then used for label transfer. If a
-    raw-count layer is provided, it is used preferentially. Otherwise, `.X` is
-    expected to contain raw counts.
+    The counts of the reference and of the cells are normalized (`sc.pp.normalize_total`) and
+    log-transformed. Each cell gets the cell type whose mean reference profile has the highest Pearson
+    correlation with its profile. Only cells with `tx_min` to `tx_max` transcripts and `gn_min` to
+    `gn_max` genes are labelled.
 
     Parameters
     ----------
@@ -1030,27 +1029,18 @@ def markers_from_reference(
     n_jobs: int | None = None,
 ) -> dict[str, dict[str, list[str]]]:
     """
-    Compute positive and negative markers per cell type using pairwise contrasts
-    (AUC/pAUC or DE) followed by voting and a rarity-based definition of
-    negative markers.
+    Derive positive and negative marker genes for each cell type from a reference.
 
-    Positive markers:
-    For each cell type c, a gene g is considered a positive marker if it is
-    "up in c" in at least ceil(vote_fraction_pos * M_c) of its valid pairwise
-    comparisons (M_c). Additionally, g must be expressed (> 0) in at least
-    min_pos_frac fraction of cells of type c in the reference dataset.
+    The cell types are compared pairwise, by AUC (`mode="auc"`) or differential expression
+    (`mode="de"`).
 
-    Negative markers:
-    For each ordered pair (a, b) of cell types, take genes up in a vs b and consider them
-    negative-marker candidates for b if  (1.) they are expressed (> 0) in at most
-    max_neg_frac fraction of cells of type b, and (2.) are not up in b vs any cell
-    type (computed across all ordered contrasts).
+    - Positive markers of a cell type c are up in c in at least `vote_fraction_pos` of its
+      comparisons and detected in at least `min_pos_frac` of the cells of c.
+    - Negative markers of c are up in another cell type compared with c, detected in at most
+      `max_neg_frac` of the cells of c and not up in c compared with any cell type.
 
-    Overlap filtering:
-    Overlap filtering is applied separately to positive and negative markers:
-
-    - Positive lists: genes appearing in ≥ t_pos * n_types lists are dropped.
-    - Negative lists: genes appearing in ≥ t_neg * n_types lists are dropped.
+    Genes that are positive (negative) markers of at least `t_pos` (`t_neg`) of all cell types are
+    removed.
 
     Parameters
     ----------
@@ -1438,16 +1428,12 @@ def bins_to_transcripts(
     max_molecules_per_chunk: int = 2_000_000,
 ) -> sd.SpatialData:
     """
-    Convert per-bin/spot counts into transcript-like points.
+    Convert binned counts, such as those of Visium HD, into transcripts.
 
-    Bin centroids are assigned to segmented cells and each count is expanded
-    into one point. Processing is chunked to limit peak memory usage.
-
-    Cells that are not represented by any generated transcript-like points
-    are set to zero counts in the cell-level count table. This is relevant
-    for 10x Visium HD, where `spatialdata_io` excludes bins outside the tissue
-    mask (`in_tissue=False`) when reading the bin-level count table, while the
-    cell-level table can contain counts derived from these bins.
+    Each count becomes one transcript at the center of its bin. It is assigned to the cell whose
+    boundary contains the bin center, otherwise to `background_id`. Cells without transcripts get
+    zero counts in the cell table: with Visium HD, `spatialdata_io` can leave out bins outside the
+    tissue that the cell table still counts.
 
     Parameters
     ----------
@@ -1713,14 +1699,7 @@ def validate_spatialdata(
     nucleus_shapes_cell_id_key: str = "cell_id",
 ) -> bool:
     """
-    Validates the integrity of a SpatialData object by checking the consistency of cell IDs
-    across points, shapes, and tables.
-
-    This function ensures that:
-    - All points have corresponding shapes, and tables.
-    - Cell IDs in points match those in shapes, and tables.
-    - If shapes are present, they contain all cell IDs from the points.
-    - If tables are present, they contain all cell IDs from the shapes.
+    Check that the cell IDs of the transcripts, the cell boundaries and the cell table agree.
 
     Parameters
     ----------
@@ -2405,10 +2384,10 @@ def cellpose(
     **kwargs,
 ):
     """
-    This function runs the cellpose segmentation algorithm on the provided image data.
-    It extracts the image data from the spatialdata object, applies the cellpose algorithm,
-    and adds the segmentation masks to the spatialdata object.
-    The segmentation masks are stored as polygons in the shapes attribute of the spatialdata object.
+    Segment an image with Cellpose and add the masks as shapes.
+
+    The channel `channel` of `sdata.images[images_key]` is segmented, and the masks are converted to
+    polygons and stored in `sdata.shapes[key_added]`, by default as nucleus boundaries.
 
     Parameters
     ----------
@@ -2439,6 +2418,10 @@ def cellpose(
         Whether to modify the spatialdata object in place.
     **kwargs
         Additional keyword arguments passed to the Cellpose algorithm.
+
+    References
+    ----------
+    Stringer et al. (2021), Nat. Methods. https://doi.org/10.1038/s41592-020-01018-x
     """
 
     if not inplace:
@@ -2503,7 +2486,7 @@ def _is_background(series: pd.Series, background_id):
 
 def filter_cells(adata, col: str, func: Callable):
     """
-    Filter cells in an AnnData object based on a condition applied to a specified column.
+    Keep the cells for which `func(adata.obs[col])` is True.
 
     Parameters
     ----------
