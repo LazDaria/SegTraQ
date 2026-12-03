@@ -28,6 +28,8 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=311e2482" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -37,6 +39,8 @@
     <script src="_static/documentation_options.js?v=c73c0f3e"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=fd10adb8"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
@@ -180,16 +184,85 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">API reference</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="modules/baseline.html">The baseline (<code class="code docutils literal notranslate"><span class="pre">bl</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/clustering_stability.html">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/region_similarity.html">The region similarity (<code class="code docutils literal notranslate"><span class="pre">rs</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/supervised.html">The supervised (<code class="code docutils literal notranslate"><span class="pre">sp</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/point_statistics.html">The point statistics (<code class="code docutils literal notranslate"><span class="pre">ps</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/volume.html">The volume (<code class="code docutils literal notranslate"><span class="pre">vl</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/plotting.html">The plotting (<code class="code docutils literal notranslate"><span class="pre">pl</span></code>) accessor</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/baseline.html">The baseline (<code class="code docutils literal notranslate"><span class="pre">bl</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.num_cells.html">num_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.num_transcripts.html">num_transcripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.num_genes.html">num_genes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.perc_unassigned_transcripts.html">perc_unassigned_transcripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.perc_unassigned_transcripts_per_gene.html">perc_unassigned_transcripts_per_gene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.transcripts_per_cell.html">transcripts_per_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.genes_per_cell.html">genes_per_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.mean_transcripts_per_gene_per_cell.html">mean_transcripts_per_gene_per_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.transcript_density.html">transcript_density</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.morphological_features.html">morphological_features</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/clustering_stability.html">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.cs.silhouette_score.html">silhouette_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.cs.connectedness.html">connectedness</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/region_similarity.html">The region similarity (<code class="code docutils literal notranslate"><span class="pre">rs</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.rs.match_nuclei_to_cells.html">match_nuclei_to_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.rs.similarity_nucleus_cell.html">similarity_nucleus_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.rs.similarity_nucleus_cytoplasm.html">similarity_nucleus_cytoplasm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.rs.border_admixture_score.html">border_admixture_score</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/supervised.html">The supervised (<code class="code docutils literal notranslate"><span class="pre">sp</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.sp.mutually_exclusive_coexpression_rate.html">mutually_exclusive_coexpression_rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.sp.marker_balanced_accuracy.html">marker_balanced_accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.sp.contamination_strength.html">contamination_strength</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.sp.rctd_contamination.html">rctd_contamination</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/point_statistics.html">The point statistics (<code class="code docutils literal notranslate"><span class="pre">ps</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.ps.distance_to_centroid.html">distance_to_centroid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.ps.distance_to_membrane.html">distance_to_membrane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.ps.membrane_distance_skewness.html">membrane_distance_skewness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.ps.percentage_transcripts_in_compartments.html">percentage_transcripts_in_compartments</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/volume.html">The volume (<code class="code docutils literal notranslate"><span class="pre">vl</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.vl.similarity_top_bottom.html">similarity_top_bottom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.vl.fraction_heterotypic_overlap.html">fraction_heterotypic_overlap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.vl.vertical_signal_integrity_per_cell.html">vertical_signal_integrity_per_cell</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/plotting.html">The plotting (<code class="code docutils literal notranslate"><span class="pre">pl</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.celltype_proportions.html">celltype_proportions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.umap.html">umap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.boxplot.html">boxplot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.boxplot_combined.html">boxplot_combined</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.contamination_matrix.html">contamination_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.transcript_distribution_across_space.html">transcript_distribution_across_space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.feature_distribution_across_space.html">feature_distribution_across_space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.metric_by_depth.html">metric_by_depth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.sample_anomaly_scores.html">sample_anomaly_scores</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/segtraq_class.html">The SegTraQ (<code class="code docutils literal notranslate"><span class="pre">SegTraQ</span></code>) class</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/utils.html">Utility functions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/datasets.html">Datasets</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/utils.html">Utility functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bins_to_transcripts.html">bins_to_transcripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.validate_spatialdata.html">validate_spatialdata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.cellpose.html">cellpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.filter_cells.html">filter_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.run_label_transfer.html">run_label_transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.markers_from_reference.html">markers_from_reference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/datasets.html">Datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.xenium_breast.html">xenium_breast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.proseg_breast.html">proseg_breast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.proseg_breast_cell_layers.html">proseg_breast_cell_layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.visium_hd_ovarian.html">visium_hd_ovarian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.cosmx_lung_fov.html">cosmx_lung_fov</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.cosmx_lung_tma.html">cosmx_lung_tma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.reference.html">reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.fetch.html">fetch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.cache_dir.html">cache_dir</a></li>
+</ul>
+</details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
 <ul class="nav bd-sidenav">

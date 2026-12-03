@@ -30,6 +30,8 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=311e2482" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -39,6 +41,8 @@
     <script src="../_static/documentation_options.js?v=c73c0f3e"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
@@ -46,8 +50,8 @@
     <link rel="icon" href="../_static/icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="The plotting (pl) accessor" href="plotting.html" />
-    <link rel="prev" title="The point statistics (ps) accessor" href="point_statistics.html" />
+    <link rel="next" title="similarity_top_bottom" href="generated/segtraq.vl.similarity_top_bottom.html" />
+    <link rel="prev" title="percentage_transcripts_in_compartments" href="generated/segtraq.ps.percentage_transcripts_in_compartments.html" />
     <link href="../_static/style.css" rel="stylesheet" type="text/css">
 
   </head>
@@ -179,16 +183,85 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">API reference</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="baseline.html">The baseline (<code class="code docutils literal notranslate"><span class="pre">bl</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="clustering_stability.html">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="region_similarity.html">The region similarity (<code class="code docutils literal notranslate"><span class="pre">rs</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="supervised.html">The supervised (<code class="code docutils literal notranslate"><span class="pre">sp</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="point_statistics.html">The point statistics (<code class="code docutils literal notranslate"><span class="pre">ps</span></code>) accessor</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">The volume (<code class="code docutils literal notranslate"><span class="pre">vl</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="plotting.html">The plotting (<code class="code docutils literal notranslate"><span class="pre">pl</span></code>) accessor</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="baseline.html">The baseline (<code class="code docutils literal notranslate"><span class="pre">bl</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.num_cells.html">num_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.num_transcripts.html">num_transcripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.num_genes.html">num_genes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.perc_unassigned_transcripts.html">perc_unassigned_transcripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.perc_unassigned_transcripts_per_gene.html">perc_unassigned_transcripts_per_gene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.transcripts_per_cell.html">transcripts_per_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.genes_per_cell.html">genes_per_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.mean_transcripts_per_gene_per_cell.html">mean_transcripts_per_gene_per_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.transcript_density.html">transcript_density</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.morphological_features.html">morphological_features</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="clustering_stability.html">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.cs.silhouette_score.html">silhouette_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.cs.connectedness.html">connectedness</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="region_similarity.html">The region similarity (<code class="code docutils literal notranslate"><span class="pre">rs</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.rs.match_nuclei_to_cells.html">match_nuclei_to_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.rs.similarity_nucleus_cell.html">similarity_nucleus_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.rs.similarity_nucleus_cytoplasm.html">similarity_nucleus_cytoplasm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.rs.border_admixture_score.html">border_admixture_score</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="supervised.html">The supervised (<code class="code docutils literal notranslate"><span class="pre">sp</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.sp.mutually_exclusive_coexpression_rate.html">mutually_exclusive_coexpression_rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.sp.marker_balanced_accuracy.html">marker_balanced_accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.sp.contamination_strength.html">contamination_strength</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.sp.rctd_contamination.html">rctd_contamination</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="point_statistics.html">The point statistics (<code class="code docutils literal notranslate"><span class="pre">ps</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.ps.distance_to_centroid.html">distance_to_centroid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.ps.distance_to_membrane.html">distance_to_membrane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.ps.membrane_distance_skewness.html">membrane_distance_skewness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.ps.percentage_transcripts_in_compartments.html">percentage_transcripts_in_compartments</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">The volume (<code class="code docutils literal notranslate"><span class="pre">vl</span></code>) accessor</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.vl.similarity_top_bottom.html">similarity_top_bottom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.vl.fraction_heterotypic_overlap.html">fraction_heterotypic_overlap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.vl.vertical_signal_integrity_per_cell.html">vertical_signal_integrity_per_cell</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="plotting.html">The plotting (<code class="code docutils literal notranslate"><span class="pre">pl</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.celltype_proportions.html">celltype_proportions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.umap.html">umap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.boxplot.html">boxplot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.boxplot_combined.html">boxplot_combined</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.contamination_matrix.html">contamination_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.transcript_distribution_across_space.html">transcript_distribution_across_space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.feature_distribution_across_space.html">feature_distribution_across_space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.metric_by_depth.html">metric_by_depth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.sample_anomaly_scores.html">sample_anomaly_scores</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="segtraq_class.html">The SegTraQ (<code class="code docutils literal notranslate"><span class="pre">SegTraQ</span></code>) class</a></li>
-<li class="toctree-l1"><a class="reference internal" href="utils.html">Utility functions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="datasets.html">Datasets</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="utils.html">Utility functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bins_to_transcripts.html">bins_to_transcripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.validate_spatialdata.html">validate_spatialdata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.cellpose.html">cellpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.filter_cells.html">filter_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.run_label_transfer.html">run_label_transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.markers_from_reference.html">markers_from_reference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="datasets.html">Datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.xenium_breast.html">xenium_breast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.proseg_breast.html">proseg_breast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.proseg_breast_cell_layers.html">proseg_breast_cell_layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.visium_hd_ovarian.html">visium_hd_ovarian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.cosmx_lung_fov.html">cosmx_lung_fov</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.cosmx_lung_tma.html">cosmx_lung_tma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.reference.html">reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.fetch.html">fetch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.cache_dir.html">cache_dir</a></li>
+</ul>
+</details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
 <ul class="nav bd-sidenav">
@@ -318,9 +391,7 @@ document.write(`
   </button>
 `);
 </script>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <span class="fa-solid fa-list"></span>
-</button>
+
 </div></div>
       
     </div>
@@ -336,16 +407,6 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
-            <div>
-                <h2> Contents </h2>
-            </div>
-            <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.vl.volume.fraction_heterotypic_overlap"><code class="docutils literal notranslate"><span class="pre">fraction_heterotypic_overlap()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.vl.volume.similarity_top_bottom"><code class="docutils literal notranslate"><span class="pre">similarity_top_bottom()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.vl.volume.vertical_signal_integrity_per_cell"><code class="docutils literal notranslate"><span class="pre">vertical_signal_integrity_per_cell()</span></code></a></li>
-</ul>
-            </nav>
         </div>
     </div>
 </div>
@@ -358,159 +419,20 @@ document.write(`
   <section id="the-volume-vl-accessor">
 <h1>The volume (<code class="code docutils literal notranslate"><span class="pre">vl</span></code>) accessor<a class="headerlink" href="#the-volume-vl-accessor" title="Link to this heading">#</a></h1>
 <p>The volume accessor provides metrics about the 3D spatial distribution of transcripts.</p>
-<dl class="py function" id="module-segtraq.vl.volume">
-<dt class="sig sig-object py" id="segtraq.vl.volume.fraction_heterotypic_overlap">
-<span class="sig-prename descclassname"><span class="pre">segtraq.vl.volume.</span></span><span class="sig-name descname"><span class="pre">fraction_heterotypic_overlap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shapes_key_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_cell_id_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cell_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell_type_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'transferred_cell_type'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shapes_cell_id_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cell_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unknown_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Unknown'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unknown_policy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'treat_as_label'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.vl.volume.fraction_heterotypic_overlap" title="Link to this definition">#</a></dt>
-<dd><p>Compute how much each cell overlaps with cells of another type in other z layers.</p>
-<p>Requires a 3D segmentation with one boundary per cell and z layer (<code class="docutils literal notranslate"><span class="pre">shapes_key_list</span></code>), such as
-Proseg. The largest boundary of each cell is intersected with the boundaries of cells of a
-different type in the other z layers; the overlap area and its fraction of the cell area are
-returned. Cells without a type are excluded (<code class="docutils literal notranslate"><span class="pre">unknown_policy=&quot;exclude&quot;</span></code>) or treated as a type of
-their own (<code class="docutils literal notranslate"><span class="pre">unknown_policy=&quot;treat_as_label&quot;</span></code>).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>sdata</strong> (<a class="reference external" href="https://spatialdata.scverse.org/en/stable/api/SpatialData.html#spatialdata.SpatialData" title="(in spatialdata v0.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpatialData</span></code></a>) – A <code class="docutils literal notranslate"><span class="pre">SpatialData</span></code> object containing cell boundary polygons in multiple z layers and a
-cell table with transferred cell type labels.</p></li>
-<li><p><strong>shapes_key_list</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">list[str]</span></code>) – Keys in <code class="docutils literal notranslate"><span class="pre">sdata.shapes</span></code> for per-z-layer cell boundary polygons
-(e.g. [“cell_boundaries_z0”, …, “cell_boundaries_z3”]).</p></li>
-<li><p><strong>tables_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;table&quot;</span></code>) – Key of the cell x gene table in <code class="docutils literal notranslate"><span class="pre">sdata.tables</span></code>.</p></li>
-<li><p><strong>tables_cell_id_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;cell_id&quot;</span></code>) – Column in <code class="docutils literal notranslate"><span class="pre">sdata.tables[tables_key].obs</span></code> with the cell IDs.</p></li>
-<li><p><strong>cell_type_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;transferred_cell_type&quot;</span></code>) – Column in the cell table containing cell-type labels (e.g. transferred from scRNA-seq).</p></li>
-<li><p><strong>shapes_cell_id_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;cell_id&quot;</span></code>) – Index name of shapes GeoDataFrame linking polygons to cell IDs.</p></li>
-<li><p><strong>unknown_label</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;Unknown&quot;</span></code>) – Label name to use when treating NA as a separate category (unknown_policy=”treat_as_label”).</p></li>
-<li><p><strong>unknown_policy</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;treat_as_label&quot;</span></code>) – <dl class="simple">
-<dt>How to handle Unknown/NA cell types:</dt><dd><ul>
-<li><p>”exclude”: exclude polygons with NA/unknown types from comparisons. If the focal cell
-has NA/unknown type, its overlap fraction is set to NaN.</p></li>
-<li><p>”treat_as_label”: convert NA to <code class="docutils literal notranslate"><span class="pre">unknown_label</span></code> and treat it as a valid category.</p></li>
-</ul>
-</dd>
-</dl>
-</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store the returned columns in <code class="docutils literal notranslate"><span class="pre">sdata.tables[tables_key].obs</span></code>.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>One row per cell with <code class="docutils literal notranslate"><span class="pre">tables_cell_id_key</span></code>, <code class="docutils literal notranslate"><span class="pre">heterotypic_overlap_area</span></code> and
-<code class="docutils literal notranslate"><span class="pre">heterotypic_overlap_fraction</span></code>.
-If <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code>, the columns are also stored in <code class="docutils literal notranslate"><span class="pre">sdata.tables[tables_key].obs</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="segtraq.vl.volume.similarity_top_bottom">
-<span class="sig-prename descclassname"><span class="pre">segtraq.vl.volume.</span></span><span class="sig-name descname"><span class="pre">similarity_top_bottom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_cell_id_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cell_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_gene_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'transcripts'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_cell_id_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cell_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_background_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'UNASSIGNED'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_gene_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'feature_name'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_x_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'x'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_y_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'y'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_z_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude_gene_prefixes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('MT-',</span> <span class="pre">'RPL',</span> <span class="pre">'RPS')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">correct_z_drift</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_points</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_genes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_transcripts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_permutations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">200</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parallel_backend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'threading'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.vl.volume.similarity_top_bottom" title="Link to this definition">#</a></dt>
-<dd><p>Compare the expression of the top and the bottom of each cell.</p>
-<p>The transcripts in the lowest and highest <code class="docutils literal notranslate"><span class="pre">q</span></code> fraction of each cell’s z positions form the
-bottom and top profiles, by default after removing a global z drift of the tissue. Both are
-transformed with PFlog1pPF and compared by cosine similarity. The score is this similarity minus
-its mean under a permutation null that redistributes the pooled transcripts between top and
-bottom: 0 means as similar as expected by chance, negative values less similar, as expected for
-stacked cells. The lower-tail permutation p-value tests whether top and bottom are less similar
-than expected.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>sdata</strong> (<a class="reference external" href="https://spatialdata.scverse.org/en/stable/api/SpatialData.html#spatialdata.SpatialData" title="(in spatialdata v0.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpatialData</span></code></a>) – SpatialData object with the transcripts (<code class="docutils literal notranslate"><span class="pre">points</span></code>), the cell boundaries (<code class="docutils literal notranslate"><span class="pre">shapes</span></code>) and the
-cell x gene table (<code class="docutils literal notranslate"><span class="pre">tables</span></code>).</p></li>
-<li><p><strong>tables_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;table&quot;</span></code>) – Key of the cell x gene table in <code class="docutils literal notranslate"><span class="pre">sdata.tables</span></code>.</p></li>
-<li><p><strong>tables_cell_id_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;cell_id&quot;</span></code>) – Column in <code class="docutils literal notranslate"><span class="pre">sdata.tables[tables_key].obs</span></code> with the cell IDs.</p></li>
-<li><p><strong>tables_gene_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Column in <code class="docutils literal notranslate"><span class="pre">sdata.tables[tables_key].var</span></code> with the gene names. If None, <code class="docutils literal notranslate"><span class="pre">var_names</span></code> are used.</p></li>
-<li><p><strong>points_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;transcripts&quot;</span></code>) – Key of the transcripts in <code class="docutils literal notranslate"><span class="pre">sdata.points</span></code>.</p></li>
-<li><p><strong>points_cell_id_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;cell_id&quot;</span></code>) – Column in <code class="docutils literal notranslate"><span class="pre">sdata.points[points_key]</span></code> with the ID of the cell that each transcript is
-assigned to.</p></li>
-<li><p><strong>points_background_id</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;UNASSIGNED&quot;</span></code>) – Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
-cell ID are unassigned.</p></li>
-<li><p><strong>points_gene_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;feature_name&quot;</span></code>) – Column in <code class="docutils literal notranslate"><span class="pre">sdata.points[points_key]</span></code> with the gene name of each transcript.</p></li>
-<li><p><strong>points_x_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;x&quot;</span></code>) – Column in <code class="docutils literal notranslate"><span class="pre">sdata.points[points_key]</span></code> with the x coordinate of each transcript.</p></li>
-<li><p><strong>points_y_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;y&quot;</span></code>) – Column in <code class="docutils literal notranslate"><span class="pre">sdata.points[points_key]</span></code> with the y coordinate of each transcript.</p></li>
-<li><p><strong>points_z_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;z&quot;</span></code>) – Column in <code class="docutils literal notranslate"><span class="pre">sdata.points[points_key]</span></code> with the z coordinate of each transcript.</p></li>
-<li><p><strong>exclude_gene_prefixes</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <code class="xref py py-class docutils literal notranslate"><span class="pre">(``</span></code>”MT-”<code class="docutils literal notranslate"><span class="pre">,</span> <span class="pre">``&quot;RPL&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;RPS&quot;</span></code><code class="xref py py-class docutils literal notranslate"><span class="pre">)</span></code>) – Gene prefixes excluded. By default (<code class="docutils literal notranslate"><span class="pre">(&quot;MT-&quot;,</span> <span class="pre">&quot;RPL&quot;,</span> <span class="pre">&quot;RPS&quot;)</span></code>), mitochondrial
-and ribosomal genes are excluded. Set to None to use all genes.</p></li>
-<li><p><strong>correct_z_drift</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, correct global z-drift before computing within-cell z-quantiles.
-The corrected values are used only for defining top/bottom subsets.</p></li>
-<li><p><strong>max_points</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">1_000_000</span></code>) – Maximum number of points used to fit the regression for z-drift correction.</p></li>
-<li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">0</span></code>) – Random seed used for subsampling during z-drift correction. If <code class="docutils literal notranslate"><span class="pre">None</span></code>,
-sampling is not reproducible.</p></li>
-<li><p><strong>q</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">0.30</span></code>) – Quantile defining the bottom and top parts: bottom &lt;= q and top &gt;= 1 - q.</p></li>
-<li><p><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">1e4</span></code>) – Scale factor used in the PFlog1pPF transformation.</p></li>
-<li><p><strong>min_genes</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">5</span></code>) – Minimum number of genes with nonzero counts across bottom and top required
-to score a cell.</p></li>
-<li><p><strong>min_transcripts</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">10</span></code>) – Minimum number of transcripts required in each part to score a cell.</p></li>
-<li><p><strong>n_permutations</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">200</span></code>) – Number of conditional permutations used to compute the p-value. Must be &gt;= 100.</p></li>
-<li><p><strong>random_state</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">42</span></code>) – Random seed used to generate reproducible per-cell permutation streams.</p></li>
-<li><p><strong>n_jobs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Number of CPU cores used to compare the per-cell profiles in parallel. If None,
-<code class="docutils literal notranslate"><span class="pre">segtraq.settings.n_jobs</span></code> is used (default 1); -1 uses all cores.</p></li>
-<li><p><strong>parallel_backend</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;threading&quot;</span></code>) – Backend used by joblib for parallelization.</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store the returned columns in <code class="docutils literal notranslate"><span class="pre">sdata.tables[tables_key].obs</span></code>.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>One row per cell with <code class="docutils literal notranslate"><span class="pre">tables_cell_id_key</span></code>, <code class="docutils literal notranslate"><span class="pre">similarity_top_bottom</span></code> and
-<code class="docutils literal notranslate"><span class="pre">similarity_top_bottom_p_value</span></code>.
-If <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code>, the columns are also stored in <code class="docutils literal notranslate"><span class="pre">sdata.tables[tables_key].obs</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></p>
-</dd>
-</dl>
-<p class="rubric">References</p>
-<p>Booeshaghi et al. (2022), bioRxiv. <a class="reference external" href="https://doi.org/10.1101/2022.05.06.490859">https://doi.org/10.1101/2022.05.06.490859</a></p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="segtraq.vl.volume.vertical_signal_integrity_per_cell">
-<span class="sig-prename descclassname"><span class="pre">segtraq.vl.volume.</span></span><span class="sig-name descname"><span class="pre">vertical_signal_integrity_per_cell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ovrlp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'transcripts'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_gene_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'feature_name'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_cell_id_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cell_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_x_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'x'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_y_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'y'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_z_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_cell_id_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cell_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_background_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'UNASSIGNED'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">123</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ovrlpy_init_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ovrlpy_analyse_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.vl.volume.vertical_signal_integrity_per_cell" title="Link to this definition">#</a></dt>
-<dd><p>Compute the mean vertical signal integrity (VSI) of ovrlpy per cell.</p>
-<p>ovrlpy compares the expression at the top and the bottom of the tissue section at each position;
-a low VSI means that they differ, for example where cells overlap. The VSI is computed from the
-transcripts alone, independent of the segmentation, and averaged over the transcripts of each
-cell. If <code class="docutils literal notranslate"><span class="pre">ovrlp</span></code> is None, ovrlpy is run first; it needs z positions in µm.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>sdata</strong> (<a class="reference external" href="https://spatialdata.scverse.org/en/stable/api/SpatialData.html#spatialdata.SpatialData" title="(in spatialdata v0.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpatialData</span></code></a>) – SpatialData object with the transcripts (<code class="docutils literal notranslate"><span class="pre">points</span></code>), the cell boundaries (<code class="docutils literal notranslate"><span class="pre">shapes</span></code>) and the
-cell x gene table (<code class="docutils literal notranslate"><span class="pre">tables</span></code>).</p></li>
-<li><p><strong>ovrlp</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ovrlpy.Ovrlp</span></code> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Precomputed ovrlpy object with VSI already calculated. If None, ovrlpy is run on the
-transcripts; its number of components can be set with
-<code class="docutils literal notranslate"><span class="pre">ovrlpy_init_kwargs={&quot;n_components&quot;:</span> <span class="pre">...}</span></code>.</p></li>
-<li><p><strong>points_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;transcripts&quot;</span></code>) – Key of the transcripts in <code class="docutils literal notranslate"><span class="pre">sdata.points</span></code>.</p></li>
-<li><p><strong>points_gene_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;feature_name&quot;</span></code>) – Column in <code class="docutils literal notranslate"><span class="pre">sdata.points[points_key]</span></code> with the gene name of each transcript.</p></li>
-<li><p><strong>points_cell_id_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;cell_id&quot;</span></code>) – Column in <code class="docutils literal notranslate"><span class="pre">sdata.points[points_key]</span></code> with the ID of the cell that each transcript is
-assigned to.</p></li>
-<li><p><strong>points_x_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;x&quot;</span></code>) – Column in <code class="docutils literal notranslate"><span class="pre">sdata.points[points_key]</span></code> with the x coordinate of each transcript.</p></li>
-<li><p><strong>points_y_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;y&quot;</span></code>) – Column in <code class="docutils literal notranslate"><span class="pre">sdata.points[points_key]</span></code> with the y coordinate of each transcript.</p></li>
-<li><p><strong>points_z_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;z&quot;</span></code>) – Column in <code class="docutils literal notranslate"><span class="pre">sdata.points[points_key]</span></code> with the z coordinate of each transcript.</p></li>
-<li><p><strong>tables_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;table&quot;</span></code>) – Key of the cell x gene table in <code class="docutils literal notranslate"><span class="pre">sdata.tables</span></code>.</p></li>
-<li><p><strong>tables_cell_id_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;cell_id&quot;</span></code>) – Column in <code class="docutils literal notranslate"><span class="pre">sdata.tables[tables_key].obs</span></code> with the cell IDs.</p></li>
-<li><p><strong>points_background_id</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;UNASSIGNED&quot;</span></code>) – Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
-cell ID are unassigned.</p></li>
-<li><p><strong>n_jobs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Number of workers of ovrlpy (<code class="docutils literal notranslate"><span class="pre">n_workers</span></code> of <code class="docutils literal notranslate"><span class="pre">ovrlpy.Ovrlp</span></code>), used if <code class="docutils literal notranslate"><span class="pre">ovrlp=None</span></code>. If None,
-<code class="docutils literal notranslate"><span class="pre">segtraq.settings.n_jobs</span></code> is used (default 1); -1 uses all cores.</p></li>
-<li><p><strong>random_state</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">123</span></code>) – Random seed passed to <code class="docutils literal notranslate"><span class="pre">ovrlpy.Ovrlp</span></code> if <code class="docutils literal notranslate"><span class="pre">ovrlp=None</span></code>.</p></li>
-<li><p><strong>ovrlpy_init_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Additional keyword arguments passed to <code class="docutils literal notranslate"><span class="pre">ovrlpy.Ovrlp</span></code> if <code class="docutils literal notranslate"><span class="pre">ovrlp=None</span></code>.</p></li>
-<li><p><strong>ovrlpy_analyse_kwargs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Additional keyword arguments passed to <code class="docutils literal notranslate"><span class="pre">ovrlpy.Ovrlp.analyse</span></code> if <code class="docutils literal notranslate"><span class="pre">ovrlp=None</span></code>.</p></li>
-<li><p><strong>inplace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – If True, store <code class="docutils literal notranslate"><span class="pre">vertical_signal_integrity</span></code> in <code class="docutils literal notranslate"><span class="pre">sdata.tables[tables_key].obs</span></code>.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>One row per cell with <code class="docutils literal notranslate"><span class="pre">tables_cell_id_key</span></code> and <code class="docutils literal notranslate"><span class="pre">vertical_signal_integrity</span></code>.
-If <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code>, <code class="docutils literal notranslate"><span class="pre">vertical_signal_integrity</span></code> is also stored in
-<code class="docutils literal notranslate"><span class="pre">sdata.tables[tables_key].obs</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></p>
-</dd>
-</dl>
-<p class="rubric">References</p>
-<p>Tiesmeyer et al. (2026), Nat. Biotechnol. <a class="reference external" href="https://doi.org/10.1038/s41587-026-03004-8">https://doi.org/10.1038/s41587-026-03004-8</a></p>
-</dd></dl>
-
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table autosummary">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/segtraq.vl.similarity_top_bottom.html#segtraq.vl.similarity_top_bottom" title="segtraq.vl.similarity_top_bottom"><code class="xref py py-obj docutils literal notranslate"><span class="pre">similarity_top_bottom</span></code></a></p></td>
+<td><p>Compare the expression of the top and the bottom of each cell.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/segtraq.vl.fraction_heterotypic_overlap.html#segtraq.vl.fraction_heterotypic_overlap" title="segtraq.vl.fraction_heterotypic_overlap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fraction_heterotypic_overlap</span></code></a></p></td>
+<td><p>Compute how much each cell overlaps with cells of another type in other z layers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/segtraq.vl.vertical_signal_integrity_per_cell.html#segtraq.vl.vertical_signal_integrity_per_cell" title="segtraq.vl.vertical_signal_integrity_per_cell"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vertical_signal_integrity_per_cell</span></code></a></p></td>
+<td><p>Compute the mean vertical signal integrity (VSI) of <a class="reference external" href="https://ovrlpy.readthedocs.io/">ovrlpy</a> per cell.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 
 
@@ -525,20 +447,20 @@ If <code class="docutils literal notranslate"><span class="pre">inplace=True</sp
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="point_statistics.html"
+       href="generated/segtraq.ps.percentage_transcripts_in_compartments.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">The point statistics (<code class="code docutils literal notranslate"><span class="pre">ps</span></code>) accessor</p>
+        <p class="prev-next-title">percentage_transcripts_in_compartments</p>
       </div>
     </a>
     <a class="right-next"
-       href="plotting.html"
+       href="generated/segtraq.vl.similarity_top_bottom.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">The plotting (<code class="code docutils literal notranslate"><span class="pre">pl</span></code>) accessor</p>
+        <p class="prev-next-title">similarity_top_bottom</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -548,23 +470,6 @@ If <code class="docutils literal notranslate"><span class="pre">inplace=True</sp
             </div>
             
             
-              
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
-
-
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> Contents
-  </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.vl.volume.fraction_heterotypic_overlap"><code class="docutils literal notranslate"><span class="pre">fraction_heterotypic_overlap()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.vl.volume.similarity_top_bottom"><code class="docutils literal notranslate"><span class="pre">similarity_top_bottom()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.vl.volume.vertical_signal_integrity_per_cell"><code class="docutils literal notranslate"><span class="pre">vertical_signal_integrity_per_cell()</span></code></a></li>
-</ul>
-  </nav></div>
-
-</div></div>
               
             
           </div>

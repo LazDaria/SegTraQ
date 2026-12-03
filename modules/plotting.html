@@ -30,6 +30,8 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=311e2482" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -39,6 +41,8 @@
     <script src="../_static/documentation_options.js?v=c73c0f3e"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
@@ -46,8 +50,8 @@
     <link rel="icon" href="../_static/icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="The SegTraQ (SegTraQ) class" href="segtraq_class.html" />
-    <link rel="prev" title="The volume (vl) accessor" href="volume.html" />
+    <link rel="next" title="celltype_proportions" href="generated/segtraq.pl.celltype_proportions.html" />
+    <link rel="prev" title="vertical_signal_integrity_per_cell" href="generated/segtraq.vl.vertical_signal_integrity_per_cell.html" />
     <link href="../_static/style.css" rel="stylesheet" type="text/css">
 
   </head>
@@ -179,16 +183,85 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">API reference</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="baseline.html">The baseline (<code class="code docutils literal notranslate"><span class="pre">bl</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="clustering_stability.html">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="region_similarity.html">The region similarity (<code class="code docutils literal notranslate"><span class="pre">rs</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="supervised.html">The supervised (<code class="code docutils literal notranslate"><span class="pre">sp</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="point_statistics.html">The point statistics (<code class="code docutils literal notranslate"><span class="pre">ps</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="volume.html">The volume (<code class="code docutils literal notranslate"><span class="pre">vl</span></code>) accessor</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">The plotting (<code class="code docutils literal notranslate"><span class="pre">pl</span></code>) accessor</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="baseline.html">The baseline (<code class="code docutils literal notranslate"><span class="pre">bl</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.num_cells.html">num_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.num_transcripts.html">num_transcripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.num_genes.html">num_genes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.perc_unassigned_transcripts.html">perc_unassigned_transcripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.perc_unassigned_transcripts_per_gene.html">perc_unassigned_transcripts_per_gene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.transcripts_per_cell.html">transcripts_per_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.genes_per_cell.html">genes_per_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.mean_transcripts_per_gene_per_cell.html">mean_transcripts_per_gene_per_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.transcript_density.html">transcript_density</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.morphological_features.html">morphological_features</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="clustering_stability.html">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.cs.silhouette_score.html">silhouette_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.cs.connectedness.html">connectedness</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="region_similarity.html">The region similarity (<code class="code docutils literal notranslate"><span class="pre">rs</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.rs.match_nuclei_to_cells.html">match_nuclei_to_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.rs.similarity_nucleus_cell.html">similarity_nucleus_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.rs.similarity_nucleus_cytoplasm.html">similarity_nucleus_cytoplasm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.rs.border_admixture_score.html">border_admixture_score</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="supervised.html">The supervised (<code class="code docutils literal notranslate"><span class="pre">sp</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.sp.mutually_exclusive_coexpression_rate.html">mutually_exclusive_coexpression_rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.sp.marker_balanced_accuracy.html">marker_balanced_accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.sp.contamination_strength.html">contamination_strength</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.sp.rctd_contamination.html">rctd_contamination</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="point_statistics.html">The point statistics (<code class="code docutils literal notranslate"><span class="pre">ps</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.ps.distance_to_centroid.html">distance_to_centroid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.ps.distance_to_membrane.html">distance_to_membrane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.ps.membrane_distance_skewness.html">membrane_distance_skewness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.ps.percentage_transcripts_in_compartments.html">percentage_transcripts_in_compartments</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="volume.html">The volume (<code class="code docutils literal notranslate"><span class="pre">vl</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.vl.similarity_top_bottom.html">similarity_top_bottom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.vl.fraction_heterotypic_overlap.html">fraction_heterotypic_overlap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.vl.vertical_signal_integrity_per_cell.html">vertical_signal_integrity_per_cell</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">The plotting (<code class="code docutils literal notranslate"><span class="pre">pl</span></code>) accessor</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.celltype_proportions.html">celltype_proportions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.umap.html">umap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.boxplot.html">boxplot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.boxplot_combined.html">boxplot_combined</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.contamination_matrix.html">contamination_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.transcript_distribution_across_space.html">transcript_distribution_across_space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.feature_distribution_across_space.html">feature_distribution_across_space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.metric_by_depth.html">metric_by_depth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.pl.sample_anomaly_scores.html">sample_anomaly_scores</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="segtraq_class.html">The SegTraQ (<code class="code docutils literal notranslate"><span class="pre">SegTraQ</span></code>) class</a></li>
-<li class="toctree-l1"><a class="reference internal" href="utils.html">Utility functions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="datasets.html">Datasets</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="utils.html">Utility functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bins_to_transcripts.html">bins_to_transcripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.validate_spatialdata.html">validate_spatialdata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.cellpose.html">cellpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.filter_cells.html">filter_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.run_label_transfer.html">run_label_transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.markers_from_reference.html">markers_from_reference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="datasets.html">Datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.xenium_breast.html">xenium_breast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.proseg_breast.html">proseg_breast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.proseg_breast_cell_layers.html">proseg_breast_cell_layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.visium_hd_ovarian.html">visium_hd_ovarian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.cosmx_lung_fov.html">cosmx_lung_fov</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.cosmx_lung_tma.html">cosmx_lung_tma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.reference.html">reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.fetch.html">fetch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.datasets.cache_dir.html">cache_dir</a></li>
+</ul>
+</details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
 <ul class="nav bd-sidenav">
@@ -318,9 +391,7 @@ document.write(`
   </button>
 `);
 </script>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <span class="fa-solid fa-list"></span>
-</button>
+
 </div></div>
       
     </div>
@@ -336,22 +407,6 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
-            <div>
-                <h2> Contents </h2>
-            </div>
-            <nav aria-label="Page">
-                <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.boxplot"><code class="docutils literal notranslate"><span class="pre">boxplot()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.boxplot_combined"><code class="docutils literal notranslate"><span class="pre">boxplot_combined()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.celltype_proportions"><code class="docutils literal notranslate"><span class="pre">celltype_proportions()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.contamination_matrix"><code class="docutils literal notranslate"><span class="pre">contamination_matrix()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.feature_distribution_across_space"><code class="docutils literal notranslate"><span class="pre">feature_distribution_across_space()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.metric_by_depth"><code class="docutils literal notranslate"><span class="pre">metric_by_depth()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.sample_anomaly_scores"><code class="docutils literal notranslate"><span class="pre">sample_anomaly_scores()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.transcript_distribution_across_space"><code class="docutils literal notranslate"><span class="pre">transcript_distribution_across_space()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.umap"><code class="docutils literal notranslate"><span class="pre">umap()</span></code></a></li>
-</ul>
-            </nav>
         </div>
     </div>
 </div>
@@ -364,292 +419,38 @@ document.write(`
   <section id="the-plotting-pl-accessor">
 <h1>The plotting (<code class="code docutils literal notranslate"><span class="pre">pl</span></code>) accessor<a class="headerlink" href="#the-plotting-pl-accessor" title="Link to this heading">#</a></h1>
 <p>The plotting accessor provides functions for visualizing segmentation results, such as cell type proportions and UMAP embeddings.</p>
-<dl class="py function" id="module-segtraq.pl.plotting">
-<dt class="sig sig-object py" id="segtraq.pl.plotting.boxplot">
-<span class="sig-prename descclassname"><span class="pre">segtraq.pl.plotting.</span></span><span class="sig-name descname"><span class="pre">boxplot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method_to_segtraq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">celltype_col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method_palette</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropna</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">missing_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.pl.plotting.boxplot" title="Link to this definition">#</a></dt>
-<dd><p>Plot a metric per cell type as boxplots, with one panel per segmentation method.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>method_to_segtraq</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <code class="xref py py-class docutils literal notranslate"><span class="pre">SegTraQ</span></code>) – Segmentation methods to plot, mapping each method name to its SegTraQ object.</p></li>
-<li><p><strong>celltype_col</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – Column of <code class="docutils literal notranslate"><span class="pre">obs</span></code> with the cell types.</p></li>
-<li><p><strong>value_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – Column of <code class="docutils literal notranslate"><span class="pre">obs</span></code> with the values to plot.</p></li>
-<li><p><strong>method_palette</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Colors of the segmentation methods. If None, a default palette is used.</p></li>
-<li><p><strong>x_order</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Order of the cell types on the x-axis. If None, they are sorted alphabetically.</p></li>
-<li><p><strong>table_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;table&quot;</span></code>) – Key of the cell x gene table in <code class="docutils literal notranslate"><span class="pre">sdata.tables</span></code>.</p></li>
-<li><p><strong>title</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Title of the figure. If None, no title is set.</p></li>
-<li><p><strong>dropna</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – Whether to drop cells without a value.</p></li>
-<li><p><strong>missing_label</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;None&quot;</span></code>) – Label of cells without a cell type.</p></li>
-<li><p><strong>save</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Path of the file to save the figure to. If None, the figure is shown.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Plotted values, with the columns <code class="docutils literal notranslate"><span class="pre">Segmentation</span> <span class="pre">Method</span></code>, <code class="docutils literal notranslate"><span class="pre">Cell</span> <span class="pre">Type</span></code>, <code class="docutils literal notranslate"><span class="pre">value</span></code> and
-<code class="docutils literal notranslate"><span class="pre">variable</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="segtraq.pl.plotting.boxplot_combined">
-<span class="sig-prename descclassname"><span class="pre">segtraq.pl.plotting.</span></span><span class="sig-name descname"><span class="pre">boxplot_combined</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method_to_segtraq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">celltype_col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method_palette</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropna</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">missing_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.pl.plotting.boxplot_combined" title="Link to this definition">#</a></dt>
-<dd><p>Plot a metric per cell type as boxplots, with all segmentation methods in one panel.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>method_to_segtraq</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <code class="xref py py-class docutils literal notranslate"><span class="pre">SegTraQ</span></code>) – Segmentation methods to plot, mapping each method name to its SegTraQ object.</p></li>
-<li><p><strong>celltype_col</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – Column of <code class="docutils literal notranslate"><span class="pre">obs</span></code> with the cell types.</p></li>
-<li><p><strong>value_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – Column of <code class="docutils literal notranslate"><span class="pre">obs</span></code> with the values to plot.</p></li>
-<li><p><strong>method_palette</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Colors of the segmentation methods. If None, a default palette is used.</p></li>
-<li><p><strong>table_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;table&quot;</span></code>) – Key of the cell x gene table in <code class="docutils literal notranslate"><span class="pre">sdata.tables</span></code>.</p></li>
-<li><p><strong>x_order</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Order of the cell types on the x-axis. If None, they are sorted alphabetically.</p></li>
-<li><p><strong>title</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Title of the plot. If None, <code class="docutils literal notranslate"><span class="pre">&quot;&lt;value_key&gt;</span> <span class="pre">by</span> <span class="pre">Cell</span> <span class="pre">Type&quot;</span></code> is used.</p></li>
-<li><p><strong>dropna</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – Whether to drop cells without a value.</p></li>
-<li><p><strong>missing_label</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;None&quot;</span></code>) – Label of cells without a cell type.</p></li>
-<li><p><strong>save</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Path of the file to save the figure to. If None, the figure is shown.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Plotted values, with the columns <code class="docutils literal notranslate"><span class="pre">Segmentation</span> <span class="pre">Method</span></code>, <code class="docutils literal notranslate"><span class="pre">Cell</span> <span class="pre">Type</span></code>, <code class="docutils literal notranslate"><span class="pre">value</span></code> and
-<code class="docutils literal notranslate"><span class="pre">variable</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="segtraq.pl.plotting.celltype_proportions">
-<span class="sig-prename descclassname"><span class="pre">segtraq.pl.plotting.</span></span><span class="sig-name descname"><span class="pre">celltype_proportions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method_to_segtraq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">celltype_col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ct_palette</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Cell-type</span> <span class="pre">proportions'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_zeros</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">missing_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.pl.plotting.celltype_proportions" title="Link to this definition">#</a></dt>
-<dd><p>Plot the cell-type composition of each segmentation method as stacked bars.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>method_to_segtraq</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <code class="xref py py-class docutils literal notranslate"><span class="pre">SegTraQ</span></code>) – Segmentation methods to plot, mapping each method name to its SegTraQ object.</p></li>
-<li><p><strong>celltype_col</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – Column of <code class="docutils literal notranslate"><span class="pre">obs</span></code> with the cell types.</p></li>
-<li><p><strong>ct_palette</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Colors of the cell types. If None, a default palette is used.</p></li>
-<li><p><strong>title</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;Cell-type</span> <span class="pre">proportions&quot;</span></code>) – Title of the plot.</p></li>
-<li><p><strong>table_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;table&quot;</span></code>) – Key of the cell x gene table in <code class="docutils literal notranslate"><span class="pre">sdata.tables</span></code>.</p></li>
-<li><p><strong>include_zeros</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#True" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">True</span></code></a>) – Whether to include cell types without cells.</p></li>
-<li><p><strong>missing_label</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;None&quot;</span></code>) – Label of cells without a cell type.</p></li>
-<li><p><strong>save</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Path of the file to save the figure to. If None, the figure is shown.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Number of cells per cell type and method, with the columns <code class="docutils literal notranslate"><span class="pre">Segmentation</span> <span class="pre">Method</span></code>,
-<code class="docutils literal notranslate"><span class="pre">Cell</span> <span class="pre">Type</span></code> and <code class="docutils literal notranslate"><span class="pre">Count</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="segtraq.pl.plotting.contamination_matrix">
-<span class="sig-prename descclassname"><span class="pre">segtraq.pl.plotting.</span></span><span class="sig-name descname"><span class="pre">contamination_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">segtraq_obj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_evaluable_cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sizes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(5,</span> <span class="pre">150)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'viridis'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.pl.plotting.contamination_matrix" title="Link to this definition">#</a></dt>
-<dd><p>Bubble plot of the contamination strength between cell types.</p>
-<p>Each bubble is a source-target pair of cell types. The color shows the mean contamination
-strength of target cells by the source cell type, and the size the number of target cells
-for which this contamination could be evaluated. Pairs with fewer than <code class="docutils literal notranslate"><span class="pre">min_evaluable_cells</span></code>
-evaluable target cells, or without a value, are not shown.</p>
-<p>Requires the matrices <code class="docutils literal notranslate"><span class="pre">contamination_strength_matrix</span></code> and <code class="docutils literal notranslate"><span class="pre">contamination_evaluable_cells_matrix</span></code>
-in <code class="docutils literal notranslate"><span class="pre">uns</span></code>, which <code class="docutils literal notranslate"><span class="pre">contamination_strength</span></code> (or <code class="docutils literal notranslate"><span class="pre">run_supervised</span></code>) stores.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>segtraq_obj</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">SegTraQ</span></code> or <a class="reference external" href="https://spatialdata.scverse.org/en/stable/api/SpatialData.html#spatialdata.SpatialData" title="(in spatialdata v0.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpatialData</span></code></a>) – SegTraQ object (or SpatialData object) on which <code class="docutils literal notranslate"><span class="pre">contamination_strength</span></code> was run.</p></li>
-<li><p><strong>table_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;table&quot;</span></code>) – Key of the cell x gene table in <code class="docutils literal notranslate"><span class="pre">sdata.tables</span></code>.</p></li>
-<li><p><strong>min_evaluable_cells</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">10</span></code>) – Pairs with fewer evaluable target cells are not shown.</p></li>
-<li><p><strong>sizes</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>default</em> <code class="xref py py-class docutils literal notranslate"><span class="pre">(5</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">150)</span></code>) – Bubble area (in points^2) for the smallest and the largest number of evaluable cells, with
-linear scaling in between.</p></li>
-<li><p><strong>cmap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;viridis&quot;</span></code>) – Colormap of the contamination strength.</p></li>
-<li><p><strong>vmax</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Upper limit of the color scale. If None, the largest shown value is used.</p></li>
-<li><p><strong>title</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Title of the plot.</p></li>
-<li><p><strong>ax</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Axes to draw on. If None, a new figure is created and shown (or saved).</p></li>
-<li><p><strong>save</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Path of the file to save the figure to. If None and <code class="docutils literal notranslate"><span class="pre">ax</span></code> is None, the figure is shown.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>One row per shown pair with the columns <code class="docutils literal notranslate"><span class="pre">source</span></code>, <code class="docutils literal notranslate"><span class="pre">target</span></code>, <code class="docutils literal notranslate"><span class="pre">contamination_strength</span></code> and
-<code class="docutils literal notranslate"><span class="pre">evaluable_cells</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="segtraq.pl.plotting.feature_distribution_across_space">
-<span class="sig-prename descclassname"><span class="pre">segtraq.pl.plotting.</span></span><span class="sig-name descname"><span class="pre">feature_distribution_across_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">features</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('centroid_x',</span> <span class="pre">'centroid_y')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">21</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tables_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.pl.plotting.feature_distribution_across_space" title="Link to this definition">#</a></dt>
-<dd><p>Plot one or more columns of <code class="docutils literal notranslate"><span class="pre">obs</span></code> along one or more spatial axes.</p>
-<p>For each column and axis, the mean value of the cells is computed in bins of one coordinate unit
-and smoothed with a moving average of <code class="docutils literal notranslate"><span class="pre">filter_size</span></code> bins. One subplot is drawn per column and
-axis.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>sdata</strong> (<a class="reference external" href="https://spatialdata.scverse.org/en/stable/api/SpatialData.html#spatialdata.SpatialData" title="(in spatialdata v0.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpatialData</span></code></a>) – SpatialData object with the transcripts (<code class="docutils literal notranslate"><span class="pre">points</span></code>), the cell boundaries (<code class="docutils literal notranslate"><span class="pre">shapes</span></code>) and the
-cell x gene table (<code class="docutils literal notranslate"><span class="pre">tables</span></code>).</p></li>
-<li><p><strong>features</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – Columns of <code class="docutils literal notranslate"><span class="pre">obs</span></code> to plot.</p></li>
-<li><p><strong>axes</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="xref py py-class docutils literal notranslate"><span class="pre">(``</span></code>”centroid_x”<code class="docutils literal notranslate"><span class="pre">,</span> <span class="pre">``&quot;centroid_y&quot;</span></code><code class="xref py py-class docutils literal notranslate"><span class="pre">)</span></code>) – Columns of <code class="docutils literal notranslate"><span class="pre">obs</span></code> to use as spatial axes.</p></li>
-<li><p><strong>filter_size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">21</span></code>) – Width of the moving average in bins. Must be odd.</p></li>
-<li><p><strong>tables_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;table&quot;</span></code>) – Key of the cell x gene table in <code class="docutils literal notranslate"><span class="pre">sdata.tables</span></code>.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Nested list of shape [n_features][n_axes].</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a> of <code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></p>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a feature or axis is not a column of <code class="docutils literal notranslate"><span class="pre">obs</span></code>.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="segtraq.pl.plotting.metric_by_depth">
-<span class="sig-prename descclassname"><span class="pre">segtraq.pl.plotting.</span></span><span class="sig-name descname"><span class="pre">metric_by_depth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method_to_segtraq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metrics</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_cells</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">depth_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'transcript_count'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.pl.plotting.metric_by_depth" title="Link to this definition">#</a></dt>
-<dd><p>Compare per-cell metrics between segmentation methods at matched numbers of transcripts per cell.</p>
-<p>Many metrics depend on the number of transcripts per cell, so a method with larger cells can look
-worse only because its cells contain more transcripts. The cells of all methods are pooled and
-split into <code class="docutils literal notranslate"><span class="pre">n_bins</span></code> bins with the same number of cells (quantiles of <code class="docutils literal notranslate"><span class="pre">depth_key</span></code>). Within each
-bin, the mean of each metric is shown per method, with a 95 % confidence interval. The size of
-each dot shows the percentage of the method’s cells in that bin.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>method_to_segtraq</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <code class="xref py py-class docutils literal notranslate"><span class="pre">SegTraQ</span></code>) – Segmentation methods to plot, mapping each method name to its SegTraQ object.</p></li>
-<li><p><strong>metrics</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – Columns of <code class="docutils literal notranslate"><span class="pre">obs</span></code> to plot, optionally mapped to a label for the panel title.</p></li>
-<li><p><strong>directions</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – +1 if higher is better, -1 if lower is better, per metric; shown as an arrow in the title.</p></li>
-<li><p><strong>n_bins</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">8</span></code>) – Number of depth bins (quantiles of the pooled cells).</p></li>
-<li><p><strong>min_cells</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">30</span></code>) – Bins in which a method has fewer cells with a value are not shown.</p></li>
-<li><p><strong>depth_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;transcript_count&quot;</span></code>) – Column of <code class="docutils literal notranslate"><span class="pre">obs</span></code> with the number of transcripts per cell.</p></li>
-<li><p><strong>table_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;table&quot;</span></code>) – Key of the cell x gene table in <code class="docutils literal notranslate"><span class="pre">sdata.tables</span></code>.</p></li>
-<li><p><strong>save</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Path of the file to save the figure to. If None, the figure is shown.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>One row per method, metric and bin with the columns <code class="docutils literal notranslate"><span class="pre">method</span></code>, <code class="docutils literal notranslate"><span class="pre">metric</span></code>, <code class="docutils literal notranslate"><span class="pre">bin</span></code>,
-<code class="docutils literal notranslate"><span class="pre">transcripts_per_cell</span></code> (median of the bin), <code class="docutils literal notranslate"><span class="pre">mean</span></code>, <code class="docutils literal notranslate"><span class="pre">sem</span></code>, <code class="docutils literal notranslate"><span class="pre">n_values</span></code> and <code class="docutils literal notranslate"><span class="pre">percent_of_cells</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="segtraq.pl.plotting.sample_anomaly_scores">
-<span class="sig-prename descclassname"><span class="pre">segtraq.pl.plotting.</span></span><span class="sig-name descname"><span class="pre">sample_anomaly_scores</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metrics</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">directions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_seeds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">200</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_trees</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clip_good</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_lim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Sample'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.pl.plotting.sample_anomaly_scores" title="Link to this definition">#</a></dt>
-<dd><p>Rank samples by how much their summary metrics deviate towards poor quality, and plot the result.</p>
-<p>Each metric is converted to a robust z-score, (x - median) / MAD across samples, with the MAD
-scaled to the standard deviation of a normal distribution, and multiplied by its direction, so
-that positive values are better than the median. Missing values are set to 0 (the median). Values
-above <code class="docutils literal notranslate"><span class="pre">clip_good</span></code> are set to <code class="docutils literal notranslate"><span class="pre">clip_good</span></code>, so that only poor quality counts. An isolation forest
-then scores how isolated each sample is; scores are averaged over <code class="docutils literal notranslate"><span class="pre">n_seeds</span></code> forests.</p>
-<p>The figure shows the z-scores of each sample (columns) as a heatmap, sorted by the anomaly score
-(bars above).</p>
-<p>The isolation forest assumes that most samples are typical. Use it on many samples (tens or
-more), after removing samples that fail a basic filter such as too few transcripts per cell.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>metrics</strong> (<a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a>) – One row per sample, one column per summary metric (e.g. sample-level values from
-<code class="docutils literal notranslate"><span class="pre">table.uns</span></code> or means of per-cell values from <code class="docutils literal notranslate"><span class="pre">table.obs</span></code>).</p></li>
-<li><p><strong>directions</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Metrics to use (columns of <code class="docutils literal notranslate"><span class="pre">metrics</span></code>) and their direction: +1 if higher is better, -1 if
-lower is better.</p></li>
-<li><p><strong>labels</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Row labels of the heatmap per metric. If None, the column names are used.</p></li>
-<li><p><strong>n_seeds</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">200</span></code>) – Number of isolation forests with different random seeds.</p></li>
-<li><p><strong>n_trees</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">300</span></code>) – Number of trees per forest.</p></li>
-<li><p><strong>clip_good</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">0.0</span></code>) – Upper limit of the z-scores passed to the isolation forest. None keeps
-deviations in both directions.</p></li>
-<li><p><strong>z_lim</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">2.5</span></code>) – The color scale of the heatmap is clipped at +-<code class="docutils literal notranslate"><span class="pre">z_lim</span></code>.</p></li>
-<li><p><strong>sample_label</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;Sample&quot;</span></code>) – Label of the x-axis.</p></li>
-<li><p><strong>save</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Path of the file to save the figure to. If None, the figure is shown.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><ul class="simple">
-<li><p><strong>z</strong> (<a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a>) – Direction-corrected z-scores (samples x metrics), before clipping and filling.</p></li>
-<li><p><strong>anomaly_score</strong> (<a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.Series.html#pandas.Series" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a>) – Mean anomaly score per sample; higher is more anomalous (about 0.5 is typical).</p></li>
-<li><p><strong>fig</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.figure.Figure</span></code>) – The figure.</p></li>
-</ul>
-</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="segtraq.pl.plotting.transcript_distribution_across_space">
-<span class="sig-prename descclassname"><span class="pre">segtraq.pl.plotting.</span></span><span class="sig-name descname"><span class="pre">transcript_distribution_across_space</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('x',</span> <span class="pre">'y')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">21</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">points_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'transcripts'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.pl.plotting.transcript_distribution_across_space" title="Link to this definition">#</a></dt>
-<dd><p>Plot the number of transcripts along one or more spatial axes.</p>
-<p>The transcripts are counted in bins of one coordinate unit, and the counts are smoothed with a
-moving average of <code class="docutils literal notranslate"><span class="pre">filter_size</span></code> bins.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>sdata</strong> (<a class="reference external" href="https://spatialdata.scverse.org/en/stable/api/SpatialData.html#spatialdata.SpatialData" title="(in spatialdata v0.9.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SpatialData</span></code></a>) – SpatialData object with the transcripts (<code class="docutils literal notranslate"><span class="pre">points</span></code>), the cell boundaries (<code class="docutils literal notranslate"><span class="pre">shapes</span></code>) and the
-cell x gene table (<code class="docutils literal notranslate"><span class="pre">tables</span></code>).</p></li>
-<li><p><strong>axes</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="xref py py-class docutils literal notranslate"><span class="pre">(``</span></code>”x”<code class="docutils literal notranslate"><span class="pre">,</span> <span class="pre">``&quot;y&quot;</span></code><code class="xref py py-class docutils literal notranslate"><span class="pre">)</span></code>) – Columns of <code class="docutils literal notranslate"><span class="pre">sdata.points[points_key]</span></code> to use as spatial axes.</p></li>
-<li><p><strong>filter_size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">21</span></code>) – Width of the moving average in bins. Must be odd.</p></li>
-<li><p><strong>points_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;transcripts&quot;</span></code>) – Key of the transcripts in <code class="docutils literal notranslate"><span class="pre">sdata.points</span></code>.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The Axes containing the plot(s). Returns a single Axes if a single
-axis string was passed, otherwise a list.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a> of <code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib.axes.Axes</span></code></p>
-</dd>
-<dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If an axis is not a column of <code class="docutils literal notranslate"><span class="pre">sdata.points[points_key]</span></code>.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="segtraq.pl.plotting.umap">
-<span class="sig-prename descclassname"><span class="pre">segtraq.pl.plotting.</span></span><span class="sig-name descname"><span class="pre">umap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method_to_segtraq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">palette</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'table'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">umap_key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'X_umap'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">point_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">6.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cols</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">legend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'viridis'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#segtraq.pl.plotting.umap" title="Link to this definition">#</a></dt>
-<dd><p>Plot a UMAP per segmentation method, colored by a column of <code class="docutils literal notranslate"><span class="pre">obs</span></code>.</p>
-<p>All panels share one legend or colorbar. The UMAP coordinates have to be computed beforehand, for
-example with <code class="docutils literal notranslate"><span class="pre">scanpy.tl.umap</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>method_to_segtraq</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <code class="xref py py-class docutils literal notranslate"><span class="pre">SegTraQ</span></code>) – Segmentation methods to plot, mapping each method name to its SegTraQ object.</p></li>
-<li><p><strong>color</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – Column of <code class="docutils literal notranslate"><span class="pre">obs</span></code> used to color the cells. Categorical columns get one color per category,
-numeric columns a shared color scale.</p></li>
-<li><p><strong>palette</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> to <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Colors of the categories. If None, the <code class="docutils literal notranslate"><span class="pre">tab20</span></code> colormap is used. Categories that are not
-in <code class="docutils literal notranslate"><span class="pre">palette</span></code> are shown in gray.</p></li>
-<li><p><strong>table_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;table&quot;</span></code>) – Key of the cell x gene table in <code class="docutils literal notranslate"><span class="pre">sdata.tables</span></code>.</p></li>
-<li><p><strong>umap_key</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;X_umap&quot;</span></code>) – Key of the UMAP coordinates in <code class="docutils literal notranslate"><span class="pre">.obsm</span></code>.</p></li>
-<li><p><strong>point_size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">6.0</span></code>) – Size of the points.</p></li>
-<li><p><strong>figsize</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Size of the figure. If None, 6 x 7 inches per panel.</p></li>
-<li><p><strong>cols</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">3</span></code>) – Number of panels per row.</p></li>
-<li><p><strong>legend</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#False" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">False</span></code></a>) – Whether to show a legend (categorical columns) or a colorbar (numeric columns).</p></li>
-<li><p><strong>cmap</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>default</em> <code class="docutils literal notranslate"><span class="pre">&quot;viridis&quot;</span></code>) – Colormap for numeric columns.</p></li>
-<li><p><strong>save</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>, <em>default</em> <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Path of the file to save the figure to. If None, the figure is shown.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>UMAP coordinates (<code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>) and <code class="docutils literal notranslate"><span class="pre">color</span></code> of all cells, with the method in the column
-<code class="docutils literal notranslate"><span class="pre">Segmentation</span> <span class="pre">Method</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></p>
-</dd>
-</dl>
-</dd></dl>
-
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table autosummary">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/segtraq.pl.celltype_proportions.html#segtraq.pl.celltype_proportions" title="segtraq.pl.celltype_proportions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">celltype_proportions</span></code></a></p></td>
+<td><p>Plot the cell-type composition of each segmentation method as stacked bars.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/segtraq.pl.umap.html#segtraq.pl.umap" title="segtraq.pl.umap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">umap</span></code></a></p></td>
+<td><p>Plot a UMAP per segmentation method, colored by a column of <code class="docutils literal notranslate"><span class="pre">obs</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/segtraq.pl.boxplot.html#segtraq.pl.boxplot" title="segtraq.pl.boxplot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">boxplot</span></code></a></p></td>
+<td><p>Plot a metric per cell type as boxplots, with one panel per segmentation method.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/segtraq.pl.boxplot_combined.html#segtraq.pl.boxplot_combined" title="segtraq.pl.boxplot_combined"><code class="xref py py-obj docutils literal notranslate"><span class="pre">boxplot_combined</span></code></a></p></td>
+<td><p>Plot a metric per cell type as boxplots, with all segmentation methods in one panel.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/segtraq.pl.contamination_matrix.html#segtraq.pl.contamination_matrix" title="segtraq.pl.contamination_matrix"><code class="xref py py-obj docutils literal notranslate"><span class="pre">contamination_matrix</span></code></a></p></td>
+<td><p>Bubble plot of the contamination strength between cell types.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/segtraq.pl.transcript_distribution_across_space.html#segtraq.pl.transcript_distribution_across_space" title="segtraq.pl.transcript_distribution_across_space"><code class="xref py py-obj docutils literal notranslate"><span class="pre">transcript_distribution_across_space</span></code></a></p></td>
+<td><p>Plot the number of transcripts along one or more spatial axes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/segtraq.pl.feature_distribution_across_space.html#segtraq.pl.feature_distribution_across_space" title="segtraq.pl.feature_distribution_across_space"><code class="xref py py-obj docutils literal notranslate"><span class="pre">feature_distribution_across_space</span></code></a></p></td>
+<td><p>Plot one or more columns of <code class="docutils literal notranslate"><span class="pre">obs</span></code> along one or more spatial axes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/segtraq.pl.metric_by_depth.html#segtraq.pl.metric_by_depth" title="segtraq.pl.metric_by_depth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">metric_by_depth</span></code></a></p></td>
+<td><p>Compare per-cell metrics between segmentation methods at matched numbers of transcripts per cell.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/segtraq.pl.sample_anomaly_scores.html#segtraq.pl.sample_anomaly_scores" title="segtraq.pl.sample_anomaly_scores"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sample_anomaly_scores</span></code></a></p></td>
+<td><p>Rank samples by how much their summary metrics deviate towards poor quality, and plot the result.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 
 
@@ -664,20 +465,20 @@ in <code class="docutils literal notranslate"><span class="pre">palette</span></
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="volume.html"
+       href="generated/segtraq.vl.vertical_signal_integrity_per_cell.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">The volume (<code class="code docutils literal notranslate"><span class="pre">vl</span></code>) accessor</p>
+        <p class="prev-next-title">vertical_signal_integrity_per_cell</p>
       </div>
     </a>
     <a class="right-next"
-       href="segtraq_class.html"
+       href="generated/segtraq.pl.celltype_proportions.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">The SegTraQ (<code class="code docutils literal notranslate"><span class="pre">SegTraQ</span></code>) class</p>
+        <p class="prev-next-title">celltype_proportions</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -687,29 +488,6 @@ in <code class="docutils literal notranslate"><span class="pre">palette</span></
             </div>
             
             
-              
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
-
-
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> Contents
-  </div>
-  <nav class="bd-toc-nav page-toc">
-    <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.boxplot"><code class="docutils literal notranslate"><span class="pre">boxplot()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.boxplot_combined"><code class="docutils literal notranslate"><span class="pre">boxplot_combined()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.celltype_proportions"><code class="docutils literal notranslate"><span class="pre">celltype_proportions()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.contamination_matrix"><code class="docutils literal notranslate"><span class="pre">contamination_matrix()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.feature_distribution_across_space"><code class="docutils literal notranslate"><span class="pre">feature_distribution_across_space()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.metric_by_depth"><code class="docutils literal notranslate"><span class="pre">metric_by_depth()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.sample_anomaly_scores"><code class="docutils literal notranslate"><span class="pre">sample_anomaly_scores()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.transcript_distribution_across_space"><code class="docutils literal notranslate"><span class="pre">transcript_distribution_across_space()</span></code></a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segtraq.pl.plotting.umap"><code class="docutils literal notranslate"><span class="pre">umap()</span></code></a></li>
-</ul>
-  </nav></div>
-
-</div></div>
               
             
           </div>

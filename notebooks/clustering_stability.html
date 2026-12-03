@@ -30,7 +30,9 @@
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=311e2482" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -40,6 +42,8 @@
     <script src="../_static/documentation_options.js?v=c73c0f3e"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=fd10adb8"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
@@ -182,16 +186,85 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">API reference</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../modules/baseline.html">The baseline (<code class="code docutils literal notranslate"><span class="pre">bl</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../modules/clustering_stability.html">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../modules/region_similarity.html">The region similarity (<code class="code docutils literal notranslate"><span class="pre">rs</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../modules/supervised.html">The supervised (<code class="code docutils literal notranslate"><span class="pre">sp</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../modules/point_statistics.html">The point statistics (<code class="code docutils literal notranslate"><span class="pre">ps</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../modules/volume.html">The volume (<code class="code docutils literal notranslate"><span class="pre">vl</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../modules/plotting.html">The plotting (<code class="code docutils literal notranslate"><span class="pre">pl</span></code>) accessor</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/baseline.html">The baseline (<code class="code docutils literal notranslate"><span class="pre">bl</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.bl.num_cells.html">num_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.bl.num_transcripts.html">num_transcripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.bl.num_genes.html">num_genes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.bl.perc_unassigned_transcripts.html">perc_unassigned_transcripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.bl.perc_unassigned_transcripts_per_gene.html">perc_unassigned_transcripts_per_gene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.bl.transcripts_per_cell.html">transcripts_per_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.bl.genes_per_cell.html">genes_per_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.bl.mean_transcripts_per_gene_per_cell.html">mean_transcripts_per_gene_per_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.bl.transcript_density.html">transcript_density</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.bl.morphological_features.html">morphological_features</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/clustering_stability.html">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.cs.silhouette_score.html">silhouette_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.cs.connectedness.html">connectedness</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/region_similarity.html">The region similarity (<code class="code docutils literal notranslate"><span class="pre">rs</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.rs.match_nuclei_to_cells.html">match_nuclei_to_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.rs.similarity_nucleus_cell.html">similarity_nucleus_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.rs.similarity_nucleus_cytoplasm.html">similarity_nucleus_cytoplasm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.rs.border_admixture_score.html">border_admixture_score</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/supervised.html">The supervised (<code class="code docutils literal notranslate"><span class="pre">sp</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.sp.mutually_exclusive_coexpression_rate.html">mutually_exclusive_coexpression_rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.sp.marker_balanced_accuracy.html">marker_balanced_accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.sp.contamination_strength.html">contamination_strength</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.sp.rctd_contamination.html">rctd_contamination</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/point_statistics.html">The point statistics (<code class="code docutils literal notranslate"><span class="pre">ps</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.ps.distance_to_centroid.html">distance_to_centroid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.ps.distance_to_membrane.html">distance_to_membrane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.ps.membrane_distance_skewness.html">membrane_distance_skewness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.ps.percentage_transcripts_in_compartments.html">percentage_transcripts_in_compartments</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/volume.html">The volume (<code class="code docutils literal notranslate"><span class="pre">vl</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.vl.similarity_top_bottom.html">similarity_top_bottom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.vl.fraction_heterotypic_overlap.html">fraction_heterotypic_overlap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.vl.vertical_signal_integrity_per_cell.html">vertical_signal_integrity_per_cell</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/plotting.html">The plotting (<code class="code docutils literal notranslate"><span class="pre">pl</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.pl.celltype_proportions.html">celltype_proportions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.pl.umap.html">umap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.pl.boxplot.html">boxplot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.pl.boxplot_combined.html">boxplot_combined</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.pl.contamination_matrix.html">contamination_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.pl.transcript_distribution_across_space.html">transcript_distribution_across_space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.pl.feature_distribution_across_space.html">feature_distribution_across_space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.pl.metric_by_depth.html">metric_by_depth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.pl.sample_anomaly_scores.html">sample_anomaly_scores</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="../modules/segtraq_class.html">The SegTraQ (<code class="code docutils literal notranslate"><span class="pre">SegTraQ</span></code>) class</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../modules/utils.html">Utility functions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../modules/datasets.html">Datasets</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/utils.html">Utility functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.bins_to_transcripts.html">bins_to_transcripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.validate_spatialdata.html">validate_spatialdata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.cellpose.html">cellpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.filter_cells.html">filter_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.run_label_transfer.html">run_label_transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.markers_from_reference.html">markers_from_reference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/datasets.html">Datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.datasets.xenium_breast.html">xenium_breast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.datasets.proseg_breast.html">proseg_breast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.datasets.proseg_breast_cell_layers.html">proseg_breast_cell_layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.datasets.visium_hd_ovarian.html">visium_hd_ovarian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.datasets.cosmx_lung_fov.html">cosmx_lung_fov</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.datasets.cosmx_lung_tma.html">cosmx_lung_tma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.datasets.reference.html">reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.datasets.fetch.html">fetch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.datasets.cache_dir.html">cache_dir</a></li>
+</ul>
+</details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
 <ul class="nav bd-sidenav">
@@ -362,8 +435,8 @@ document.write(`
   <section id="Module:-clustering-stability">
 <h1>Module: clustering stability<a class="headerlink" href="#Module:-clustering-stability" title="Link to this heading">#</a></h1>
 <p>Cells are usually clustered into cell types by their expression. Segmentation errors mix the expression of neighbouring cells and make clusters less distinct. With a good segmentation, the clusters should be more clearly separated. The clustering stability module (<code class="docutils literal notranslate"><span class="pre">cs</span></code>) measures this.</p>
-<center><p><img alt="99396de89019468cb3e508a5f199fba4" class="no-scaled-link" src="../_images/clustering_stability.png" style="width: 90%;" /></p>
-</center><p>We compare two segmentations of the same crop of a Xenium human breast cancer sample: the default Xenium segmentation and Proseg.</p>
+<center><p><img alt="c456193759fa48ccb478e13c869daa24" class="no-scaled-link" src="../_images/clustering_stability.png" style="width: 90%;" /></p>
+</center><p>We compare two segmentations of the same crop of a Xenium human breast cancer sample: the default Xenium segmentation and <a class="reference external" href="https://github.com/dcjones/proseg">Proseg</a>.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
@@ -403,7 +476,7 @@ document.write(`
 <p>All metrics normalise and log-transform the counts, compute a PCA and a neighbour graph, and cluster the cells with Leiden (resolution 0.2 by default, set with <code class="docutils literal notranslate"><span class="pre">resolution</span></code>). They store their results in <code class="docutils literal notranslate"><span class="pre">table.uns</span></code>.</p>
 <section id="Cluster-connectedness">
 <h2>Cluster connectedness<a class="headerlink" href="#Cluster-connectedness" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">connectedness</span></code> measures how well the cells of each cluster are connected in the expression graph. For every cell, it computes the fraction of its neighbours that are in the same cluster. These fractions are averaged within each cluster and then across clusters, so that every cluster counts equally and one large cluster cannot dominate the score. Clusters with fewer than 10 cells (<code class="docutils literal notranslate"><span class="pre">min_cluster_size</span></code>) are left out. Finally, the score is corrected for chance: 1 means that all neighbours are in
+<p><a class="reference internal" href="../modules/generated/segtraq.cs.connectedness.html#segtraq.cs.connectedness" title="segtraq.cs.connectedness"><code class="docutils literal notranslate"><span class="pre">connectedness</span></code></a> measures how well the cells of each cluster are connected in the expression graph. For every cell, it computes the fraction of its neighbours that are in the same cluster. These fractions are averaged within each cluster and then across clusters, so that every cluster counts equally and one large cluster cannot dominate the score. Clusters with fewer than 10 cells (<code class="docutils literal notranslate"><span class="pre">min_cluster_size</span></code>) are left out. Finally, the score is corrected for chance: 1 means that all neighbours are in
 the same cluster, 0 that the clusters are no better than randomly assigned labels. Higher is better.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
@@ -426,7 +499,7 @@ Proseg 0.948
 </section>
 <section id="Silhouette-score">
 <h2>Silhouette score<a class="headerlink" href="#Silhouette-score" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">silhouette_score</span></code> compares how close each cell is to its own cluster and to the nearest other cluster in expression space. It ranges from -1 to 1; higher is better.</p>
+<p><a class="reference internal" href="../modules/generated/segtraq.cs.silhouette_score.html#segtraq.cs.silhouette_score" title="segtraq.cs.silhouette_score"><code class="docutils literal notranslate"><span class="pre">silhouette_score</span></code></a> compares how close each cell is to its own cluster and to the nearest other cluster in expression space. It ranges from -1 to 1; higher is better.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
@@ -471,7 +544,7 @@ Xenium connectedness: 0.464 silhouette: 0.062
 Proseg connectedness: 0.582 silhouette: 0.09
 </pre></div></div>
 </div>
-<p>A UMAP of each segmentation, coloured by the transferred cell types, shows how well the cell types separate. <code class="docutils literal notranslate"><span class="pre">segtraq.pl.umap</span></code> plots the UMAPs of several methods side by side; we compute the UMAPs with scanpy.</p>
+<p>A UMAP of each segmentation, coloured by the transferred cell types, shows how well the cell types separate. <a class="reference internal" href="../modules/generated/segtraq.pl.umap.html#segtraq.pl.umap" title="segtraq.pl.umap"><code class="docutils literal notranslate"><span class="pre">segtraq.pl.umap</span></code></a> plots the UMAPs of several methods side by side; we compute the UMAPs with <a class="reference external" href="https://scanpy.readthedocs.io/">scanpy</a>.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
@@ -501,7 +574,7 @@ Proseg connectedness: 0.582 silhouette: 0.09
 </section>
 <section id="Run-the-whole-module">
 <h2>Run the whole module<a class="headerlink" href="#Run-the-whole-module" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">run_clustering_stability</span></code> computes all metrics in one call.</p>
+<p><a class="reference internal" href="../modules/segtraq_class.html#segtraq.SegTraQ.run_clustering_stability" title="segtraq.SegTraQ.run_clustering_stability"><code class="docutils literal notranslate"><span class="pre">run_clustering_stability</span></code></a> computes all metrics in one call.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>

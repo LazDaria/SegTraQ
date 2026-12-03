@@ -29,6 +29,8 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=311e2482" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -38,6 +40,8 @@
     <script src="_static/documentation_options.js?v=c73c0f3e"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=fd10adb8"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
@@ -178,16 +182,85 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">API reference</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="modules/baseline.html">The baseline (<code class="code docutils literal notranslate"><span class="pre">bl</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/clustering_stability.html">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/region_similarity.html">The region similarity (<code class="code docutils literal notranslate"><span class="pre">rs</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/supervised.html">The supervised (<code class="code docutils literal notranslate"><span class="pre">sp</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/point_statistics.html">The point statistics (<code class="code docutils literal notranslate"><span class="pre">ps</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/volume.html">The volume (<code class="code docutils literal notranslate"><span class="pre">vl</span></code>) accessor</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/plotting.html">The plotting (<code class="code docutils literal notranslate"><span class="pre">pl</span></code>) accessor</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/baseline.html">The baseline (<code class="code docutils literal notranslate"><span class="pre">bl</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.num_cells.html">num_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.num_transcripts.html">num_transcripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.num_genes.html">num_genes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.perc_unassigned_transcripts.html">perc_unassigned_transcripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.perc_unassigned_transcripts_per_gene.html">perc_unassigned_transcripts_per_gene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.transcripts_per_cell.html">transcripts_per_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.genes_per_cell.html">genes_per_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.mean_transcripts_per_gene_per_cell.html">mean_transcripts_per_gene_per_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.transcript_density.html">transcript_density</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bl.morphological_features.html">morphological_features</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/clustering_stability.html">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.cs.silhouette_score.html">silhouette_score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.cs.connectedness.html">connectedness</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/region_similarity.html">The region similarity (<code class="code docutils literal notranslate"><span class="pre">rs</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.rs.match_nuclei_to_cells.html">match_nuclei_to_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.rs.similarity_nucleus_cell.html">similarity_nucleus_cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.rs.similarity_nucleus_cytoplasm.html">similarity_nucleus_cytoplasm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.rs.border_admixture_score.html">border_admixture_score</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/supervised.html">The supervised (<code class="code docutils literal notranslate"><span class="pre">sp</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.sp.mutually_exclusive_coexpression_rate.html">mutually_exclusive_coexpression_rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.sp.marker_balanced_accuracy.html">marker_balanced_accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.sp.contamination_strength.html">contamination_strength</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.sp.rctd_contamination.html">rctd_contamination</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/point_statistics.html">The point statistics (<code class="code docutils literal notranslate"><span class="pre">ps</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.ps.distance_to_centroid.html">distance_to_centroid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.ps.distance_to_membrane.html">distance_to_membrane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.ps.membrane_distance_skewness.html">membrane_distance_skewness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.ps.percentage_transcripts_in_compartments.html">percentage_transcripts_in_compartments</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/volume.html">The volume (<code class="code docutils literal notranslate"><span class="pre">vl</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.vl.similarity_top_bottom.html">similarity_top_bottom</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.vl.fraction_heterotypic_overlap.html">fraction_heterotypic_overlap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.vl.vertical_signal_integrity_per_cell.html">vertical_signal_integrity_per_cell</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/plotting.html">The plotting (<code class="code docutils literal notranslate"><span class="pre">pl</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.celltype_proportions.html">celltype_proportions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.umap.html">umap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.boxplot.html">boxplot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.boxplot_combined.html">boxplot_combined</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.contamination_matrix.html">contamination_matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.transcript_distribution_across_space.html">transcript_distribution_across_space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.feature_distribution_across_space.html">feature_distribution_across_space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.metric_by_depth.html">metric_by_depth</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.pl.sample_anomaly_scores.html">sample_anomaly_scores</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="modules/segtraq_class.html">The SegTraQ (<code class="code docutils literal notranslate"><span class="pre">SegTraQ</span></code>) class</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/utils.html">Utility functions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="modules/datasets.html">Datasets</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/utils.html">Utility functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.bins_to_transcripts.html">bins_to_transcripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.validate_spatialdata.html">validate_spatialdata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.cellpose.html">cellpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.filter_cells.html">filter_cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.run_label_transfer.html">run_label_transfer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.markers_from_reference.html">markers_from_reference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="modules/datasets.html">Datasets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.xenium_breast.html">xenium_breast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.proseg_breast.html">proseg_breast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.proseg_breast_cell_layers.html">proseg_breast_cell_layers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.visium_hd_ovarian.html">visium_hd_ovarian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.cosmx_lung_fov.html">cosmx_lung_fov</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.cosmx_lung_tma.html">cosmx_lung_tma</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.reference.html">reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.fetch.html">fetch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="modules/generated/segtraq.datasets.cache_dir.html">cache_dir</a></li>
+</ul>
+</details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Appendix</span></p>
 <ul class="nav bd-sidenav">
@@ -317,15 +390,15 @@ document.write(`
 <h2 id="B">B</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/utils.html#segtraq.bins_to_transcripts">bins_to_transcripts() (in module segtraq)</a>
+      <li><a href="modules/generated/segtraq.bins_to_transcripts.html#segtraq.bins_to_transcripts">bins_to_transcripts() (in module segtraq)</a>
 </li>
-      <li><a href="modules/region_similarity.html#segtraq.rs.region_similarity.border_admixture_score">border_admixture_score() (in module segtraq.rs.region_similarity)</a>
+      <li><a href="modules/generated/segtraq.rs.border_admixture_score.html#segtraq.rs.border_admixture_score">border_admixture_score() (in module segtraq.rs)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/plotting.html#segtraq.pl.plotting.boxplot">boxplot() (in module segtraq.pl.plotting)</a>
+      <li><a href="modules/generated/segtraq.pl.boxplot.html#segtraq.pl.boxplot">boxplot() (in module segtraq.pl)</a>
 </li>
-      <li><a href="modules/plotting.html#segtraq.pl.plotting.boxplot_combined">boxplot_combined() (in module segtraq.pl.plotting)</a>
+      <li><a href="modules/generated/segtraq.pl.boxplot_combined.html#segtraq.pl.boxplot_combined">boxplot_combined() (in module segtraq.pl)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -333,23 +406,23 @@ document.write(`
 <h2 id="C">C</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/datasets.html#segtraq.datasets.cache_dir">cache_dir() (in module segtraq.datasets)</a>
+      <li><a href="modules/generated/segtraq.datasets.cache_dir.html#segtraq.datasets.cache_dir">cache_dir() (in module segtraq.datasets)</a>
 </li>
-      <li><a href="modules/utils.html#segtraq.cellpose">cellpose() (in module segtraq)</a>
+      <li><a href="modules/generated/segtraq.cellpose.html#segtraq.cellpose">cellpose() (in module segtraq)</a>
 </li>
-      <li><a href="modules/plotting.html#segtraq.pl.plotting.celltype_proportions">celltype_proportions() (in module segtraq.pl.plotting)</a>
+      <li><a href="modules/generated/segtraq.pl.celltype_proportions.html#segtraq.pl.celltype_proportions">celltype_proportions() (in module segtraq.pl)</a>
 </li>
-      <li><a href="modules/clustering_stability.html#segtraq.cs.clustering_stability.connectedness">connectedness() (in module segtraq.cs.clustering_stability)</a>
+      <li><a href="modules/generated/segtraq.cs.connectedness.html#segtraq.cs.connectedness">connectedness() (in module segtraq.cs)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/plotting.html#segtraq.pl.plotting.contamination_matrix">contamination_matrix() (in module segtraq.pl.plotting)</a>
+      <li><a href="modules/generated/segtraq.pl.contamination_matrix.html#segtraq.pl.contamination_matrix">contamination_matrix() (in module segtraq.pl)</a>
 </li>
-      <li><a href="modules/supervised.html#segtraq.sp.supervised.contamination_strength">contamination_strength() (in module segtraq.sp.supervised)</a>
+      <li><a href="modules/generated/segtraq.sp.contamination_strength.html#segtraq.sp.contamination_strength">contamination_strength() (in module segtraq.sp)</a>
 </li>
-      <li><a href="modules/datasets.html#segtraq.datasets.cosmx_lung_fov">cosmx_lung_fov() (in module segtraq.datasets)</a>
+      <li><a href="modules/generated/segtraq.datasets.cosmx_lung_fov.html#segtraq.datasets.cosmx_lung_fov">cosmx_lung_fov() (in module segtraq.datasets)</a>
 </li>
-      <li><a href="modules/datasets.html#segtraq.datasets.cosmx_lung_tma">cosmx_lung_tma() (in module segtraq.datasets)</a>
+      <li><a href="modules/generated/segtraq.datasets.cosmx_lung_tma.html#segtraq.datasets.cosmx_lung_tma">cosmx_lung_tma() (in module segtraq.datasets)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -357,11 +430,11 @@ document.write(`
 <h2 id="D">D</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/point_statistics.html#segtraq.ps.point_statistics.distance_to_centroid">distance_to_centroid() (in module segtraq.ps.point_statistics)</a>
+      <li><a href="modules/generated/segtraq.ps.distance_to_centroid.html#segtraq.ps.distance_to_centroid">distance_to_centroid() (in module segtraq.ps)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/point_statistics.html#segtraq.ps.point_statistics.distance_to_membrane">distance_to_membrane() (in module segtraq.ps.point_statistics)</a>
+      <li><a href="modules/generated/segtraq.ps.distance_to_membrane.html#segtraq.ps.distance_to_membrane">distance_to_membrane() (in module segtraq.ps)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -369,11 +442,11 @@ document.write(`
 <h2 id="F">F</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/plotting.html#segtraq.pl.plotting.feature_distribution_across_space">feature_distribution_across_space() (in module segtraq.pl.plotting)</a>
+      <li><a href="modules/generated/segtraq.pl.feature_distribution_across_space.html#segtraq.pl.feature_distribution_across_space">feature_distribution_across_space() (in module segtraq.pl)</a>
 </li>
-      <li><a href="modules/datasets.html#segtraq.datasets.fetch">fetch() (in module segtraq.datasets)</a>
+      <li><a href="modules/generated/segtraq.datasets.fetch.html#segtraq.datasets.fetch">fetch() (in module segtraq.datasets)</a>
 </li>
-      <li><a href="modules/utils.html#segtraq.filter_cells">filter_cells() (in module segtraq)</a>
+      <li><a href="modules/generated/segtraq.filter_cells.html#segtraq.filter_cells">filter_cells() (in module segtraq)</a>
 
       <ul>
         <li><a href="modules/segtraq_class.html#segtraq.SegTraQ.filter_cells">(segtraq.SegTraQ method)</a>
@@ -383,7 +456,7 @@ document.write(`
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="modules/segtraq_class.html#segtraq.SegTraQ.filter_control_and_low_quality_transcripts">filter_control_and_low_quality_transcripts() (segtraq.SegTraQ method)</a>
 </li>
-      <li><a href="modules/volume.html#segtraq.vl.volume.fraction_heterotypic_overlap">fraction_heterotypic_overlap() (in module segtraq.vl.volume)</a>
+      <li><a href="modules/generated/segtraq.vl.fraction_heterotypic_overlap.html#segtraq.vl.fraction_heterotypic_overlap">fraction_heterotypic_overlap() (in module segtraq.vl)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -391,7 +464,7 @@ document.write(`
 <h2 id="G">G</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/baseline.html#segtraq.bl.baseline.genes_per_cell">genes_per_cell() (in module segtraq.bl.baseline)</a>
+      <li><a href="modules/generated/segtraq.bl.genes_per_cell.html#segtraq.bl.genes_per_cell">genes_per_cell() (in module segtraq.bl)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -399,48 +472,27 @@ document.write(`
 <h2 id="M">M</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/supervised.html#segtraq.sp.supervised.marker_balanced_accuracy">marker_balanced_accuracy() (in module segtraq.sp.supervised)</a>
+      <li><a href="modules/generated/segtraq.sp.marker_balanced_accuracy.html#segtraq.sp.marker_balanced_accuracy">marker_balanced_accuracy() (in module segtraq.sp)</a>
 </li>
-      <li><a href="modules/utils.html#segtraq.markers_from_reference">markers_from_reference() (in module segtraq)</a>
+      <li><a href="modules/generated/segtraq.markers_from_reference.html#segtraq.markers_from_reference">markers_from_reference() (in module segtraq)</a>
 
       <ul>
         <li><a href="modules/segtraq_class.html#segtraq.SegTraQ.markers_from_reference">(segtraq.SegTraQ method)</a>
 </li>
       </ul></li>
-      <li><a href="modules/region_similarity.html#segtraq.rs.region_similarity.match_nuclei_to_cells">match_nuclei_to_cells() (in module segtraq.rs.region_similarity)</a>
+      <li><a href="modules/generated/segtraq.rs.match_nuclei_to_cells.html#segtraq.rs.match_nuclei_to_cells">match_nuclei_to_cells() (in module segtraq.rs)</a>
 </li>
-      <li><a href="modules/baseline.html#segtraq.bl.baseline.mean_transcripts_per_gene_per_cell">mean_transcripts_per_gene_per_cell() (in module segtraq.bl.baseline)</a>
-</li>
-      <li><a href="modules/point_statistics.html#segtraq.ps.point_statistics.membrane_distance_skewness">membrane_distance_skewness() (in module segtraq.ps.point_statistics)</a>
-</li>
-      <li><a href="modules/plotting.html#segtraq.pl.plotting.metric_by_depth">metric_by_depth() (in module segtraq.pl.plotting)</a>
-</li>
-      <li>
-    module
-
-      <ul>
-        <li><a href="modules/baseline.html#module-segtraq.bl.baseline">segtraq.bl.baseline</a>
-</li>
-        <li><a href="modules/clustering_stability.html#module-segtraq.cs.clustering_stability">segtraq.cs.clustering_stability</a>
-</li>
-        <li><a href="modules/datasets.html#module-segtraq.datasets">segtraq.datasets</a>
-</li>
-        <li><a href="modules/plotting.html#module-segtraq.pl.plotting">segtraq.pl.plotting</a>
-</li>
-        <li><a href="modules/point_statistics.html#module-segtraq.ps.point_statistics">segtraq.ps.point_statistics</a>
-</li>
-        <li><a href="modules/region_similarity.html#module-segtraq.rs.region_similarity">segtraq.rs.region_similarity</a>
-</li>
-        <li><a href="modules/supervised.html#module-segtraq.sp.supervised">segtraq.sp.supervised</a>
-</li>
-        <li><a href="modules/volume.html#module-segtraq.vl.volume">segtraq.vl.volume</a>
-</li>
-      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/baseline.html#segtraq.bl.baseline.morphological_features">morphological_features() (in module segtraq.bl.baseline)</a>
+      <li><a href="modules/generated/segtraq.bl.mean_transcripts_per_gene_per_cell.html#segtraq.bl.mean_transcripts_per_gene_per_cell">mean_transcripts_per_gene_per_cell() (in module segtraq.bl)</a>
 </li>
-      <li><a href="modules/supervised.html#segtraq.sp.supervised.mutually_exclusive_coexpression_rate">mutually_exclusive_coexpression_rate() (in module segtraq.sp.supervised)</a>
+      <li><a href="modules/generated/segtraq.ps.membrane_distance_skewness.html#segtraq.ps.membrane_distance_skewness">membrane_distance_skewness() (in module segtraq.ps)</a>
+</li>
+      <li><a href="modules/generated/segtraq.pl.metric_by_depth.html#segtraq.pl.metric_by_depth">metric_by_depth() (in module segtraq.pl)</a>
+</li>
+      <li><a href="modules/generated/segtraq.bl.morphological_features.html#segtraq.bl.morphological_features">morphological_features() (in module segtraq.bl)</a>
+</li>
+      <li><a href="modules/generated/segtraq.sp.mutually_exclusive_coexpression_rate.html#segtraq.sp.mutually_exclusive_coexpression_rate">mutually_exclusive_coexpression_rate() (in module segtraq.sp)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -448,13 +500,13 @@ document.write(`
 <h2 id="N">N</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/baseline.html#segtraq.bl.baseline.num_cells">num_cells() (in module segtraq.bl.baseline)</a>
+      <li><a href="modules/generated/segtraq.bl.num_cells.html#segtraq.bl.num_cells">num_cells() (in module segtraq.bl)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/baseline.html#segtraq.bl.baseline.num_genes">num_genes() (in module segtraq.bl.baseline)</a>
+      <li><a href="modules/generated/segtraq.bl.num_genes.html#segtraq.bl.num_genes">num_genes() (in module segtraq.bl)</a>
 </li>
-      <li><a href="modules/baseline.html#segtraq.bl.baseline.num_transcripts">num_transcripts() (in module segtraq.bl.baseline)</a>
+      <li><a href="modules/generated/segtraq.bl.num_transcripts.html#segtraq.bl.num_transcripts">num_transcripts() (in module segtraq.bl)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -462,17 +514,17 @@ document.write(`
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/baseline.html#segtraq.bl.baseline.perc_unassigned_transcripts">perc_unassigned_transcripts() (in module segtraq.bl.baseline)</a>
+      <li><a href="modules/generated/segtraq.bl.perc_unassigned_transcripts.html#segtraq.bl.perc_unassigned_transcripts">perc_unassigned_transcripts() (in module segtraq.bl)</a>
 </li>
-      <li><a href="modules/baseline.html#segtraq.bl.baseline.perc_unassigned_transcripts_per_gene">perc_unassigned_transcripts_per_gene() (in module segtraq.bl.baseline)</a>
+      <li><a href="modules/generated/segtraq.bl.perc_unassigned_transcripts_per_gene.html#segtraq.bl.perc_unassigned_transcripts_per_gene">perc_unassigned_transcripts_per_gene() (in module segtraq.bl)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/point_statistics.html#segtraq.ps.point_statistics.percentage_transcripts_in_compartments">percentage_transcripts_in_compartments() (in module segtraq.ps.point_statistics)</a>
+      <li><a href="modules/generated/segtraq.ps.percentage_transcripts_in_compartments.html#segtraq.ps.percentage_transcripts_in_compartments">percentage_transcripts_in_compartments() (in module segtraq.ps)</a>
 </li>
-      <li><a href="modules/datasets.html#segtraq.datasets.proseg_breast">proseg_breast() (in module segtraq.datasets)</a>
+      <li><a href="modules/generated/segtraq.datasets.proseg_breast.html#segtraq.datasets.proseg_breast">proseg_breast() (in module segtraq.datasets)</a>
 </li>
-      <li><a href="modules/datasets.html#segtraq.datasets.proseg_breast_cell_layers">proseg_breast_cell_layers() (in module segtraq.datasets)</a>
+      <li><a href="modules/generated/segtraq.datasets.proseg_breast_cell_layers.html#segtraq.datasets.proseg_breast_cell_layers">proseg_breast_cell_layers() (in module segtraq.datasets)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -480,9 +532,9 @@ document.write(`
 <h2 id="R">R</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/supervised.html#segtraq.sp.supervised.rctd_contamination">rctd_contamination() (in module segtraq.sp.supervised)</a>
+      <li><a href="modules/generated/segtraq.sp.rctd_contamination.html#segtraq.sp.rctd_contamination">rctd_contamination() (in module segtraq.sp)</a>
 </li>
-      <li><a href="modules/datasets.html#segtraq.datasets.reference">reference() (in module segtraq.datasets)</a>
+      <li><a href="modules/generated/segtraq.datasets.reference.html#segtraq.datasets.reference">reference() (in module segtraq.datasets)</a>
 </li>
       <li><a href="modules/segtraq_class.html#segtraq.SegTraQ.run_all">run_all() (segtraq.SegTraQ method)</a>
 </li>
@@ -492,7 +544,7 @@ document.write(`
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/utils.html#segtraq.run_label_transfer">run_label_transfer() (in module segtraq)</a>
+      <li><a href="modules/generated/segtraq.run_label_transfer.html#segtraq.run_label_transfer">run_label_transfer() (in module segtraq)</a>
 
       <ul>
         <li><a href="modules/segtraq_class.html#segtraq.SegTraQ.run_label_transfer">(segtraq.SegTraQ method)</a>
@@ -512,75 +564,19 @@ document.write(`
 <h2 id="S">S</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/plotting.html#segtraq.pl.plotting.sample_anomaly_scores">sample_anomaly_scores() (in module segtraq.pl.plotting)</a>
+      <li><a href="modules/generated/segtraq.pl.sample_anomaly_scores.html#segtraq.pl.sample_anomaly_scores">sample_anomaly_scores() (in module segtraq.pl)</a>
 </li>
       <li><a href="modules/segtraq_class.html#segtraq.SegTraQ">SegTraQ (class in segtraq)</a>
 </li>
-      <li>
-    segtraq.bl.baseline
-
-      <ul>
-        <li><a href="modules/baseline.html#module-segtraq.bl.baseline">module</a>
+      <li><a href="modules/generated/segtraq.cs.silhouette_score.html#segtraq.cs.silhouette_score">silhouette_score() (in module segtraq.cs)</a>
 </li>
-      </ul></li>
-      <li>
-    segtraq.cs.clustering_stability
-
-      <ul>
-        <li><a href="modules/clustering_stability.html#module-segtraq.cs.clustering_stability">module</a>
-</li>
-      </ul></li>
-      <li>
-    segtraq.datasets
-
-      <ul>
-        <li><a href="modules/datasets.html#module-segtraq.datasets">module</a>
-</li>
-      </ul></li>
-      <li>
-    segtraq.pl.plotting
-
-      <ul>
-        <li><a href="modules/plotting.html#module-segtraq.pl.plotting">module</a>
-</li>
-      </ul></li>
-      <li>
-    segtraq.ps.point_statistics
-
-      <ul>
-        <li><a href="modules/point_statistics.html#module-segtraq.ps.point_statistics">module</a>
-</li>
-      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li>
-    segtraq.rs.region_similarity
-
-      <ul>
-        <li><a href="modules/region_similarity.html#module-segtraq.rs.region_similarity">module</a>
+      <li><a href="modules/generated/segtraq.rs.similarity_nucleus_cell.html#segtraq.rs.similarity_nucleus_cell">similarity_nucleus_cell() (in module segtraq.rs)</a>
 </li>
-      </ul></li>
-      <li>
-    segtraq.sp.supervised
-
-      <ul>
-        <li><a href="modules/supervised.html#module-segtraq.sp.supervised">module</a>
+      <li><a href="modules/generated/segtraq.rs.similarity_nucleus_cytoplasm.html#segtraq.rs.similarity_nucleus_cytoplasm">similarity_nucleus_cytoplasm() (in module segtraq.rs)</a>
 </li>
-      </ul></li>
-      <li>
-    segtraq.vl.volume
-
-      <ul>
-        <li><a href="modules/volume.html#module-segtraq.vl.volume">module</a>
-</li>
-      </ul></li>
-      <li><a href="modules/clustering_stability.html#segtraq.cs.clustering_stability.silhouette_score">silhouette_score() (in module segtraq.cs.clustering_stability)</a>
-</li>
-      <li><a href="modules/region_similarity.html#segtraq.rs.region_similarity.similarity_nucleus_cell">similarity_nucleus_cell() (in module segtraq.rs.region_similarity)</a>
-</li>
-      <li><a href="modules/region_similarity.html#segtraq.rs.region_similarity.similarity_nucleus_cytoplasm">similarity_nucleus_cytoplasm() (in module segtraq.rs.region_similarity)</a>
-</li>
-      <li><a href="modules/volume.html#segtraq.vl.volume.similarity_top_bottom">similarity_top_bottom() (in module segtraq.vl.volume)</a>
+      <li><a href="modules/generated/segtraq.vl.similarity_top_bottom.html#segtraq.vl.similarity_top_bottom">similarity_top_bottom() (in module segtraq.vl)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -588,13 +584,13 @@ document.write(`
 <h2 id="T">T</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/baseline.html#segtraq.bl.baseline.transcript_density">transcript_density() (in module segtraq.bl.baseline)</a>
+      <li><a href="modules/generated/segtraq.bl.transcript_density.html#segtraq.bl.transcript_density">transcript_density() (in module segtraq.bl)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/plotting.html#segtraq.pl.plotting.transcript_distribution_across_space">transcript_distribution_across_space() (in module segtraq.pl.plotting)</a>
+      <li><a href="modules/generated/segtraq.pl.transcript_distribution_across_space.html#segtraq.pl.transcript_distribution_across_space">transcript_distribution_across_space() (in module segtraq.pl)</a>
 </li>
-      <li><a href="modules/baseline.html#segtraq.bl.baseline.transcripts_per_cell">transcripts_per_cell() (in module segtraq.bl.baseline)</a>
+      <li><a href="modules/generated/segtraq.bl.transcripts_per_cell.html#segtraq.bl.transcripts_per_cell">transcripts_per_cell() (in module segtraq.bl)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -602,7 +598,7 @@ document.write(`
 <h2 id="U">U</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/plotting.html#segtraq.pl.plotting.umap">umap() (in module segtraq.pl.plotting)</a>
+      <li><a href="modules/generated/segtraq.pl.umap.html#segtraq.pl.umap">umap() (in module segtraq.pl)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -610,13 +606,13 @@ document.write(`
 <h2 id="V">V</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/utils.html#segtraq.validate_spatialdata">validate_spatialdata() (in module segtraq)</a>
+      <li><a href="modules/generated/segtraq.validate_spatialdata.html#segtraq.validate_spatialdata">validate_spatialdata() (in module segtraq)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/volume.html#segtraq.vl.volume.vertical_signal_integrity_per_cell">vertical_signal_integrity_per_cell() (in module segtraq.vl.volume)</a>
+      <li><a href="modules/generated/segtraq.vl.vertical_signal_integrity_per_cell.html#segtraq.vl.vertical_signal_integrity_per_cell">vertical_signal_integrity_per_cell() (in module segtraq.vl)</a>
 </li>
-      <li><a href="modules/datasets.html#segtraq.datasets.visium_hd_ovarian">visium_hd_ovarian() (in module segtraq.datasets)</a>
+      <li><a href="modules/generated/segtraq.datasets.visium_hd_ovarian.html#segtraq.datasets.visium_hd_ovarian">visium_hd_ovarian() (in module segtraq.datasets)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -624,7 +620,7 @@ document.write(`
 <h2 id="X">X</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="modules/datasets.html#segtraq.datasets.xenium_breast">xenium_breast() (in module segtraq.datasets)</a>
+      <li><a href="modules/generated/segtraq.datasets.xenium_breast.html#segtraq.datasets.xenium_breast">xenium_breast() (in module segtraq.datasets)</a>
 </li>
   </ul></td>
 </tr></table>

@@ -1,0 +1,129 @@
+/* SegTraQ colors, taken from the logo (indigo text, green check mark) */
+html[data-theme="light"] {
+    --segtraq-accent: #383c9c;
+    --segtraq-accent-bg: #eef0fa;
+    --segtraq-green: #12a67d;
+    --pst-color-primary: var(--segtraq-accent);
+    --pst-color-primary-bg: var(--segtraq-accent-bg);
+    --pst-color-secondary: #0d8a67;
+    --pst-color-link: var(--segtraq-accent);
+    --pst-color-link-hover: #0d8a67;
+}
+
+html[data-theme="dark"] {
+    --segtraq-accent: #a9adf5;
+    --segtraq-accent-bg: #23264a;
+    --segtraq-green: #3cc99f;
+    --pst-color-primary: var(--segtraq-accent);
+    --pst-color-primary-bg: var(--segtraq-accent-bg);
+    --pst-color-secondary: var(--segtraq-green);
+    --pst-color-link: var(--segtraq-accent);
+    --pst-color-link-hover: var(--segtraq-green);
+}
+
+/* Function and class signatures: tinted box with a green bar on the left */
+dl.py:not(.attribute) > dt.sig {
+    background-color: var(--segtraq-accent-bg);
+    border-left: 4px solid var(--segtraq-green);
+    border-radius: 4px;
+    padding: 0.5rem 0.8rem;
+    margin-bottom: 0.6rem;
+}
+
+/* Methods inside a class page: lighter box */
+dl.py dl.py:not(.attribute) > dt.sig {
+    background-color: transparent;
+    border: 1px solid var(--pst-color-border);
+    border-left: 3px solid var(--segtraq-accent);
+}
+
+dt.sig .sig-name {
+    color: var(--segtraq-accent);
+    font-weight: 600;
+}
+
+/* "[source]" link on the right of the signature */
+dt.sig > a.reference.external {
+    float: right;
+    font-family: var(--pst-font-family-base);
+    font-size: 0.85em;
+}
+
+/* Overview tables of the API pages */
+table.autosummary td:first-child {
+    white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Tutorials (nbsphinx): no "[1]:" prompts, full-width code cells, quieter outputs
+   --------------------------------------------------------------------------------------------- */
+div.nbinput.container div.prompt,
+div.nboutput.container div.prompt {
+    display: none;
+}
+
+div.nbinput.container,
+div.nboutput.container {
+    display: block;
+}
+
+/* code cells */
+div.nbinput.container div.input_area {
+    border: 1px solid var(--pst-color-border);
+    border-left: 3px solid var(--segtraq-accent);
+    border-radius: 6px;
+    background-color: var(--pst-color-surface);
+    margin: 1rem 0 0.25rem 0;
+}
+
+div.nbinput.container div.input_area div.highlight,
+div.nbinput.container div.input_area pre {
+    background-color: transparent;
+    border: none;
+    margin: 0;
+}
+
+div.nbinput.container div.input_area pre {
+    padding: 0.7rem 1rem;
+    font-size: 0.85em;
+    line-height: 1.5;
+}
+
+/* outputs: aligned with the code, smaller font, horizontal scrolling instead of cut-off text */
+div.nboutput.container div.output_area {
+    margin: 0 0 1rem 0;
+    padding: 0.3rem 0 0.3rem 1rem;
+    overflow-x: auto;
+}
+
+div.nboutput.container div.output_area pre {
+    font-size: 0.8em;
+    line-height: 1.45;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+div.nboutput.container div.output_area img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* stderr (warnings, progress messages): muted */
+div.nboutput.container div.output_area.stderr {
+    background-color: transparent;
+    color: var(--pst-color-text-muted);
+}
+
+/* DataFrame tables */
+div.rendered_html table {
+    font-size: 0.8em;
+    border-collapse: collapse;
+}
+div.rendered_html table th,
+div.rendered_html table td {
+    padding: 0.2rem 0.6rem;
+}
+div.rendered_html table tbody tr:nth-child(odd) {
+    background-color: var(--pst-color-surface);
+}
