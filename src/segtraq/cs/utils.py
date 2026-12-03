@@ -60,8 +60,8 @@ def _get_pca_and_neighbors(
         If `None`, use HVGs automatically when the panel contains more than
         8,000 genes. If `True`, always use HVGs. If False, use all genes
         remaining after `exclude_gene_prefixes` filtering.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
-        Gene prefixes excluded from PCA feature selection. By default (``("MT-", "RPL", "RPS")``),
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=('MT-', 'RPL', 'RPS')
+        Gene prefixes excluded from PCA feature selection. By default (``('MT-', 'RPL', 'RPS')``),
         mitochondrial and ribosomal genes are excluded. This filtering is
         applied independently of HVG selection. Set to None to use all genes.
 
@@ -210,7 +210,7 @@ def run_leiden_clustering_on_adata(
     leiden_kwargs : dict or None, default=None
         Additional keyword arguments to pass to `scanpy.tl.leiden()`.
         By default, `n_iterations=2` is used. This can be overridden via
-        `leiden_kwargs`. For example, `flavor="igraph"` can be used to specify
+        `leiden_kwargs`. For example, `flavor='igraph'` can be used to specify
         the Leiden implementation.
 
     Returns

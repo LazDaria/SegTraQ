@@ -42,13 +42,13 @@ def celltype_proportions(
         Column of `obs` with the cell types.
     ct_palette : dict of str to str or None, default=None
         Colors of the cell types. If None, a default palette is used.
-    title : str, default="Cell-type proportions"
+    title : str, default='Cell-type proportions'
         Title of the plot.
-    table_key : str, default="table"
+    table_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
     include_zeros : bool, default=True
         Whether to include cell types without cells.
-    missing_label : str, default="None"
+    missing_label : str, default='None'
         Label of cells without a cell type.
     save : str or None, default=None
         Path of the file to save the figure to. If None, the figure is shown.
@@ -137,9 +137,9 @@ def umap(
     palette : dict of str to str or None, default=None
         Colors of the categories. If None, the `tab20` colormap is used. Categories that are not
         in `palette` are shown in gray.
-    table_key : str, default="table"
+    table_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    umap_key : str, default="X_umap"
+    umap_key : str, default='X_umap'
         Key of the UMAP coordinates in `.obsm`.
     point_size : float, default=6.0
         Size of the points.
@@ -149,7 +149,7 @@ def umap(
         Number of panels per row.
     legend : bool, default=False
         Whether to show a legend (categorical columns) or a colorbar (numeric columns).
-    cmap : str, default="viridis"
+    cmap : str, default='viridis'
         Colormap for numeric columns.
     save : str or None, default=None
         Path of the file to save the figure to. If None, the figure is shown.
@@ -289,15 +289,15 @@ def boxplot_combined(
         Column of `obs` with the values to plot.
     method_palette : dict of str to str or None, default=None
         Colors of the segmentation methods. If None, a default palette is used.
-    table_key : str, default="table"
+    table_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
     x_order : list of str or None, default=None
         Order of the cell types on the x-axis. If None, they are sorted alphabetically.
     title : str or None, default=None
-        Title of the plot. If None, `"<value_key> by Cell Type"` is used.
+        Title of the plot. If None, `'<value_key> by Cell Type'` is used.
     dropna : bool, default=True
         Whether to drop cells without a value.
-    missing_label : str, default="None"
+    missing_label : str, default='None'
         Label of cells without a cell type.
     save : str or None, default=None
         Path of the file to save the figure to. If None, the figure is shown.
@@ -382,13 +382,13 @@ def boxplot(
         Colors of the segmentation methods. If None, a default palette is used.
     x_order : list of str or None, default=None
         Order of the cell types on the x-axis. If None, they are sorted alphabetically.
-    table_key : str, default="table"
+    table_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
     title : str or None, default=None
         Title of the figure. If None, no title is set.
     dropna : bool, default=True
         Whether to drop cells without a value.
-    missing_label : str, default="None"
+    missing_label : str, default='None'
         Label of cells without a cell type.
     save : str or None, default=None
         Path of the file to save the figure to. If None, the figure is shown.
@@ -497,14 +497,14 @@ def contamination_matrix(
     ----------
     segtraq_obj : SegTraQ or SpatialData
         SegTraQ object (or SpatialData object) on which `contamination_strength` was run.
-    table_key : str, default="table"
+    table_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
     min_evaluable_cells : int, default=10
         Pairs with fewer evaluable target cells are not shown.
     sizes : tuple of float, default=(5, 150)
         Bubble area (in points^2) for the smallest and the largest number of evaluable cells, with
         linear scaling in between.
-    cmap : str, default="viridis"
+    cmap : str, default='viridis'
         Colormap of the contamination strength.
     vmax : float or None, default=None
         Upper limit of the color scale. If None, the largest shown value is used.
@@ -641,9 +641,9 @@ def metric_by_depth(
         Number of depth bins (quantiles of the pooled cells).
     min_cells : int, default=30
         Bins in which a method has fewer cells with a value are not shown.
-    depth_key : str, default="transcript_count"
+    depth_key : str, default='transcript_count'
         Column of `obs` with the number of transcripts per cell.
-    table_key : str, default="table"
+    table_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
     save : str or None, default=None
         Path of the file to save the figure to. If None, the figure is shown.
@@ -761,7 +761,7 @@ def sample_anomaly_scores(
         deviations in both directions.
     z_lim : float, default=2.5
         The color scale of the heatmap is clipped at +-`z_lim`.
-    sample_label : str, default="Sample"
+    sample_label : str, default='Sample'
         Label of the x-axis.
     save : str or None, default=None
         Path of the file to save the figure to. If None, the figure is shown.
@@ -822,11 +822,11 @@ def transcript_distribution_across_space(
     sdata : SpatialData
         SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
         cell x gene table (`tables`).
-    axes : str, list of str or tuple of str, default=("x", "y")
+    axes : str, list of str or tuple of str, default=('x', 'y')
         Columns of `sdata.points[points_key]` to use as spatial axes.
     filter_size : int, default=21
         Width of the moving average in bins. Must be odd.
-    points_key : str, default="transcripts"
+    points_key : str, default='transcripts'
         Key of the transcripts in `sdata.points`.
 
     Returns
@@ -905,11 +905,11 @@ def feature_distribution_across_space(
         cell x gene table (`tables`).
     features : str, list of str or tuple of str
         Columns of `obs` to plot.
-    axes : list of str or tuple of str, default=("centroid_x", "centroid_y")
+    axes : list of str or tuple of str, default=('centroid_x', 'centroid_y')
         Columns of `obs` to use as spatial axes.
     filter_size : int, default=21
         Width of the moving average in bins. Must be odd.
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
 
     Returns

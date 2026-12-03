@@ -170,7 +170,7 @@ def _get_center_and_border_shapes(
     ----------
     sdata : SpatialData
         SpatialData object with cell boundary polygons in `sdata.shapes[shapes_key]`.
-    shapes_key : str, default="cell_boundaries"
+    shapes_key : str, default='cell_boundaries'
         Key in `sdata.shapes` for cell boundary polygons.
     border_fraction_of_radius : float, default=0.2
         Fraction of the equivalent radius used to define the thickness of the
@@ -182,10 +182,10 @@ def _get_center_and_border_shapes(
     Returns
     -------
     center_gdf : GeoDataFrame
-        GeoDataFrame containing inner "center" polygons, indexed by cell ID.
+        GeoDataFrame containing inner 'center' polygons, indexed by cell ID.
 
     border_gdf : GeoDataFrame
-        GeoDataFrame containing outer "border" polygons (rings), indexed by cell ID.
+        GeoDataFrame containing outer 'border' polygons (rings), indexed by cell ID.
     """
     cells_gdf = sdata.shapes[shapes_key].copy()
     id_key = cells_gdf.index.name
@@ -350,24 +350,24 @@ def _join_points_regions(
     sdata : SpatialData
         SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
         cell x gene table (`tables`).
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
     region_key : str
-        Key in `sdata.shapes` specifying which regions to use (e.g., `"nucleus_boundaries"`,
-        `"cell_centers"`, `"cell_borders"`). Must contain a `geometry` column with polygons.
-    points_key : str, default="transcripts"
+        Key in `sdata.shapes` specifying which regions to use (e.g., `'nucleus_boundaries'`,
+        `'cell_centers'`, `'cell_borders'`). Must contain a `geometry` column with polygons.
+    points_key : str, default='transcripts'
         Key of the transcripts in `sdata.points`.
-    points_cell_id_key : str, default="cell_id"
+    points_cell_id_key : str, default='cell_id'
         Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
         assigned to.
-    points_background_id : str, int or None, default="UNASSIGNED"
+    points_background_id : str, int or None, default='UNASSIGNED'
         Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
         cell ID are unassigned.
-    points_gene_key : str, default="feature_name"
+    points_gene_key : str, default='feature_name'
         Column in `sdata.points[points_key]` with the gene name of each transcript.
-    points_x_key : str, default="x"
+    points_x_key : str, default='x'
         Column in `sdata.points[points_key]` with the x coordinate of each transcript.
-    points_y_key : str, default="y"
+    points_y_key : str, default='y'
         Column in `sdata.points[points_key]` with the y coordinate of each transcript.
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
@@ -378,13 +378,13 @@ def _join_points_regions(
         Column in `sdata.tables[tables_key].obs` with cell-type labels.
     cell_type_query : str, list[str] or None, default=None
         If provided, compute the metric only for cells whose `cell_type_key` matches these label(s).
-    predicate : str, default="intersects"
+    predicate : str, default='intersects'
         Spatial predicate passed to `geopandas.sjoin`.
-        Common options: "intersects" (default), "within", "contains".
-        For points-in-polygons, "within" is often appropriate; "intersects" includes boundary hits.
+        Common options: 'intersects' (default), 'within', 'contains'.
+        For points-in-polygons, 'within' is often appropriate; 'intersects' includes boundary hits.
     require_points_region_ID_match : bool, default=True
         If not None, keep only points where the joined region id equals the values in this
-        points column. Typical use: require_region_id_equals="cell_id" when `region_key`
+        points column. Typical use: require_region_id_equals='cell_id' when `region_key`
         contains per-cell regions indexed by cell id (centers/borders).
         Set to None for nuclei (region ids are nucleus ids, not cell ids).
     random_state : int, default=42
@@ -393,8 +393,8 @@ def _join_points_regions(
     Returns
     -------
     pts_joined : geopandas.GeoDataFrame
-        Points with assigned region ids in column "region_id" (and geometry).
-        Points that do not intersect any region have NA in "region_id" (because join is left).
+        Points with assigned region ids in column 'region_id' (and geometry).
+        Points that do not intersect any region have NA in 'region_id' (because join is left).
     counts : pd.DataFrame
         Region x gene count matrix (rows = all regions from shapes index, columns = all genes).
     """
@@ -623,8 +623,8 @@ def _permutation_p_value(null: np.ndarray, observed: float, *, tail: str) -> flo
         Finite null statistics.
     observed : float
         Observed statistic.
-    tail : {"lower", "upper"}
-        "lower" counts null values <= observed, "upper" counts null values >= observed.
+    tail : {'lower', 'upper'}
+        'lower' counts null values <= observed, 'upper' counts null values >= observed.
     """
     null = np.asarray(null, dtype=float)
     if tail == "lower":
@@ -938,11 +938,11 @@ def _find_neighbors_by_distance(
     sdata : SpatialData
         SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
         cell x gene table (`tables`).
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `sdata.tables[tables_key].obs` with the cell IDs.
-    shapes_key : str, default="cell_boundaries"
+    shapes_key : str, default='cell_boundaries'
         Key of the cell boundaries in `sdata.shapes`.
     radius_factor : float, default=1.0
         Distance threshold expressed as a multiple of the median equivalent

@@ -129,6 +129,7 @@ def _resolve_obs_index_ambiguity(
     Ensure tables_cell_id_key exists as a plain column in adata.obs.
 
     Three cases:
+
     - Cell ID is only a column → no action needed.
     - Cell ID is only the index name → add it as a column from the index values.
     - Cell ID is both index name and column → verify they are identical and have
@@ -192,7 +193,7 @@ def _assign_celltype_by_pearson(
         Query dataset after normalization and log1p transformation.
     ref_mean_df : pd.DataFrame
         Reference mean expression profiles with cell types as rows and genes as columns.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `adata.obs` containing unique cell identifiers.
     genes_to_use : set of str or None, default=None
         Optional subset of genes to use for Pearson correlation.
@@ -200,8 +201,8 @@ def _assign_celltype_by_pearson(
     Returns
     -------
     pd.DataFrame
-        DataFrame with columns `tables_cell_id_key`, `"transferred_cell_type"`,
-        and `"pearson_score"`.
+        DataFrame with columns `tables_cell_id_key`, `'transferred_cell_type'`,
+        and `'pearson_score'`.
     """
     if tables_cell_id_key not in adata.obs.columns:
         raise KeyError(f"'{tables_cell_id_key}' not found in `adata.obs`.")
@@ -249,7 +250,7 @@ def _get_count_matrix(adata, layer: str | None = None, layer_arg: str = "raw_lay
         AnnData object containing count data.
     layer : str or None, default=None
         Layer containing raw counts. If `None`, counts are expected in `adata.X`.
-    layer_arg : str, default="raw_layer"
+    layer_arg : str, default='raw_layer'
         Name of the parameter used to specify the layer (for error messages).
 
     Returns
@@ -527,21 +528,21 @@ def run_label_transfer(
         `sdata.tables[tables_key].X`.
     ref_raw_counts_layer : str or None, default=None
         Layer of `adata_ref` with the raw counts. If None, `adata_ref.X` is used.
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     query_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names that match the reference genes.
         If None, `tables_gene_key` is used.
-    points_key : str, default="transcripts"
+    points_key : str, default='transcripts'
         Key of the transcripts in `sdata.points`.
-    points_cell_id_key : str, default="cell_id"
+    points_cell_id_key : str, default='cell_id'
         Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
         assigned to.
-    points_gene_key : str, default="feature_name"
+    points_gene_key : str, default='feature_name'
         Column in `sdata.points[points_key]` with the gene name of each transcript.
     tx_min : float, default=10.0
         Minimum number of detected transcripts required for a cell to be retained.
@@ -551,7 +552,7 @@ def run_label_transfer(
         Minimum number of detected genes required for a cell to be retained.
     gn_max : float, default=np.inf
         Maximum number of detected genes allowed for a cell to be retained.
-    cell_type_key : str, default="transferred_cell_type"
+    cell_type_key : str, default='transferred_cell_type'
         Column of `sdata.tables[tables_key].obs` in which the transferred cell types are stored.
     ref_gene_key : str or None, default=None
         Column in `adata_ref.var` with the gene names. If None, `adata_ref.var_names` are used.
@@ -559,8 +560,8 @@ def run_label_transfer(
         If `None`, restrict label transfer to 2,000 highly variable genes when
         more than 8,000 genes are shared between query and reference. If
         `True`, always use HVGs. If `False`, always use all shared genes.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
-        Gene prefixes excluded from label transfer. By default (``("MT-", "RPL", "RPS")``), mitochondrial
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=('MT-', 'RPL', 'RPS')
+        Gene prefixes excluded from label transfer. By default (``('MT-', 'RPL', 'RPS')``), mitochondrial
         and ribosomal genes are excluded. This filtering is applied independently
         of HVG selection. Set to None to use all shared genes.
     inplace : bool, default=True
@@ -1030,8 +1031,8 @@ def markers_from_reference(
     """
     Derive positive and negative marker genes for each cell type from a reference.
 
-    The cell types are compared pairwise, by AUC (`mode="auc"`) or differential expression
-    (`mode="de"`).
+    The cell types are compared pairwise, by AUC (`mode='auc'`) or differential expression
+    (`mode='de'`).
 
     - Positive markers of a cell type c are up in c in at least `vote_fraction_pos` of its
       comparisons and detected in at least `min_pos_frac` of the cells of c.
@@ -1050,7 +1051,7 @@ def markers_from_reference(
         Reference single-cell dataset (cells x genes).
     ref_cell_type : str
         Column in `adata_ref.obs` with the reference cell types.
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
@@ -1061,22 +1062,21 @@ def markers_from_reference(
         Column in `adata_ref.var` with the gene names. If None, `adata_ref.var_names` are used.
     ref_raw_counts_layer : str or None, default=None
         Layer of `adata_ref` with the raw counts. If None, `adata_ref.X` is used.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
-            Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=('MT-', 'RPL', 'RPS')
+            Gene prefixes excluded. By default (``('MT-', 'RPL', 'RPS')``), mitochondrial
             and ribosomal genes are excluded.
-    mode : {"auc", "de"}, default="de"
-        - "auc": compute markers using pairwise AUC/pAUC.
-        - "de" : compute markers using pairwise DE.
+    mode : {'auc', 'de'}, default='de'
+        Compare the cell types pairwise by AUC/pAUC (`'auc'`) or by differential expression (`'de'`).
     max_fpr : float or None, default=None
         (AUC mode only)
         If None, compute full AUC. If in (0, 1], compute standardized pAUC over
         [0, max_fpr] using sklearn's `roc_auc_score(max_fpr=max_fpr)`.
     auc_pos_thresh : float, default=0.9
         (AUC mode only)
-        Minimum AUC/pAUC for a gene to be considered "up in c_i vs c_j".
-    method : str, default="wilcoxon"
+        Minimum AUC/pAUC for a gene to be considered 'up in c_i vs c_j'.
+    method : str, default='wilcoxon'
         (DE mode only)
-        DE method passed to `sc.tl.rank_genes_groups` ("wilcoxon", "t-test", ...).
+        DE method passed to `sc.tl.rank_genes_groups` ('wilcoxon', 't-test', ...).
     pval_adj_thresh : float, default=0.05
         (DE mode only)
         FDR (adjusted p-value) cutoff for positive markers.
@@ -1084,7 +1084,7 @@ def markers_from_reference(
         (DE mode only)
         Minimum log fold-change for *positive* markers (c > d).
     vote_fraction_pos : float, default=0.5
-        Fraction of valid pairwise contrasts in which a gene must be "up in c"
+        Fraction of valid pairwise contrasts in which a gene must be 'up in c'
         (AUC mode) / significantly up in c (DE mode) to be called a positive
         marker of c.
     min_pos_frac : float, default=0.1
@@ -1116,7 +1116,7 @@ def markers_from_reference(
     dict
         A dictionary mapping each cell type to its positive and negative
         markers using the gene identifiers specified by `tables_gene_key`:
-        {cell_type: {"positive": [genes], "negative": [genes]}}
+        {cell_type: {'positive': [genes], 'negative': [genes]}}
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs
@@ -1454,11 +1454,11 @@ def bins_to_transcripts(
         Coordinate system used when computing centroids from bin shapes.
     bins_points_key : str or None, default=None
         Key containing precomputed bin/spot centroid points.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column name identifying cells in `cells_tables_key`.
-    shapes_cell_id_key : str, default="cell_id"
+    shapes_cell_id_key : str, default='cell_id'
         Column or index name identifying cells in `cell_shapes_key`.
-    background_id : str or int, default="UNASSIGNED"
+    background_id : str or int, default='UNASSIGNED'
         ID assigned to bins not intersecting any cell.
     chunk_bins : int, default=50_000
         Maximum number of input bins per expansion partition.
@@ -1468,7 +1468,7 @@ def bins_to_transcripts(
     Returns
     -------
     SpatialData
-        SpatialData object with a `"transcripts"` points element.
+        SpatialData object with a `'transcripts'` points element.
     """
     if (bins_shapes_key is None) == (bins_points_key is None):
         raise ValueError("Provide exactly one of bins_shapes_key or bins_points_key.")
@@ -1704,19 +1704,19 @@ def validate_spatialdata(
     ----------
     sdata : SpatialData
         The SpatialData object to validate.
-    images_key : str or None, default="morphology_focus"
+    images_key : str or None, default='morphology_focus'
         Key in `sdata.images` of a nuclear or morphology image (e.g., DAPI). If None, no image is
         expected.
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `sdata.tables[tables_key].obs` with the cell IDs.
-    tables_area_key : str or None, default="cell_area"
+    tables_area_key : str or None, default='cell_area'
         Column in the cell table with cell area (2D).
         If `None`, area/volume-based metrics will be computed via `segtraq.bl.morphological_features`.
-    tables_centroid_x_key : str or None, default="x_centroid"
+    tables_centroid_x_key : str or None, default='x_centroid'
         Column in the cell table with the x-coordinate of the cell centroid.
-    tables_centroid_y_key : str or None, default="y_centroid"
+    tables_centroid_y_key : str or None, default='y_centroid'
         Column in the cell table with the y-coordinate of the cell centroid.
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
@@ -1724,34 +1724,34 @@ def validate_spatialdata(
         Layer containing count data. If `None`, `adata.X` is used if it looks
         like counts.
         If a layer is specified, it must exist and contain count-like values.
-    points_key : str, default="transcripts"
+    points_key : str, default='transcripts'
         Key of the transcripts in `sdata.points`.
-    points_cell_id_key : str, default="cell_id"
+    points_cell_id_key : str, default='cell_id'
         Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
         assigned to.
-    points_background_id : str, int or None, default="UNASSIGNED"
+    points_background_id : str, int or None, default='UNASSIGNED'
         Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
         cell ID are unassigned.
-    points_x_key : str, default="x"
+    points_x_key : str, default='x'
         Column in `sdata.points[points_key]` with the x coordinate of each transcript.
-    points_y_key : str, default="y"
+    points_y_key : str, default='y'
         Column in `sdata.points[points_key]` with the y coordinate of each transcript.
-    points_z_key : str or None, default="z"
+    points_z_key : str or None, default='z'
         Column in `sdata.points[points_key]` with the z coordinate of each transcript. If None,
         the data are treated as 2D.
-    points_gene_key : str, default="feature_name"
+    points_gene_key : str, default='feature_name'
         Column in `sdata.points[points_key]` with the gene name of each transcript.
-    shapes_key : str or list[str], default="cell_boundaries"
+    shapes_key : str or list[str], default='cell_boundaries'
         Key of the cell boundaries in `sdata.shapes`.
-    shapes_cell_id_key : str, default="cell_id"
+    shapes_cell_id_key : str, default='cell_id'
         Cell ID key for `sdata.shapes[shapes_key]`. Must match either the shapes index name
         or a column name (which will be set as the index if needed).
         If `None`, the index is assumed to contain cell IDs and
-        renamed to "segtraq_cell_id".
-    nucleus_shapes_key : str or None, default="nucleus_boundaries"
+        renamed to 'segtraq_cell_id'.
+    nucleus_shapes_key : str or None, default='nucleus_boundaries'
         Key in `sdata.shapes` for nucleus boundary polygons, if available.
         If None, nuclei can be segmented with `segtraq.cellpose`.
-    nucleus_shapes_cell_id_key : str, default="cell_id"
+    nucleus_shapes_cell_id_key : str, default='cell_id'
         Cell ID key for `sdata.shapes[nucleus_shapes_key]`. Must match either the shapes
         index name or a column name (which will be set as the index if needed).
 
@@ -2334,7 +2334,7 @@ def _labels_to_shapes(label_img: np.ndarray, simplify_tolerance: float | None = 
     Returns
     -------
     gpd.GeoDataFrame
-        GeoDataFrame with columns ["cell_id", "geometry"]. Each row corresponds to one labeled region.
+        GeoDataFrame with columns ['cell_id', 'geometry']. Each row corresponds to one labeled region.
     """
     if label_img.ndim != 2:
         raise ValueError("Input label_img must be 2D.")
@@ -2394,22 +2394,22 @@ def cellpose(
         SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
         cell x gene table (`tables`).
 
-    channel : str, default="DAPI"
+    channel : str, default='DAPI'
         The channel(s) to be used for segmentation.
 
-    images_key : str, default="morphology_focus"
+    images_key : str, default='morphology_focus'
         Key in `sdata.images` for a nuclear or morphology image (e.g., DAPI).
         Used for segmentation.
 
-    images_data_key : str, default="scale0/image"
+    images_data_key : str, default='scale0/image'
         Key for accessing data in `sdata.images` if they are stored as a DataTree.
         Consider using a higher scale (lower resolution) for segmentation to
         speed up computation and reduce memory usage during Cellpose.
 
-    shapes_key : str, default="cell_boundaries"
+    shapes_key : str, default='cell_boundaries'
         Key of the cell boundaries in `sdata.shapes`.
 
-    key_added : str, default="nucleus_boundaries"
+    key_added : str, default='nucleus_boundaries'
         The key under which the segmentation masks will be stored in the shapes attribute
         of the spatialdata object.
 
@@ -2552,21 +2552,21 @@ def _filter_control_and_low_quality_transcripts(
     control_prefixes : tuple, list or None, default=DEFAULT_CONTROL_PREFIXES
         Gene-name prefixes identifying control probes to remove. The default covers the control
         probes of Xenium, CosMx and MERSCOPE and the deprecated probes of Visium HD (``DEPRECATED_``).
-    points_key : str, default="transcripts"
+    points_key : str, default='transcripts'
         Key of the transcripts in `sdata.points`.
-    points_gene_key : str, default="feature_name"
+    points_gene_key : str, default='feature_name'
         Column in `sdata.points[points_key]` with the gene name of each transcript.
-    points_cell_id_key : str, default="cell_id"
+    points_cell_id_key : str, default='cell_id'
         Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
         assigned to.
-    points_qv_key : str, default="qv"
+    points_qv_key : str, default='qv'
         Column containing quality values for transcripts.
-    points_background_id : str, int or None, default="UNASSIGNED"
+    points_background_id : str, int or None, default='UNASSIGNED'
         Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
         cell ID are unassigned.
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
@@ -2789,8 +2789,8 @@ class _Parallel(Parallel):
     `joblib.Parallel` that restores the caller's warning filters once all jobs have finished.
 
     Before Python 3.14, `warnings.catch_warnings()` is not thread-safe: when libraries use it
-    inside worker threads (e.g. with the "threading" backend), the interleaved save/restore of the
-    global filter list can leak an "ignore" filter, silencing all subsequent warnings in the session.
+    inside worker threads (e.g. with the 'threading' backend), the interleaved save/restore of the
+    global filter list can leak an 'ignore' filter, silencing all subsequent warnings in the session.
     """
 
     def __call__(self, iterable):

@@ -98,7 +98,7 @@ plt.show()
 # %% [markdown]
 # Cells contain a few thousand transcripts, many more than in imaging-based data, because Visium HD
 # measures the whole transcriptome. Other modules work the same way as for imaging-based data,
-# for example `st.run_all(...)` with `segtraq.datasets.reference("ovarian")`; see the module
+# for example `st.run_all(...)` with `segtraq.datasets.reference('ovarian')`; see the module
 # tutorials. 
 
 

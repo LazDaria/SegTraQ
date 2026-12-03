@@ -84,7 +84,7 @@ adata_ref.obs["author_cell_type_level_1"].value_counts().head()
 # nucleus boundaries, are skipped with a message.
 #
 # The RCTD contamination metric has a longer runtime and therefore off by default. To compute it, pass
-# `supervised_kwargs={"run_rctd": True}`; see the [supervised module](supervised.ipynb). The
+# `supervised_kwargs={'run_rctd': True}`; see the [supervised module](supervised.ipynb). The
 # precomputed objects in part 2 include it.
 
 # %%
@@ -180,7 +180,7 @@ print("removed FOVs:", low_coverage)
 # `segtraq.pl.sample_anomaly_scores` compares each FOV with the median of all FOVs:
 #
 # - Each metric becomes a robust z-score. It is multiplied by the direction of the metric, so that
-#   positive values are always "better" than the median.
+#   positive values are always 'better' than the median.
 # - To avoid flagging positive outliers, we set all positive values to 0, so that only deviations towards poor quality contributed
 # - An isolation forest scores how isolated each FOV is from the others. A high score means that
 #   the FOV is unusual.

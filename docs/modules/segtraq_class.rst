@@ -8,3 +8,4 @@ The SegTraQ (:code:`SegTraQ`) class represents the core interface for computing 
 
 .. autoclass:: segtraq.SegTraQ
    :members:
+   :member-order: bysource

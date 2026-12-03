@@ -68,22 +68,22 @@ class SegTraQ:
         sdata : SpatialData
             SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and
             the cell x gene table (`tables`).
-        images_key : str or None, default="morphology_focus"
+        images_key : str or None, default='morphology_focus'
             Key in `sdata.images` of a nuclear or morphology image (e.g., DAPI). No metric needs an
             image; it is used for plots and to segment nuclei with `segtraq.cellpose` if no
             nucleus boundaries are available. If None, no image is expected.
-        tables_key : str, default="table"
+        tables_key : str, default='table'
             Key of the cell x gene table in `sdata.tables`.
-        tables_cell_id_key : str, default="cell_id"
+        tables_cell_id_key : str, default='cell_id'
             Column in `sdata.tables[tables_key].obs` with the cell IDs.
-        tables_area_key : str or None, default="cell_area"
+        tables_area_key : str or None, default='cell_area'
             Column in `sdata.tables[tables_key].obs` with the cell areas. If None, the areas are
             computed from the cell boundaries and stored as `cell_area`.
-        tables_centroid_x_key : str or None, default="x_centroid"
+        tables_centroid_x_key : str or None, default='x_centroid'
             Column in `sdata.tables[tables_key].obs` with the x coordinate of the cell centroids. If
             this or `tables_centroid_y_key` is None, the centroids are computed from the cell
             boundaries and stored as `centroid_x` and `centroid_y`.
-        tables_centroid_y_key : str or None, default="y_centroid"
+        tables_centroid_y_key : str or None, default='y_centroid'
             Column in `sdata.tables[tables_key].obs` with the y coordinate of the cell centroids. See
             `tables_centroid_x_key`.
         tables_gene_key : str or None, default=None
@@ -92,36 +92,36 @@ class SegTraQ:
         tables_raw_counts_layer : str or None, default=None
             Layer of `sdata.tables[tables_key]` with the raw counts. If None, `X` is used if it
             contains counts.
-        points_key : str, default="transcripts"
+        points_key : str, default='transcripts'
             Key of the transcripts in `sdata.points`.
-        points_cell_id_key : str, default="cell_id"
+        points_cell_id_key : str, default='cell_id'
             Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
             assigned to.
-        points_qv_key : str or None, default="qv"
+        points_qv_key : str or None, default='qv'
             Column in `sdata.points[points_key]` with the quality value of each transcript.
             Ignored if `filter_low_quality_transcripts` is False or `min_qv` is None.
-        points_background_id : str, int or None, default="UNASSIGNED"
+        points_background_id : str, int or None, default='UNASSIGNED'
             Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a
             missing cell ID are unassigned.
-        points_x_key : str, default="x"
+        points_x_key : str, default='x'
             Column in `sdata.points[points_key]` with the x coordinate of each transcript.
-        points_y_key : str, default="y"
+        points_y_key : str, default='y'
             Column in `sdata.points[points_key]` with the y coordinate of each transcript.
-        points_z_key : str or None, default="z"
+        points_z_key : str or None, default='z'
             Column in `sdata.points[points_key]` with the z coordinate of each transcript. If None,
             the data are treated as 2D.
-        points_gene_key : str, default="feature_name"
+        points_gene_key : str, default='feature_name'
             Column in `sdata.points[points_key]` with the gene name of each transcript.
-        shapes_key : str, default="cell_boundaries"
+        shapes_key : str, default='cell_boundaries'
             Key of the cell boundaries in `sdata.shapes`.
-        shapes_cell_id_key : str or None, default="cell_id"
+        shapes_cell_id_key : str or None, default='cell_id'
             Index name or column of `sdata.shapes[shapes_key]` with the cell IDs (a column is set as
             the index). If None, the index is assumed to contain the cell IDs and is renamed to
             `segtraq_id`.
-        nucleus_shapes_key : str or None, default="nucleus_boundaries"
+        nucleus_shapes_key : str or None, default='nucleus_boundaries'
             Key of the nucleus boundaries in `sdata.shapes`. If None, the metrics that need nuclei
             are skipped; nuclei can be segmented with `segtraq.cellpose`.
-        nucleus_shapes_cell_id_key : str or None, default="cell_id"
+        nucleus_shapes_cell_id_key : str or None, default='cell_id'
             Index name or column of `sdata.shapes[nucleus_shapes_key]` with the cell IDs (a column is
             set as the index). If None, as for `shapes_cell_id_key`.
         filter_low_quality_transcripts : bool, default=True
@@ -264,16 +264,17 @@ class SegTraQ:
             If `inplace=True`, returns None; the results are stored in `uns` (sample-level metrics),
             `obs` (per cell) and `var` (per gene) of `sdata.tables[tables_key]`.
             If `inplace=False`, returns a dict with keys:
-            - `"num_cells"`
-            - `"num_transcripts"`
-            - `"num_genes"`
-            - `"perc_unassigned_transcripts"`
-            - `"perc_unassigned_transcripts_per_gene"`
-            - `"transcripts_per_cell"`
-            - `"genes_per_cell"`
-            - `"mean_transcripts_per_gene_per_cell"`
-            - `"morphological_features"`
-            - `"transcript_density"`
+
+            - `'num_cells'`
+            - `'num_transcripts'`
+            - `'num_genes'`
+            - `'perc_unassigned_transcripts'`
+            - `'perc_unassigned_transcripts_per_gene'`
+            - `'transcripts_per_cell'`
+            - `'genes_per_cell'`
+            - `'mean_transcripts_per_gene_per_cell'`
+            - `'morphological_features'`
+            - `'transcript_density'`
         """
         morphological_kwargs = {} if morphological_kwargs is None else dict(morphological_kwargs)
 
@@ -335,6 +336,7 @@ class SegTraQ:
         Compute region similarity metrics and optionally merge them into the cell table.
 
         This runs, in order:
+
         1) matching between each cell and its best-matching nucleus
         2) similarity between per-cell expression and its matched nucleus
         3) similarity between the cell's nucleus-overlapping and cytoplasmic expression
@@ -351,7 +353,7 @@ class SegTraQ:
         n_jobs : int or None, default=None
             Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
             cores.
-        parallel_backend : str, default="threading"
+        parallel_backend : str, default='threading'
             Backend used by joblib for parallelization.
         inplace : bool, default=True
             If True, store the results in `sdata.tables[tables_key].obs` (see the module functions)
@@ -370,10 +372,12 @@ class SegTraQ:
         None or dict
             If `inplace=True`, returns None; the results are stored in `sdata.tables[tables_key].obs`.
             If `inplace=False`, returns a dict of DataFrames with keys:
-            - `"ious"` (nucleus matching)
-            - `"similarity_nucleus_cell"`
-            - `"similarity_nucleus_cytoplasm"`
-            - `"border_admixture_score"`
+
+            - `'ious'` (nucleus matching)
+            - `'similarity_nucleus_cell'`
+            - `'similarity_nucleus_cytoplasm'`
+            - `'border_admixture_score'`
+
             The first three are None without nucleus shapes.
         """
         iou_kwargs = {} if iou_kwargs is None else dict(iou_kwargs)
@@ -464,12 +468,12 @@ class SegTraQ:
 
         If `cell_type_key` is `None` and `adata_ref` is provided, label transfer is run first
         via `self.run_label_transfer()` using `adata_ref` and `ref_cell_type`. The resulting
-        labels are stored under `"transferred_cell_type"`.
+        labels are stored under `'transferred_cell_type'`.
 
         If neither `cell_type_key` nor `adata_ref` is provided, cell-type-aware metrics are
         skipped and ovrlpy is run with its default number of components.
 
-        A precomputed `ovrlpy.Ovrlp` object can be passed via `vsi_kwargs={"ovrlp": ovrlp}`.
+        A precomputed `ovrlpy.Ovrlp` object can be passed via `vsi_kwargs={'ovrlp': ovrlp}`.
         In that case, ovrlpy is not run internally and `n_components` is not inferred.
 
         Runs, in order:
@@ -502,7 +506,7 @@ class SegTraQ:
             Column in `sdata.tables[tables_key].obs` containing cell-type labels. If provided,
             this column is used for `fraction_heterotypic_overlap` and to infer ovrlpy
             `n_components`. If `None` and `adata_ref` is provided, label transfer is run first
-            and labels are stored under `"transferred_cell_type"`.
+            and labels are stored under `'transferred_cell_type'`.
         run_ovrlpy : bool, default=False
             If `True`, runs ovrlpy to compute vertical signal integrity per cell. If `False`,
             this step is skipped and `vsi_kwargs` are ignored.
@@ -518,17 +522,18 @@ class SegTraQ:
             Extra keyword arguments for :func:`segtraq.vl.fraction_heterotypic_overlap`.
         vsi_kwargs : dict or None, default=None
             Extra keyword arguments for :func:`segtraq.vl.vertical_signal_integrity_per_cell`.
-            To use a precomputed ovrlpy object, pass it here as `{"ovrlp": ovrlp}`.
+            To use a precomputed ovrlpy object, pass it here as `{'ovrlp': ovrlp}`.
 
         Returns
         -------
         None or dict
             If `inplace=True`, returns None; the results are stored in `sdata.tables[tables_key].obs`.
             If `inplace=False`, returns a dict of DataFrames with keys:
-            - `"similarity_top_bottom"`
-            - `"vertical_signal_integrity_per_cell"` (None unless `run_ovrlpy=True`)
-            - `"label_transfer"`, only if label transfer was run
-            - `"fraction_heterotypic_overlap"`, only if it was computed
+
+            - `'similarity_top_bottom'`
+            - `'vertical_signal_integrity_per_cell'` (None unless `run_ovrlpy=True`)
+            - `'label_transfer'`, only if label transfer was run
+            - `'fraction_heterotypic_overlap'`, only if it was computed
         """
         assert self.points_z_key is not None, (
             "Cannot run volume metrics for 2D data: `points_z_key` is None. "
@@ -695,7 +700,7 @@ class SegTraQ:
 
         If `cell_type_key` is `None` and `adata_ref` is provided, label transfer is run first
         via `self.run_label_transfer()` using `adata_ref` and `ref_cell_type`. The resulting
-        labels are stored under `"transferred_cell_type"`.
+        labels are stored under `'transferred_cell_type'`.
 
         If neither `cell_type_key` nor `adata_ref` is provided, connectedness and silhouette score
         are computed using Leiden clustering.
@@ -711,14 +716,14 @@ class SegTraQ:
 
         Parameters
         ----------
-        key_prefix : str, default="leiden"
+        key_prefix : str, default='leiden'
             Prefix of the Leiden cluster columns written to `sdata.tables[tables_key].obs` when
             no cell types are used.
         cell_type_key : str or None, default=None
             Column in `sdata.tables[tables_key].obs` containing cell-type labels.
             If provided, connectedness and silhouette score are computed using
             these labels. If None and `adata_ref` is provided, label transfer
-            is run first and labels are stored under `"transferred_cell_type"`.
+            is run first and labels are stored under `'transferred_cell_type'`.
             If neither is provided, Leiden clustering is used.
         adata_ref : AnnData or None, default=None
             Reference AnnData object used for label transfer when
@@ -761,9 +766,10 @@ class SegTraQ:
         None or dict
             If `inplace=True`, returns None; the results are stored in `sdata.tables[tables_key].uns`.
             If `inplace=False`, returns a dict with keys:
-            - `"connectedness_leiden"` or `"connectedness_{cell_type_key}"` : float
-            - `"silhouette_score_leiden"` or `"silhouette_score_{cell_type_key}"` : float
-            - `"label_transfer"` : pd.DataFrame, only if label transfer was run
+
+            - `'connectedness_leiden'` or `'connectedness_{cell_type_key}'` : float
+            - `'silhouette_score_leiden'` or `'silhouette_score_{cell_type_key}'` : float
+            - `'label_transfer'` : pd.DataFrame, only if label transfer was run
         """
         do_label_transfer = cell_type_key is None and adata_ref is not None
 
@@ -877,7 +883,7 @@ class SegTraQ:
 
         If `cell_type_key` is `None`, label transfer is run first via
         `self.run_label_transfer()` using `adata_ref` and `ref_cell_type`.
-        The resulting labels are stored under `"transferred_cell_type"`.
+        The resulting labels are stored under `'transferred_cell_type'`.
 
         Runs, in order:
 
@@ -907,15 +913,15 @@ class SegTraQ:
             Layer of `adata_ref` with the raw counts. If None, `adata_ref.X` is used.
         markers : dict or None, default=None
             Marker genes forwarded to `run_supervised`, in the form
-            `{cell_type: {"positive": list[str], "negative": list[str]}}`.
+            `{cell_type: {'positive': list[str], 'negative': list[str]}}`.
             If `None`, markers stored in
-            `sdata.tables[tables_key].uns["segtraq_markers"]` are used if available.
+            `sdata.tables[tables_key].uns['segtraq_markers']` are used if available.
             Otherwise, markers are derived from `adata_ref`.
         cell_type_key : str or None, default=None
             Column in `sdata.tables[tables_key].obs` with the cell types.
             If `None`, label transfer is run first using `adata_ref` and
             `ref_cell_type`, and the transferred labels are stored under
-            `"transferred_cell_type"`.
+            `'transferred_cell_type'`.
         inplace : bool, default=True
             If True, store the results in `obs` (per cell) and `uns` of `sdata.tables[tables_key]`
             (see the module functions) and return None. If False, return them in a dict.
@@ -937,11 +943,11 @@ class SegTraQ:
             Extra keyword arguments for :func:`segtraq.sp.mutually_exclusive_coexpression_rate`.
         run_rctd : bool, default=False
             If True, compute RCTD contamination. Requires the optional RCTD
-            dependency installed with ``pip install "segtraq[rctd]"``.
+            dependency installed with ``pip install 'segtraq[rctd]'``.
             If False, this step is skipped and `rctd_kwargs` are ignored.
         rctd_kwargs : dict or None, default=None
-            Nested RCTD arguments with sections "reference", "config", and
-            "run", e.g. {"config": {"device": "cuda"}}.
+            Nested RCTD arguments with sections 'reference', 'config', and
+            'run', e.g. {'config': {'device': 'cuda'}}.
 
         Returns
         -------
@@ -949,12 +955,13 @@ class SegTraQ:
             If `inplace=True`, returns None; the results are stored in `obs` (per cell) and `uns` of
             `sdata.tables[tables_key]`.
             If `inplace=False`, returns a dict with keys:
-            - `"label_transfer"` (None if `cell_type_key` was given)
-            - `"markers"`
-            - `"marker_balanced_accuracy"`
-            - `"contamination_strength"`: dict with `"per_cell"` and the two matrices of `sp.contamination_strength`
-            - `"mutually_exclusive_coexpression_rate"`
-            - `"rctd_contamination"` (None unless `run_rctd=True`)
+
+            - `'label_transfer'` (None if `cell_type_key` was given)
+            - `'markers'`
+            - `'marker_balanced_accuracy'`
+            - `'contamination_strength'`: dict with `'per_cell'` and the two matrices of `sp.contamination_strength`
+            - `'mutually_exclusive_coexpression_rate'`
+            - `'rctd_contamination'` (None unless `run_rctd=True`)
         """
         label_transfer_kwargs = {} if label_transfer_kwargs is None else dict(label_transfer_kwargs)
         markers_from_reference_kwargs = (
@@ -1102,7 +1109,7 @@ class SegTraQ:
         genes : str, list of str or None, default=None
             Gene(s) whose transcripts are used. If None, all genes except those matching
             `exclude_gene_prefixes` of the underlying functions are used.
-        cell_type_key : str, default="transferred_cell_type"
+        cell_type_key : str, default='transferred_cell_type'
             Column in `sdata.tables[tables_key].obs` with the cell types. Only used with
             `cell_type_query`.
         cell_type_query : str, list of str or None, default=None
@@ -1124,10 +1131,11 @@ class SegTraQ:
         None or dict
             If `inplace=True`, returns None; the results are stored in `sdata.tables[tables_key].obs`.
             If `inplace=False`, returns a dict with keys:
-            - `"percentage_transcripts_in_compartments"` (`None` if skipped)
-            - `"distance_to_centroid"`
-            - `"distance_to_membrane"`
-            - `"membrane_distance_skewness"`
+
+            - `'percentage_transcripts_in_compartments'` (`None` if skipped)
+            - `'distance_to_centroid'`
+            - `'distance_to_membrane'`
+            - `'membrane_distance_skewness'`
         """
         common = dict(
             genes=genes,
@@ -1209,7 +1217,7 @@ class SegTraQ:
 
         If `cell_type_key` is `None` and both `adata_ref` and `ref_cell_type` are provided,
         label transfer is run once upfront via `self.run_label_transfer()`, and the resulting
-        labels (stored under `"transferred_cell_type"`) are reused by every module that
+        labels (stored under `'transferred_cell_type'`) are reused by every module that
         accepts a `cell_type_key`, instead of each module running its own label transfer.
 
         A module whose prerequisites are not met (e.g. `run_volume` on 2D data, or
@@ -1248,9 +1256,9 @@ class SegTraQ:
             label transfer is run once upfront and its result is used instead.
         markers : dict or None, default=None
             Marker genes forwarded to `run_supervised`, in the form
-            `{cell_type: {"positive": list[str], "negative": list[str]}}`.
+            `{cell_type: {'positive': list[str], 'negative': list[str]}}`.
             If `None`, markers stored in
-            `sdata.tables[tables_key].uns["segtraq_markers"]` are used if available.
+            `sdata.tables[tables_key].uns['segtraq_markers']` are used if available.
             Otherwise, markers are derived from `adata_ref`.
         inplace : bool, default=True
             If True, store the results in the SpatialData object (see the module functions) and
@@ -1274,9 +1282,9 @@ class SegTraQ:
         -------
         None or dict
             If `inplace=True`, returns None; the results are stored in the SpatialData object.
-            If `inplace=False`, returns a dict with keys `"baseline"`, `"region_similarity"`,
-            `"volume"`, `"clustering_stability"`, `"supervised"`, and `"point_statistics"`
-            (each `None` for a module that was skipped), plus a `"skipped"` dict mapping the
+            If `inplace=False`, returns a dict with keys `'baseline'`, `'region_similarity'`,
+            `'volume'`, `'clustering_stability'`, `'supervised'`, and `'point_statistics'`
+            (each `None` for a module that was skipped), plus a `'skipped'` dict mapping the
             name of every skipped module to the reason it could not be computed.
         """
         label_transfer_kwargs = {} if label_transfer_kwargs is None else dict(label_transfer_kwargs)
@@ -1424,15 +1432,15 @@ class SegTraQ:
         Parameters
         ----------
         inplace : bool, default=True
-            If True, store the markers in `sdata.tables[tables_key].uns["segtraq_markers"]`, where the
+            If True, store the markers in `sdata.tables[tables_key].uns['segtraq_markers']`, where the
             supervised metrics find them.
 
         Returns
         -------
         dict
             Positive and negative markers per cell type:
-            `{cell_type: {"positive": [genes], "negative": [genes]}}`. If `inplace=True`, also stored
-            in `sdata.tables[tables_key].uns["segtraq_markers"]`.
+            `{cell_type: {'positive': [genes], 'negative': [genes]}}`. If `inplace=True`, also stored
+            in `sdata.tables[tables_key].uns['segtraq_markers']`.
         """
         markers = _markers_from_reference(
             sdata=self.sdata,
@@ -1516,14 +1524,14 @@ class SegTraQ:
             Minimum number of detected genes required for a cell to be retained.
         gn_max : float, default=np.inf
             Maximum number of detected genes allowed for a cell to be retained.
-        cell_type_key : str, default="transferred_cell_type"
+        cell_type_key : str, default='transferred_cell_type'
             Column of `sdata.tables[tables_key].obs` in which the transferred cell types are stored.
         use_hvg : bool or None, default=None
             If `None`, restrict label transfer to 2,000 highly variable genes when
             more than 8,000 genes are shared between query and reference. If
             `True`, always use HVGs. If `False`, always use all shared genes.
-        exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
-            Gene prefixes excluded from label transfer. By default (``("MT-", "RPL", "RPS")``), mitochondrial
+        exclude_gene_prefixes : str, list of str, tuple of str, or None, default=('MT-', 'RPL', 'RPS')
+            Gene prefixes excluded from label transfer. By default (``('MT-', 'RPL', 'RPS')``), mitochondrial
             and ribosomal genes are excluded. This filtering is applied independently
             of HVG selection. Set to None to use all shared genes.
         inplace : bool, default=True

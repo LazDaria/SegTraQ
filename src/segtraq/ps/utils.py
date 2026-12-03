@@ -27,9 +27,9 @@ def _get_cell_geometry_lookup(
     Returns
     -------
     centroids_df : pd.DataFrame
-        index = cell id, columns = [f"{x}_centroid", f"{y}_centroid"]
+        index = cell id, columns = [f'{x}_centroid', f'{y}_centroid']
     boundary_gdf : GeoDataFrame
-        index = cell id, columns = ["geometry"]
+        index = cell id, columns = ['geometry']
     """
     tbl = sdata.tables[tables_key]
 

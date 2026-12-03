@@ -57,10 +57,10 @@ def mutually_exclusive_coexpression_rate(
         Column in `adata_ref.obs` with the reference cell types.
     markers : dict or None, default=None
         Mapping of cell types to positive and negative markers:
-        `{cell_type: {"positive": list[str], "negative": list[str]}}`.
+        `{cell_type: {'positive': list[str], 'negative': list[str]}}`.
         If None, markers are loaded from
-        `sdata.tables[tables_key].uns["segtraq_markers"]`.
-    tables_key : str, default="table"
+        `sdata.tables[tables_key].uns['segtraq_markers']`.
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
@@ -81,7 +81,7 @@ def mutually_exclusive_coexpression_rate(
         for a candidate pair to be considered mutually exclusive.
     inplace : bool, default=True
         If True, store the table in
-        `sdata.tables[tables_key].uns["mutually_exclusive_coexpression_rate"]`.
+        `sdata.tables[tables_key].uns['mutually_exclusive_coexpression_rate']`.
 
     Returns
     -------
@@ -96,7 +96,7 @@ def mutually_exclusive_coexpression_rate(
         Fisher exact p-value and `pvalue_adj` its Benjamini-Hochberg-adjusted
         value. `coexpression_fraction` is the fraction of cells expressing both genes.
         If `inplace=True`, also stored in
-        `sdata.tables[tables_key].uns["mutually_exclusive_coexpression_rate"]`.
+        `sdata.tables[tables_key].uns['mutually_exclusive_coexpression_rate']`.
     """
     adata = sdata.tables[tables_key]
     columns = ["gene1", "gene2", "odds_ratio", "pvalue", "pvalue_adj", "a", "b", "c", "d", "coexpression_fraction"]
@@ -310,8 +310,8 @@ def contamination_strength(
     markers of a neighboring cell type (with `require_neighbor_expression=True`, they must also be
     detected in a neighboring cell of that type). The contamination strength is the number of
     transcripts of these markers divided by the transcripts of the cell, stored in `obs`. The mean
-    per source and target cell type is stored in `uns["contamination_strength_matrix"]` and the
-    number of evaluable cells in `uns["contamination_evaluable_cells_matrix"]` (see
+    per source and target cell type is stored in `uns['contamination_strength_matrix']` and the
+    number of evaluable cells in `uns['contamination_evaluable_cells_matrix']` (see
     :func:`segtraq.pl.contamination_matrix`).
 
     Parameters
@@ -323,32 +323,32 @@ def contamination_strength(
         Column in the AnnData `.obs` with cell-type labels.
     markers : dict or None, default=None
         Mapping of cell types to positive and negative markers:
-        {cell_type: {"positive": list[str], "negative": list[str]}}.
-        If None, markers are loaded from `adata.uns["segtraq_markers"]`.
-    tables_key : str, default="table"
+        {cell_type: {'positive': list[str], 'negative': list[str]}}.
+        If None, markers are loaded from `adata.uns['segtraq_markers']`.
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
     tables_raw_counts_layer : str or None, default=None
         Layer containing count data. If `None`, `adata.X` is used if it looks
         like counts.
         If a layer is specified, it must exist and contain count-like values.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `sdata.tables[tables_key].obs` with the cell IDs.
-    tables_centroid_x_key : str or None, default="x_centroid"
+    tables_centroid_x_key : str or None, default='x_centroid'
         Column in the cell table with the x-coordinate of the cell centroid.
-    tables_centroid_y_key : str or None, default="y_centroid"
+    tables_centroid_y_key : str or None, default='y_centroid'
         Column in the cell table with the y-coordinate of the cell centroid.
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     require_neighbor_expression : bool, default=True
         If True, contamination is only counted when the relevant gene is
         expressed in at least one neighboring cell of the source type.
-    neighbors_key : str, default="spatial_connectivities"
+    neighbors_key : str, default='spatial_connectivities'
         Key in `adata.obsp` containing a cell x cell adjacency / connectivity
         matrix that defines the spatial neighborhood.
     inplace : bool, default=True
         If True, store `contamination_strength` in `sdata.tables[tables_key].obs` and the matrices in
-        `sdata.tables[tables_key].uns["contamination_strength_matrix"]` and
-        `sdata.tables[tables_key].uns["contamination_evaluable_cells_matrix"]`.
+        `sdata.tables[tables_key].uns['contamination_strength_matrix']` and
+        `sdata.tables[tables_key].uns['contamination_evaluable_cells_matrix']`.
 
     Returns
     -------
@@ -366,8 +366,8 @@ def contamination_strength(
     -----
     If `inplace=True`, `contamination_strength` is also stored in
     `sdata.tables[tables_key].obs`. The matrices are stored in
-    `sdata.tables[tables_key].uns["contamination_strength_matrix"]` and
-    `sdata.tables[tables_key].uns["contamination_evaluable_cells_matrix"]`.
+    `sdata.tables[tables_key].uns['contamination_strength_matrix']` and
+    `sdata.tables[tables_key].uns['contamination_evaluable_cells_matrix']`.
 
     If the table has no spatial neighbor graph (`neighbors_key`), a
     Delaunay graph is computed and added to the table regardless of
@@ -602,26 +602,26 @@ def marker_balanced_accuracy(
         Column in the AnnData `.obs` with cell-type labels.
     markers : dict or None, default=None
         Mapping of cell types to positive and negative markers:
-        {cell_type: {"positive": list[str], "negative": list[str]}}.
-        If None, markers are loaded from `adata.uns["segtraq_markers"]`.
-    tables_key : str, default="table"
+        {cell_type: {'positive': list[str], 'negative': list[str]}}.
+        If None, markers are loaded from `adata.uns['segtraq_markers']`.
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
     tables_raw_counts_layer : str or None, default=None
         Layer containing count data. If `None`, `adata.X` is used if it looks
         like counts.
         If a layer is specified, it must exist and contain count-like values.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `sdata.tables[tables_key].obs` with the cell IDs.
-    tables_centroid_x_key : str or None, default="x_centroid"
+    tables_centroid_x_key : str or None, default='x_centroid'
         Column in the cell table with the x-coordinate of the cell centroid.
-    tables_centroid_y_key : str or None, default="y_centroid"
+    tables_centroid_y_key : str or None, default='y_centroid'
         Column in the cell table with the y-coordinate of the cell centroid.
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     require_neighbor_expression : bool, default=True
         If True, contamination is only counted when the relevant gene is
         expressed in at least one neighboring cell of the source type.
-    neighbors_key : str, default="spatial_connectivities"
+    neighbors_key : str, default='spatial_connectivities'
         Key in `adata.obsp` containing a cell x cell adjacency / connectivity
         matrix that defines the spatial neighborhood.
     inplace : bool, default=True
@@ -798,9 +798,9 @@ def rctd_contamination(
         Cells with missing annotations are excluded.
     ref_cell_type : str
         Column in `adata_ref.obs` with the reference cell types.
-    tables_key : str, default="table"
+    tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
-    tables_cell_id_key : str, default="cell_id"
+    tables_cell_id_key : str, default='cell_id'
         Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
@@ -815,8 +815,8 @@ def rctd_contamination(
         Layer of `adata_ref` with the raw counts. If None, `adata_ref.X` is used.
     rctd_kwargs : dict or None, default=None
         Nested dictionary of optional arguments for RCTD, with sections
-        "reference", "config", and "run", e.g.
-        {"config": {"device": "cuda"}, "run": {"batch_size": 5000}}.
+        'reference', 'config', and 'run', e.g.
+        {'config': {'device': 'cuda'}, 'run': {'batch_size': 5000}}.
         Defaults use the Xenium query thresholds from Bilous et al. (2026):
         UMI_min=10 and UMI_min_sigma=100. User-provided settings override
         these values. All other arguments use RCTD defaults.

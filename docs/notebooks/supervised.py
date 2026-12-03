@@ -51,7 +51,7 @@ adata_ref = segtraq.datasets.reference("breast")  # raw counts in .X
 # `run_label_transfer` gives each cell the reference cell type whose mean expression correlates best
 # with the cell (Pearson correlation). Cells with fewer than 10 transcripts or 5 genes are not
 # labelled; change this with `tx_min` and `gn_min`. The labels are stored in
-# `obs["transferred_cell_type"]`.
+# `obs['transferred_cell_type']`.
 
 # %%
 st.run_label_transfer(adata_ref, ref_cell_type="celltype_major")
@@ -68,11 +68,11 @@ st.sdata.pl.render_shapes("cell_boundaries", color="transferred_cell_type").pl.s
 # 
 # The metrics below use **positive markers** (genes expressed in a cell type) and **negative
 # markers** (genes off in a cell type but on in others). `markers_from_reference` finds them by
-# comparing all pairs of cell types in the reference (differential expression, `mode="de"`, or AUC,
-# `mode="auc"`). A gene is a positive marker if it is up in at least half of the comparisons
+# comparing all pairs of cell types in the reference (differential expression, `mode='de'`, or AUC,
+# `mode='auc'`). A gene is a positive marker if it is up in at least half of the comparisons
 # (`vote_fraction_pos`) and detected in at least 10 % of the cells of the type (`min_pos_frac`). It is
 # a negative marker of a cell type if it is detected in at most 5 % of its cells (`max_neg_frac`)
-# and up in another type. The markers are stored in `uns["segtraq_markers"]` and used by default.
+# and up in another type. The markers are stored in `uns['segtraq_markers']` and used by default.
 
 # %%
 markers = st.markers_from_reference(adata_ref, ref_cell_type="celltype_major")
@@ -108,8 +108,8 @@ mba.head()
 # `contamination_strength` is the fraction of a cell's transcripts that come from genes that are
 # negative markers of its type and positive markers of a neighbouring type expressed nearby. It
 # also returns, for each pair of cell types, the mean contamination of the target by the source
-# (`uns["contamination_strength_matrix"]`) and the number of target cells that could be evaluated
-# (`uns["contamination_evaluable_cells_matrix"]`).
+# (`uns['contamination_strength_matrix']`) and the number of target cells that could be evaluated
+# (`uns['contamination_evaluable_cells_matrix']`).
 # 
 # `segtraq.pl.contamination_matrix` shows both: the colour of each bubble is the mean contamination
 # strength of the target cell type by the source cell type, and its size the number of target cells
