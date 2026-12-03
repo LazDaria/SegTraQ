@@ -436,7 +436,7 @@ document.write(`
   <section id="Module:-region-similarity">
 <h1>Module: region similarity<a class="headerlink" href="#Module:-region-similarity" title="Link to this heading">#</a></h1>
 <p>If transcripts are spread evenly within a cell, different parts of the cell should have a similar gene expression. If they do not, transcripts of neighbouring cells may have been assigned to the cell. The region similarity module (<code class="docutils literal notranslate"><span class="pre">rs</span></code>) compares the transcripts of different parts of each cell.</p>
-<center><p><img alt="50052b8c855840cdbe6cbe64b91abdd6" class="no-scaled-link" src="../_images/region_similarity.png" style="width: 90%;" /></p>
+<center><p><img alt="85a2e562d81c4604a1eb9aec96550291" class="no-scaled-link" src="../_images/region_similarity.png" style="width: 90%;" /></p>
 </center><p>Regions with few transcripts can look different by chance. SegTraQ therefore subtracts the similarity expected by chance, estimated by randomly redistributing each cell’s transcripts between its regions. A score around 0 means ‘as expected’. A small p-value (for example below 0.05) means that random redistributions rarely give a similarity this low, so the difference between the regions is unlikely to be due to chance alone.</p>
 <p>We use a crop of a Xenium human breast cancer sample. Most metrics need nucleus boundaries.</p>
 <div class="nbinput nblast docutils container">

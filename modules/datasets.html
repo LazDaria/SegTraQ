@@ -391,7 +391,9 @@ document.write(`
   </button>
 `);
 </script>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -407,6 +409,14 @@ document.write(`
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-sources">Data sources</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -421,7 +431,7 @@ document.write(`
 <p>Example data used in the tutorials: crops of the datasets analysed in the SegTraQ manuscript and
 subsampled single-cell RNA-seq references. The files are stored in the Zenodo record
 <a class="reference external" href="https://doi.org/10.5281/zenodo.24757300">SegTraQ tutorial data</a> and downloaded once and cached.
-The sources of the original data are given for each dataset.</p>
+The sources of the original data are listed <a class="reference internal" href="#data-sources"><span class="std std-ref">below</span></a>.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table autosummary">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/segtraq.datasets.xenium_breast.html#segtraq.datasets.xenium_breast" title="segtraq.datasets.xenium_breast"><code class="xref py py-obj docutils literal notranslate"><span class="pre">xenium_breast</span></code></a></p></td>
@@ -454,6 +464,50 @@ The sources of the original data are given for each dataset.</p>
 </tbody>
 </table>
 </div>
+<section id="data-sources">
+<span id="id1"></span><h2>Data sources<a class="headerlink" href="#data-sources" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 35.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Dataset</p></th>
+<th class="head"><p>Original data</p></th>
+<th class="head"><p>Publication</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/segtraq.datasets.xenium_breast.html#segtraq.datasets.xenium_breast" title="segtraq.datasets.xenium_breast"><code class="xref py py-func docutils literal notranslate"><span class="pre">xenium_breast()</span></code></a>, <a class="reference internal" href="generated/segtraq.datasets.proseg_breast.html#segtraq.datasets.proseg_breast" title="segtraq.datasets.proseg_breast"><code class="xref py py-func docutils literal notranslate"><span class="pre">proseg_breast()</span></code></a>, <a class="reference internal" href="generated/segtraq.datasets.proseg_breast_cell_layers.html#segtraq.datasets.proseg_breast_cell_layers" title="segtraq.datasets.proseg_breast_cell_layers"><code class="xref py py-func docutils literal notranslate"><span class="pre">proseg_breast_cell_layers()</span></code></a></p></td>
+<td><p>Xenium human breast cancer, sample B2, <a class="reference external" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM9509160">GEO GSM9509160</a></p></td>
+<td><p>Bilous et al. (2026), Nat. Methods, <a class="reference external" href="https://doi.org/10.1038/s41592-026-03089-8">doi:10.1038/s41592-026-03089-8</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/segtraq.datasets.visium_hd_ovarian.html#segtraq.datasets.visium_hd_ovarian" title="segtraq.datasets.visium_hd_ovarian"><code class="xref py py-func docutils literal notranslate"><span class="pre">visium_hd_ovarian()</span></code></a></p></td>
+<td><p>10x Genomics, <a class="reference external" href="https://www.10xgenomics.com/datasets/visium-hd-cytassist-gene-expression-ovarian-cancer-discovery-fresh-frozen">Visium HD human ovarian cancer (fresh frozen)</a></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/segtraq.datasets.cosmx_lung_fov.html#segtraq.datasets.cosmx_lung_fov" title="segtraq.datasets.cosmx_lung_fov"><code class="xref py py-func docutils literal notranslate"><span class="pre">cosmx_lung_fov()</span></code></a>, <a class="reference internal" href="generated/segtraq.datasets.cosmx_lung_tma.html#segtraq.datasets.cosmx_lung_tma" title="segtraq.datasets.cosmx_lung_tma"><code class="xref py py-func docutils literal notranslate"><span class="pre">cosmx_lung_tma()</span></code></a></p></td>
+<td><p>CosMx lung adenocarcinoma tissue microarray 1, <a class="reference external" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM9046088">GEO GSM9046088</a></p></td>
+<td><p>Ozirmak Lermi et al. (2025), Nat. Commun., <a class="reference external" href="https://doi.org/10.1038/s41467-025-63414-1">doi:10.1038/s41467-025-63414-1</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/segtraq.datasets.reference.html#segtraq.datasets.reference" title="segtraq.datasets.reference"><code class="xref py py-func docutils literal notranslate"><span class="pre">reference('breast')</span></code></a></p></td>
+<td><p>Breast cancer scFFPE (Flex), <a class="reference external" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7782698">GEO GSM7782698</a>; cell types from <a class="reference external" href="https://zenodo.org/records/10076046">Zenodo 10076046</a></p></td>
+<td><p>Janesick et al. (2023), Nat. Commun., <a class="reference external" href="https://doi.org/10.1038/s41467-023-43458-x">doi:10.1038/s41467-023-43458-x</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/segtraq.datasets.reference.html#segtraq.datasets.reference" title="segtraq.datasets.reference"><code class="xref py py-func docutils literal notranslate"><span class="pre">reference('lung')</span></code></a></p></td>
+<td><p>Lung adenocarcinoma, <a class="reference external" href="https://cellxgene.cziscience.com/collections/0bebef1a-4607-4584-9070-dacf89a0d635">CZ CELLxGENE Discover</a></p></td>
+<td><p>Lee et al. (2026), Exp. Hematol. Oncol., <a class="reference external" href="https://doi.org/10.1186/s40164-025-00740-6">doi:10.1186/s40164-025-00740-6</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/segtraq.datasets.reference.html#segtraq.datasets.reference" title="segtraq.datasets.reference"><code class="xref py py-func docutils literal notranslate"><span class="pre">reference('ovarian')</span></code></a></p></td>
+<td><p>10x Genomics, <a class="reference external" href="https://www.10xgenomics.com/datasets/17k-human-ovarian-cancer-scFFPE">17k Human Ovarian Cancer scFFPE</a></p></td>
+<td><p>–</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The original data remain under their original licences.</p>
+</section>
 </section>
 
 
@@ -491,6 +545,21 @@ The sources of the original data are given for each dataset.</p>
             </div>
             
             
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-sources">Data sources</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>
