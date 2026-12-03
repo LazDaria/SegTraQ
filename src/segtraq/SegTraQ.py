@@ -252,16 +252,17 @@ class SegTraQ:
         Parameters
         ----------
         inplace : bool, default=True
-            If True, results are merged into `.uns`, `.obs`, and/or `.var` as implemented
-            by each metric, and None is returned.
-            If False, per-metric results are returned in a dict.
+            If True, store the results in `uns` (sample-level metrics), `obs` (per cell) and `var`
+            (per gene) of `sdata.tables[tables_key]` (see the module functions) and return None. If
+            False, return them in a dict.
         morphological_kwargs : dict or None, default=None
             Extra arguments forwarded to :meth:`bl.morphological_features`.
 
         Returns
         -------
         None or dict
-            If `inplace=True`, returns None.
+            If `inplace=True`, returns None; the results are stored in `uns` (sample-level metrics),
+            `obs` (per cell) and `var` (per gene) of `sdata.tables[tables_key]`.
             If `inplace=False`, returns a dict with keys:
             - `"num_cells"`
             - `"num_transcripts"`
@@ -353,8 +354,8 @@ class SegTraQ:
         parallel_backend : str, default="threading"
             Backend used by joblib for parallelization.
         inplace : bool, default=True
-            If True, the results are merged into `sdata.tables[tables_key].obs` and None is
-            returned. If False, the results are returned in a dictionary.
+            If True, store the results in `sdata.tables[tables_key].obs` (see the module functions)
+            and return None. If False, return them in a dict.
         iou_kwargs : dict or None, default=None
             Additional keyword arguments forwarded to :meth:`rs.match_nuclei_to_cells`.
         similarity_nucleus_cell_kwargs : dict or None, default=None
@@ -367,7 +368,7 @@ class SegTraQ:
         Returns
         -------
         None or dict
-            If `inplace=True`, returns None.
+            If `inplace=True`, returns None; the results are stored in `sdata.tables[tables_key].obs`.
             If `inplace=False`, returns a dict of DataFrames with keys:
             - `"ious"` (nucleus matching)
             - `"similarity_nucleus_cell"`
@@ -506,9 +507,8 @@ class SegTraQ:
             If `True`, runs ovrlpy to compute vertical signal integrity per cell. If `False`,
             this step is skipped and `vsi_kwargs` are ignored.
         inplace : bool, default=True
-            If `True`, writes results into `sdata.tables[tables_key].obs` as implemented by
-            the underlying functions and returns `None`. If `False`, returns all results as
-            a dictionary.
+            If True, store the results in `sdata.tables[tables_key].obs` (see the module functions)
+            and return None. If False, return them in a dict.
         label_transfer_kwargs : dict or None, default=None
             Extra keyword arguments forwarded to `self.run_label_transfer()`. Do not include
             `adata_ref` or `ref_cell_type` here; pass them directly to `run_volume`.
@@ -523,7 +523,7 @@ class SegTraQ:
         Returns
         -------
         None or dict
-            If `inplace=True`, returns None.
+            If `inplace=True`, returns None; the results are stored in `sdata.tables[tables_key].obs`.
             If `inplace=False`, returns a dict of DataFrames with keys:
             - `"similarity_top_bottom"`
             - `"vertical_signal_integrity_per_cell"` (None unless `run_ovrlpy=True`)
@@ -738,9 +738,8 @@ class SegTraQ:
             8,000 genes. If `True`, always use HVGs. If `False`, use all genes
             remaining after `exclude_gene_prefixes` filtering.
         inplace : bool, default=True
-            If True, metrics are written to `sdata.tables["table"].uns` by the
-            underlying methods and this function returns None. If False, the
-            computed metrics are returned as a dictionary.
+            If True, store the results in `sdata.tables[tables_key].uns` (see the module functions)
+            and return None. If False, return them in a dict.
         label_transfer_kwargs : dict or None, default=None
             Extra keyword arguments forwarded to `self.run_label_transfer()`.
             Do not include reference parameters, `cell_type_key`, or `inplace`.
@@ -761,7 +760,7 @@ class SegTraQ:
         Returns
         -------
         None or dict
-            If `inplace=True`, returns None.
+            If `inplace=True`, returns None; the results are stored in `sdata.tables[tables_key].uns`.
             If `inplace=False`, returns a dict with keys:
             - `"connectedness_leiden"` or `"connectedness_{cell_type_key}"` : float
             - `"silhouette_score_leiden"` or `"silhouette_score_{cell_type_key}"` : float
@@ -919,9 +918,8 @@ class SegTraQ:
             `ref_cell_type`, and the transferred labels are stored under
             `"transferred_cell_type"`.
         inplace : bool, default=True
-            If `True`, writes results into `.obs` and/or `.uns` as implemented
-            by the underlying functions and returns `None`. If `False`, returns
-            all results as a dictionary.
+            If True, store the results in `obs` (per cell) and `uns` of `sdata.tables[tables_key]`
+            (see the module functions) and return None. If False, return them in a dict.
         label_transfer_kwargs : dict or None, default=None
             Extra keyword arguments forwarded to `self.run_label_transfer()`.
             Must not contain arguments that `run_supervised` passes explicitly
@@ -949,7 +947,8 @@ class SegTraQ:
         Returns
         -------
         None or dict
-            If `inplace=True`, returns None.
+            If `inplace=True`, returns None; the results are stored in `obs` (per cell) and `uns` of
+            `sdata.tables[tables_key]`.
             If `inplace=False`, returns a dict with keys:
             - `"label_transfer"` (None if `cell_type_key` was given)
             - `"markers"`
@@ -1110,8 +1109,8 @@ class SegTraQ:
         cell_type_query : str, list of str or None, default=None
             If provided, the metrics are only computed for cells of these cell type(s).
         inplace : bool, default=True
-            If True, the results are merged into `sdata.tables[tables_key].obs` and None is
-            returned. If False, the results are returned in a dictionary.
+            If True, store the results in `sdata.tables[tables_key].obs` (see the module functions)
+            and return None. If False, return them in a dict.
         centroid_kwargs : dict or None, default=None
             Additional keyword arguments forwarded to :meth:`ps.distance_to_centroid`.
         membrane_kwargs : dict or None, default=None
@@ -1125,7 +1124,7 @@ class SegTraQ:
         Returns
         -------
         None or dict
-            If `inplace=True`, returns None.
+            If `inplace=True`, returns None; the results are stored in `sdata.tables[tables_key].obs`.
             If `inplace=False`, returns a dict with keys:
             - `"percentage_transcripts_in_compartments"` (`None` if skipped)
             - `"distance_to_centroid"`
@@ -1256,8 +1255,8 @@ class SegTraQ:
             `sdata.tables[tables_key].uns["segtraq_markers"]` are used if available.
             Otherwise, markers are derived from `adata_ref`.
         inplace : bool, default=True
-            If `True`, results of every successfully run module are merged into `sdata` and
-            `None` is returned. If `False`, per-module results are returned in a dict.
+            If True, store the results in the SpatialData object (see the module functions) and
+            return None. If False, return them in a dict.
         label_transfer_kwargs : dict or None, default=None
             Extra keyword arguments forwarded to the single, shared `self.run_label_transfer()` call.
         baseline_kwargs : dict or None, default=None
@@ -1276,7 +1275,7 @@ class SegTraQ:
         Returns
         -------
         None or dict
-            If `inplace=True`, returns `None`.
+            If `inplace=True`, returns None; the results are stored in the SpatialData object.
             If `inplace=False`, returns a dict with keys `"baseline"`, `"region_similarity"`,
             `"volume"`, `"clustering_stability"`, `"supervised"`, and `"point_statistics"`
             (each `None` for a module that was skipped), plus a `"skipped"` dict mapping the
@@ -1427,14 +1426,15 @@ class SegTraQ:
         Parameters
         ----------
         inplace : bool, default=True
-            If True, the markers are also stored in `sdata.tables[tables_key].uns["segtraq_markers"]`,
-            where the supervised metrics find them.
+            If True, store the markers in `sdata.tables[tables_key].uns["segtraq_markers"]`, where the
+            supervised metrics find them.
 
         Returns
         -------
         dict
             Positive and negative markers per cell type:
-            `{cell_type: {"positive": [genes], "negative": [genes]}}`.
+            `{cell_type: {"positive": [genes], "negative": [genes]}}`. If `inplace=True`, also stored
+            in `sdata.tables[tables_key].uns["segtraq_markers"]`.
         """
         markers = _markers_from_reference(
             sdata=self.sdata,
@@ -1540,14 +1540,15 @@ class SegTraQ:
             Function that takes the column (a pandas Series) and returns a boolean mask of the
             cells to keep, for example `lambda x: x > 100`.
         inplace : bool, default=True
-            If True, modifies `self.sdata` in place.
-            If False, returns a new SpatialData object with the filtered cells.
+            If True, replace the cell x gene table of `self.sdata` by the filtered one. If False,
+            return a filtered copy.
 
         Returns
         -------
         None or SpatialData
-            - If `inplace=True`: returns None after modifying `self.sdata`.
-            - If `inplace=False`: returns a new SpatialData object with filtered cells.
+            If `inplace=True`, returns None; the cell x gene table of `self.sdata` is replaced by the
+            filtered one. If `inplace=False`, a copy with the filtered table. Only the table is
+            filtered, not the shapes and transcripts.
 
         Examples
         --------
@@ -1599,14 +1600,14 @@ class SegTraQ:
             Gene-name prefixes identifying control probes to remove. The default covers the control
             probes of Xenium, CosMx and MERSCOPE and the deprecated probes of Visium HD (``DEPRECATED_``).
         inplace : bool, default=True
-            If True, modifies `self.sdata` in place.
-            If False, returns a new SpatialData object with filtered transcripts.
+            If True, filter the transcripts (`points`) and the cell x gene table of `self.sdata`. If
+            False, return a filtered copy.
 
         Returns
         -------
         None or SpatialData
-            - If `inplace=True`: returns None after modifying `self.sdata`.
-            - If `inplace=False`: returns a new SpatialData object with filtered transcripts.
+            If `inplace=True`, returns None; the transcripts (`points`) and the cell x gene table of
+            `self.sdata` are filtered. If `inplace=False`, a filtered copy.
         """
         sdata = _filter_control_and_low_quality_transcripts(
             sdata=self.sdata,

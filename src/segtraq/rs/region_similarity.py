@@ -69,13 +69,14 @@ def match_nuclei_to_cells(
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     inplace : bool, default=True
-        Whether to merge the results into `sdata.tables[tables_key].obs`.
+        If True, store the returned columns in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
         One row per cell with `nucleus_id`, `iou`, `nucleus_fraction` and the number of overlapping
         nuclei (`num_nuclei`). Cells without a matched nucleus have NaN.
+        If `inplace=True`, the columns are also stored in `sdata.tables[tables_key].obs`.
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs
@@ -234,7 +235,7 @@ def similarity_nucleus_cell(
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     inplace : bool, default=True
-        Whether to merge the results into `sdata.tables[tables_key].obs`.
+        If True, store the returned columns and `num_nuclei` in `sdata.tables[tables_key].obs`.
     n_permutations : int, default=200
         Number of conditional permutations per cell. Must be >= 100.
     random_state : int or None, default=42
@@ -245,6 +246,8 @@ def similarity_nucleus_cell(
     pd.DataFrame
         One row per cell with the nucleus match (`nucleus_id`, `iou`, `nucleus_fraction`),
         `similarity_nucleus_cell` and `similarity_nucleus_cell_p_value`.
+        If `inplace=True`, the columns and `num_nuclei` are also stored in
+        `sdata.tables[tables_key].obs`.
 
     References
     ----------
@@ -509,7 +512,7 @@ def similarity_nucleus_cytoplasm(
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     inplace : bool, default=True
-        Whether to merge the results into `sdata.tables[tables_key].obs`.
+        If True, store the returned columns in `sdata.tables[tables_key].obs`.
     n_permutations : int, default=200
         Number of conditional permutations per cell. Must be >= 100.
     random_state : int or None, default=42
@@ -520,6 +523,7 @@ def similarity_nucleus_cytoplasm(
     pd.DataFrame
         One row per cell with the nucleus match (see :func:`match_nuclei_to_cells`),
         `similarity_nucleus_cytoplasm` and `similarity_nucleus_cytoplasm_p_value`.
+        If `inplace=True`, the columns are also stored in `sdata.tables[tables_key].obs`.
 
     References
     ----------
@@ -768,12 +772,15 @@ def border_admixture_score(
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     inplace : bool, default=True
-        If True, merge the results into `sdata.tables[tables_key].obs`.
+        If True, store the returned columns in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
         One row per cell with `border_admixture_score` and `border_admixture_p_value`.
+        If `inplace=True`, the columns are also stored in `sdata.tables[tables_key].obs`. In any
+        case, the center and border regions of the cells are added as `sdata.shapes["cell_centers"]`
+        and `sdata.shapes["cell_borders"]`.
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs

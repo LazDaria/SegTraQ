@@ -83,7 +83,9 @@ def connectedness(
     target_sum : float or None, default=None
         Target sum for normalization in `scanpy.pp.normalize_total()` before PCA.
     inplace : bool, default=True
-        Whether to store the computed cluster connectedness in sdata.uns.
+        If True, store the connectedness in
+        `sdata.tables[tables_key].uns["connectedness_<cell_type_key>"]`, or in
+        `uns["connectedness_leiden"]` without `cell_type_key`.
     leiden_kwargs : dict or None, default=None
         Additional keyword arguments to pass to `scanpy.tl.leiden()`.
         For example, `flavor='igraph'` can be used to specify the Leiden implementation.
@@ -98,6 +100,12 @@ def connectedness(
     float
         Connectedness of `cell_type_key`, or the highest connectedness across resolutions. NaN if
         fewer than two clusters have at least `min_cluster_size` cells.
+        If `inplace=True`, also stored in
+        `sdata.tables[tables_key].uns["connectedness_<cell_type_key>"]`, or in
+        `uns["connectedness_leiden"]` without `cell_type_key`. In any case, the normalized counts
+        (`layers["norm_log_segtraq"]`), the PCA (`X_pca_segtraq`), the kNN graph
+        (`neighbors_segtraq`) and, without `cell_type_key`, the Leiden labels
+        (`obs["<key_prefix>_res<resolution>"]`) are added to the table.
     """
     adata = _prepare_cs_adata(
         sdata,
@@ -232,7 +240,9 @@ def silhouette_score(
     target_sum : float or None, default=None
         Target sum for normalization in `scanpy.pp.normalize_total()` before PCA.
     inplace : bool, default=True
-        Whether to store the computed silhouette score in sdata.uns.
+        If True, store the score in
+        `sdata.tables[tables_key].uns["silhouette_score_<cell_type_key>"]`, or in
+        `uns["silhouette_score_leiden"]` without `cell_type_key`.
     leiden_kwargs : dict or None, default=None
         Additional keyword arguments to pass to `scanpy.tl.leiden()`.
         For example, `flavor='igraph'` can be used to specify the Leiden implementation.
@@ -247,6 +257,12 @@ def silhouette_score(
     float
         Silhouette score of `cell_type_key`, or the highest score across resolutions. NaN if there
         are fewer than two clusters.
+        If `inplace=True`, also stored in
+        `sdata.tables[tables_key].uns["silhouette_score_<cell_type_key>"]`, or in
+        `uns["silhouette_score_leiden"]` without `cell_type_key`. In any case, the normalized counts
+        (`layers["norm_log_segtraq"]`), the PCA (`X_pca_segtraq`), the kNN graph
+        (`neighbors_segtraq`) and, without `cell_type_key`, the Leiden labels
+        (`obs["<key_prefix>_res<resolution>"]`) are added to the table.
     """
     adata = _prepare_cs_adata(
         sdata,

@@ -97,7 +97,7 @@ def percentage_transcripts_in_compartments(
         Geometric predicate used to assign transcripts to cell or nucleus polygons during
         spatial joins (e.g. "covers" includes boundary points, "intersects" is more permissive).
     inplace : bool, default=True
-        Whether to add the results to `sdata.tables`.
+        If True, store the returned columns except `num_total_<feature>` in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
@@ -106,6 +106,10 @@ def percentage_transcripts_in_compartments(
         `num_in_nucleus_overlap_<feature>` and `num_in_cytoplasm_<feature>` and the percentages
         `perc_outside_cell_<feature>`, `perc_nucleus_<feature>` and `perc_cytoplasm_<feature>`,
         where `<feature>` is `all_genes`, the gene name, or `<k>_genes` (see `genes`).
+        If `inplace=True`, the columns except `num_total_<feature>` are also stored in
+        `sdata.tables[tables_key].obs`. If the nucleus match (`nucleus_id`, `iou`,
+        `nucleus_fraction`, `num_nuclei`) is not in `obs`, it is computed and stored there in any
+        case.
 
     Notes
     -----
@@ -390,7 +394,7 @@ def distance_to_centroid(
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     inplace : bool, default=True
-        Whether to add the normalized distance to `sdata.tables[tables_key].obs`.
+        If True, store the normalized distance in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
@@ -398,8 +402,8 @@ def distance_to_centroid(
         If `inplace=False`, one row per cell with the mean transcript position, the centroid, the
         cell area, `distance_to_<centroid_region>_centroid_<feature>` and the normalized
         `distance_to_<centroid_region>_centroid_norm_<feature>`. If `inplace=True`, only the cell ID
-        and the normalized distance, which is stored in `obs`. `<feature>` is `all_genes`, the gene
-        name, or `<k>_genes` (see `genes`).
+        and the normalized distance, which is also stored in `sdata.tables[tables_key].obs`. `<feature>` is
+        `all_genes`, the gene name, or `<k>_genes` (see `genes`).
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs
@@ -632,15 +636,15 @@ def distance_to_membrane(
         If True, returns signed distances (positive if transcript is inside/on the polygon,
         negative if outside). If False, returns unsigned distances to the boundary.
     inplace : bool, default=True
-        Whether to add the normalized distance to `sdata.tables[tables_key].obs`.
+        If True, store the normalized distance in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
         If `inplace=False`, one row per cell with `distance_to_<membrane_region>_membrane_<feature>`,
         the cell area and the normalized `distance_to_<membrane_region>_membrane_norm_<feature>`. If
-        `inplace=True`, only the cell ID and the normalized distance, which is stored in `obs`.
-        `<feature>` is `all_genes`, the gene name, or `<k>_genes` (see `genes`).
+        `inplace=True`, only the cell ID and the normalized distance, which is also stored in
+        `sdata.tables[tables_key].obs`. `<feature>` is `all_genes`, the gene name, or `<k>_genes` (see `genes`).
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs
@@ -876,13 +880,14 @@ def membrane_distance_skewness(
     min_transcripts : int, default=5
         Minimum number of transcripts required to compute a skewness.
     inplace : bool, default=True
-        Whether to add the results to `sdata.tables`.
+        If True, store `skew_dist_to_cell_membrane_<feature>` in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
         One row per cell with `points_cell_id_key` and `skew_dist_to_cell_membrane_<feature>`.
         `<feature>` is `all_genes`, the gene name, or `<k>_genes` (see `genes`).
+        If `inplace=True`, the skewness is also stored in `sdata.tables[tables_key].obs`.
 
     Raises
     ------

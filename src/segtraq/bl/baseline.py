@@ -23,12 +23,13 @@ def num_cells(sdata: sd.SpatialData, tables_key: str = "table", inplace: bool = 
     tables_key : str, default="table"
         Key of the cell x gene table in `sdata.tables`.
     inplace : bool, default=True
-        If True, modifies the SpatialData object in place.
+        If True, store the number in `sdata.tables[tables_key].uns["num_cells"]`.
 
     Returns
     -------
     int
         Number of cells.
+        If `inplace=True`, also stored in `sdata.tables[tables_key].uns["num_cells"]`.
     """
     num_cells = len(sdata.tables[tables_key])
     if inplace:
@@ -52,12 +53,13 @@ def num_transcripts(
     tables_key : str, default="table"
         Key of the cell x gene table in `sdata.tables`.
     inplace : bool, default=True
-        If True, modifies the SpatialData object in place.
+        If True, store the number in `sdata.tables[tables_key].uns["num_transcripts"]`.
 
     Returns
     -------
     int
         Number of transcripts.
+        If `inplace=True`, also stored in `sdata.tables[tables_key].uns["num_transcripts"]`.
     """
     points = sdata.points[points_key]
     points = points.compute() if hasattr(points, "compute") else points
@@ -93,12 +95,13 @@ def num_genes(
     tables_key : str, default="table"
         Key of the cell x gene table in `sdata.tables`.
     inplace : bool, default=True
-        If True, modifies the SpatialData object in place.
+        If True, store the number in `sdata.tables[tables_key].uns["num_genes"]`.
 
     Returns
     -------
     int
         Number of genes in the transcripts.
+        If `inplace=True`, also stored in `sdata.tables[tables_key].uns["num_genes"]`.
     """
     # === in the points ===
     # converting from np.int64 to int for consistency
@@ -157,12 +160,15 @@ def perc_unassigned_transcripts(
     tables_key : str, default="table"
         Key of the cell x gene table in `sdata.tables`.
     inplace : bool, default=True
-        If True, modifies the SpatialData object in place.
+        If True, store the percentage in
+        `sdata.tables[tables_key].uns["perc_unassigned_transcripts"]`.
 
     Returns
     -------
     float
         Percentage of transcripts that are not assigned to a cell (0-100).
+        If `inplace=True`, also stored in
+        `sdata.tables[tables_key].uns["perc_unassigned_transcripts"]`.
     """
     points = sdata.points[points_key][points_cell_id_key]
     is_background = _is_background(points, points_background_id)
@@ -208,14 +214,15 @@ def perc_unassigned_transcripts_per_gene(
     tables_key : str, default="table"
         Key of the cell x gene table in `sdata.tables`.
     inplace : bool, default=True
-        If True, stores the resulting DataFrame in
-        `sdata.tables[tables_key].uns["perc_unassigned_transcripts_per_gene"]`.
+        If True, store `total`, `unassigned` and `perc_unassigned` in
+        `sdata.tables[tables_key].var`.
 
     Returns
     -------
     pd.DataFrame
         One row per gene (index) with the number of transcripts (`total`), the number of
         unassigned transcripts (`unassigned`) and their percentage (`perc_unassigned`).
+        If `inplace=True`, the columns are also stored in `sdata.tables[tables_key].var`.
     """
     points = sdata.points[points_key]
 
@@ -272,12 +279,14 @@ def transcripts_per_cell(
     tables_key : str, default="table"
         Key of the cell x gene table in `sdata.tables`.
     inplace : bool, default=True
-        If True, modifies the SpatialData object in place.
+        If True, store `transcript_count` in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
         One row per cell with transcripts, with `points_cell_id_key` and `transcript_count`.
+        If `inplace=True`, `transcript_count` is also stored in `sdata.tables[tables_key].obs`, with
+        0 for cells without transcripts.
     """
     counts = sdata.points[points_key][points_cell_id_key]
     counts = counts.compute() if hasattr(counts, "compute") else counts
@@ -326,12 +335,14 @@ def genes_per_cell(
     tables_key : str, default="table"
         Key of the cell x gene table in `sdata.tables`.
     inplace : bool, default=True
-        If True, modifies the SpatialData object in place.
+        If True, store `gene_count` in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
         One row per cell with transcripts, with `points_cell_id_key` and `gene_count`.
+        If `inplace=True`, `gene_count` is also stored in `sdata.tables[tables_key].obs`, with 0 for
+        cells without transcripts.
     """
     df = sdata.points[points_key].compute()
     # Exclude unassigned transcripts
@@ -384,12 +395,14 @@ def mean_transcripts_per_gene_per_cell(
     tables_key : str, default="table"
         Key of the cell x gene table in `sdata.tables`.
     inplace : bool, default=True
-        If True, modifies the SpatialData object in place.
+        If True, store `mean_transcripts_per_gene` in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
         One row per cell with transcripts, with `points_cell_id_key` and `mean_transcripts_per_gene`.
+        If `inplace=True`, `mean_transcripts_per_gene` is also stored in
+        `sdata.tables[tables_key].obs`, with 0 for cells without transcripts.
     """
     df = sdata.points[points_key].compute()
     # Exclude unassigned transcripts
@@ -456,12 +469,14 @@ def transcript_density(
         Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
         cell ID are unassigned.
     inplace : bool, default=True
-        If True, modifies the SpatialData object in place.
+        If True, store `transcript_density` in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
         One row per cell with an area, with `tables_cell_id_key` and `transcript_density`.
+        If `inplace=True`, `transcript_density` is also stored in `sdata.tables[tables_key].obs`.
+        `transcript_count` is stored in `obs` in any case.
     """
     # this adds the transcript counts inplace
     # required to compute the density later on
@@ -538,13 +553,14 @@ def morphological_features(
     tables_key : str, default="table"
         Key of the cell x gene table in `sdata.tables`.
     inplace : bool, default=True
-        If True, modifies the SpatialData object in place.
+        If True, store the features in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
         One row per cell with the cell ID (named like the index of `sdata.shapes[shapes_key]`) and
         one column per feature (`centroid_x` and `centroid_y` for the centroid).
+        If `inplace=True`, the features are also stored in `sdata.tables[tables_key].obs`.
 
     Raises
     ------

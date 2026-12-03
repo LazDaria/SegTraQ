@@ -564,17 +564,16 @@ def run_label_transfer(
         and ribosomal genes are excluded. This filtering is applied independently
         of HVG selection. Set to None to use all shared genes.
     inplace : bool, default=True
-        If `True`, write transferred labels to
-        `sdata.tables[tables_key].obs[cell_type_key]` and return `None`.
-        If `False`, return a DataFrame with transferred labels and Pearson
-        correlation scores.
+        If True, store the cell types (`cell_type_key`) and `pearson_score` in
+        `sdata.tables[tables_key].obs` and return None.
 
     Returns
     -------
-    pandas.DataFrame or None
-        If `inplace=False`, returns a DataFrame with columns including
-        `tables_cell_id_key`, `cell_type_key`, and `"pearson_score"`.
-        If `inplace=True`, modifies `sdata` in place and returns `None`.
+    pd.DataFrame or None
+        If `inplace=True`, None; the cell types (`cell_type_key`) and `pearson_score` are stored in
+        `sdata.tables[tables_key].obs`. If `inplace=False`, one row per labelled cell with
+        `tables_cell_id_key`, `cell_type_key` and `pearson_score`. If `transcript_count` or
+        `gene_count` are not in `obs`, they are computed and stored there in any case.
     """
 
     if ref_cell_type not in adata_ref.obs.columns:
@@ -2415,14 +2414,15 @@ def cellpose(
         of the spatialdata object.
 
     inplace : bool, default=True
-        Whether to modify the spatialdata object in place.
+        If True, add the boundaries to `sdata.shapes[key_added]`; otherwise to a copy of `sdata`.
     **kwargs
         Additional keyword arguments passed to the Cellpose algorithm.
 
     Returns
     -------
     SpatialData or None
-        If `inplace=False`, a copy of `sdata` with the new shapes; otherwise None.
+        If `inplace=True`, None; the boundaries are added to `sdata.shapes[key_added]`. If
+        `inplace=False`, a copy of `sdata` with the new shapes.
 
     References
     ----------
