@@ -430,19 +430,24 @@ document.write(`
 <h1>reference<a class="headerlink" href="#reference" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="segtraq.datasets.reference">
-<span class="sig-prename descclassname"><span class="pre">segtraq.datasets.</span></span><span class="sig-name descname"><span class="pre">reference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tissue</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/LazDaria/SegTraQ/blob/030c6808eaf85feccbfe957537c7377ff6cbd5e0/src/segtraq/datasets.py#L226-L246"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#segtraq.datasets.reference" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">segtraq.datasets.</span></span><span class="sig-name descname"><span class="pre">reference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tissue</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/LazDaria/SegTraQ/blob/ae77969efdb58b9b48486ad3e3aa4baf56aa9397/src/segtraq/datasets.py#L245-L274"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#segtraq.datasets.reference" title="Link to this definition">#</a></dt>
 <dd><p>scRNA-seq reference for supervised metrics, at most 500 cells per cell type, raw counts.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>tissue</strong> (<code class="docutils literal notranslate"><span class="pre">{'breast',</span> <span class="pre">'ovarian',</span> <span class="pre">'lung'}</span></code>) – <code class="docutils literal notranslate"><span class="pre">'breast'</span></code>: Janesick et al. Chromium, cell types in <code class="docutils literal notranslate"><span class="pre">obs['celltype_major']</span></code>.
-<code class="docutils literal notranslate"><span class="pre">'ovarian'</span></code>: 10x Flex ovarian cancer, cell types in <code class="docutils literal notranslate"><span class="pre">obs['transfer_label']</span></code>.
-<code class="docutils literal notranslate"><span class="pre">'lung'</span></code>: Lee et al. lung adenocarcinoma, cell types in <code class="docutils literal notranslate"><span class="pre">obs['author_cell_type_level_1']</span></code>,
-gene symbols in <code class="docutils literal notranslate"><span class="pre">var['gene_symbol']</span></code>.</p>
+<dd class="field-odd"><p><strong>tissue</strong> (<code class="docutils literal notranslate"><span class="pre">{'breast',</span> <span class="pre">'ovarian',</span> <span class="pre">'lung'}</span></code>) – <code class="docutils literal notranslate"><span class="pre">'breast'</span></code>: breast cancer scFFPE (Flex) of Janesick et al. (GEO GSM7782698, cell types from
+Zenodo record 10076046), cell types in <code class="docutils literal notranslate"><span class="pre">obs['celltype_major']</span></code>.
+<code class="docutils literal notranslate"><span class="pre">'ovarian'</span></code>: 10x Genomics dataset <a class="reference external" href="https://www.10xgenomics.com/datasets/17k-human-ovarian-cancer-scFFPE">17k Ovarian Cancer scFFPE</a> (Flex), cell types in
+<code class="docutils literal notranslate"><span class="pre">obs['transfer_label']</span></code>.
+<code class="docutils literal notranslate"><span class="pre">'lung'</span></code>: lung adenocarcinoma of Lee et al. (CZ CELLxGENE Discover), cell types in
+<code class="docutils literal notranslate"><span class="pre">obs['author_cell_type_level_1']</span></code>, gene symbols in <code class="docutils literal notranslate"><span class="pre">var['gene_symbol']</span></code>.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference external" href="https://anndata.readthedocs.io/en/0.13.x/generated/anndata.AnnData.html#anndata.AnnData" title="(in anndata v0.14.0.dev15+g5ceaaea6b)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AnnData</span></code></a></p>
 </dd>
 </dl>
+<p class="rubric">References</p>
+<p>Janesick et al. (2023), Nat. Commun. <a class="reference external" href="https://doi.org/10.1038/s41467-023-43458-x">https://doi.org/10.1038/s41467-023-43458-x</a></p>
+<p>Lee et al. (2026), Exp. Hematol. Oncol. <a class="reference external" href="https://doi.org/10.1186/s40164-025-00740-6">https://doi.org/10.1186/s40164-025-00740-6</a></p>
 </dd></dl>
 
 </section>
