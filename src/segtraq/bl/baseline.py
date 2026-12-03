@@ -28,7 +28,7 @@ def num_cells(sdata: sd.SpatialData, tables_key: str = "table", inplace: bool = 
     Returns
     -------
     int
-        The number of cells found under the specified table key.
+        Number of cells.
     """
     num_cells = len(sdata.tables[tables_key])
     if inplace:
@@ -57,7 +57,7 @@ def num_transcripts(
     Returns
     -------
     int
-        The total number of transcripts in the specified SpatialData object.
+        Number of transcripts.
     """
     points = sdata.points[points_key]
     points = points.compute() if hasattr(points, "compute") else points
@@ -98,7 +98,7 @@ def num_genes(
     Returns
     -------
     int
-        The number of unique genes found in the specified SpatialData object.
+        Number of genes in the transcripts.
     """
     # === in the points ===
     # converting from np.int64 to int for consistency
@@ -213,11 +213,9 @@ def perc_unassigned_transcripts_per_gene(
 
     Returns
     -------
-    pandas.DataFrame
-        A DataFrame indexed by gene name with columns:
-        - 'total' : total number of transcripts for the gene
-        - 'unassigned' : number of unassigned transcripts
-        - 'perc_unassigned' : percentage of unassigned transcripts
+    pd.DataFrame
+        One row per gene (index) with the number of transcripts (`total`), the number of
+        unassigned transcripts (`unassigned`) and their percentage (`perc_unassigned`).
     """
     points = sdata.points[points_key]
 
@@ -279,8 +277,7 @@ def transcripts_per_cell(
     Returns
     -------
     pd.DataFrame
-        A DataFrame with two columns: the cell identifier (`cell_key`) and the
-        corresponding transcript count ("transcript_count").
+        One row per cell with transcripts, with `points_cell_id_key` and `transcript_count`.
     """
     counts = sdata.points[points_key][points_cell_id_key]
     counts = counts.compute() if hasattr(counts, "compute") else counts
@@ -333,9 +330,8 @@ def genes_per_cell(
 
     Returns
     -------
-    pandas.DataFrame
-        A DataFrame with one row per cell, containing the cell identifier and
-        the count of unique genes detected in that cell.
+    pd.DataFrame
+        One row per cell with transcripts, with `points_cell_id_key` and `gene_count`.
     """
     df = sdata.points[points_key].compute()
     # Exclude unassigned transcripts
@@ -368,11 +364,6 @@ def mean_transcripts_per_gene_per_cell(
     Only genes with at least one transcript in the cell are counted, so the value equals the
     transcripts per cell divided by the genes per cell.
 
-    Notes
-    -----
-    This mean is computed across *detected* genes only (i.e., genes with at least
-    one transcript in the cell). Genes with zero transcripts in a cell are not included.
-
     Parameters
     ----------
     sdata : SpatialData
@@ -398,8 +389,7 @@ def mean_transcripts_per_gene_per_cell(
     Returns
     -------
     pd.DataFrame
-        A DataFrame with one row per cell containing the mean transcripts per detected gene:
-        columns are `[points_cell_id_key, "mean_transcripts_per_gene"]`.
+        One row per cell with transcripts, with `points_cell_id_key` and `mean_transcripts_per_gene`.
     """
     df = sdata.points[points_key].compute()
     # Exclude unassigned transcripts
@@ -443,7 +433,8 @@ def transcript_density(
     """
     Compute the number of transcripts per unit cell area for each cell.
 
-    The transcripts per cell are computed first if `transcript_count` is not in `obs`.
+    The transcripts per cell are computed first and stored in `obs["transcript_count"]`, also with
+    `inplace=False`.
 
     Parameters
     ----------
@@ -470,9 +461,7 @@ def transcript_density(
     Returns
     -------
     pd.DataFrame
-        A DataFrame with columns `[cell_key, "transcript_density"]`,
-        where "transcript_density" is the number of transcripts per unit area for
-        each cell. Rows with missing values are dropped.
+        One row per cell with an area, with `tables_cell_id_key` and `transcript_density`.
     """
     # this adds the transcript counts inplace
     # required to compute the density later on
@@ -553,8 +542,9 @@ def morphological_features(
 
     Returns
     -------
-    features : pandas.DataFrame
-        DataFrame containing the computed morphological features for each cell, indexed by sdata[shapes_key].index.name.
+    pd.DataFrame
+        One row per cell with the cell ID (named like the index of `sdata.shapes[shapes_key]`) and
+        one column per feature (`centroid_x` and `centroid_y` for the centroid).
 
     Raises
     ------

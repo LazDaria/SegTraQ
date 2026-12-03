@@ -68,99 +68,76 @@ class SegTraQ:
         sdata : SpatialData
             SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and
             the cell x gene table (`tables`).
-
         images_key : str or None, default="morphology_focus"
             Key in `sdata.images` of a nuclear or morphology image (e.g., DAPI). No metric needs an
             image; it is used for plots and to segment nuclei with `segtraq.cellpose` if no
             nucleus boundaries are available. If None, no image is expected.
-
         tables_key : str, default="table"
             Key of the cell x gene table in `sdata.tables`.
-
         tables_cell_id_key : str, default="cell_id"
             Column in `sdata.tables[tables_key].obs` with the cell IDs.
-
         tables_area_key : str or None, default="cell_area"
             Column in the cell table with cell area (2D).
             If `None`, area will be computed via
             `segtraq.bl.morphological_features`.
-
         tables_centroid_x_key : str or None, default="x_centroid"
             Column in the cell table with the x-coordinate of the cell centroid.
-
         tables_centroid_y_key : str or None, default="y_centroid"
             Column in the cell table with the y-coordinate of the cell centroid.
-
         tables_gene_key : str or None, default=None
             Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are
             used.
-
         tables_raw_counts_layer : str or None, default=None
             Layer containing count data. If `None`, `adata.X` is used if it looks
             like counts.
             If a layer is specified, it must exist and contain count-like values.
-
         points_key : str, default="transcripts"
             Key of the transcripts in `sdata.points`.
-
         points_cell_id_key : str, default="cell_id"
             Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
             assigned to.
-
         points_qv_key : str or None, default="qv"
             Column in the points table containing quality values (qv) for each transcript.
             Ignored if `filter_low_quality_transcripts` is False or `min_qv` is None.
-
         points_background_id : str, int or None, default="UNASSIGNED"
             Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a
             missing cell ID are unassigned.
-
         points_x_key : str, default="x"
             Column in `sdata.points[points_key]` with the x coordinate of each transcript.
-
         points_y_key : str, default="y"
             Column in `sdata.points[points_key]` with the y coordinate of each transcript.
-
         points_z_key : str or None, default="z"
             Column in `sdata.points[points_key]` with the z coordinate of each transcript. If None,
             the data are treated as 2D.
-
         points_gene_key : str, default="feature_name"
             Column in `sdata.points[points_key]` with the gene name of each transcript.
-
         shapes_key : str, default="cell_boundaries"
             Key of the cell boundaries in `sdata.shapes`.
-
         shapes_cell_id_key : str, default="cell_id"
             Cell ID key for `sdata.shapes[shapes_key]`. Must match either the shapes index name
             or a column name (which will be set as the index if needed).
             If `None`, the index is assumed to contain cell IDs and
             renamed to "segtraq_id".
-
         nucleus_shapes_key : str or None, default="nucleus_boundaries"
             Key in `sdata.shapes` for nucleus boundary polygons, if available.
             If None, nuclei can be segmented with `segtraq.cellpose`.
-
         nucleus_shapes_cell_id_key : str, default="cell_id"
             Cell ID key for `sdata.shapes[nucleus_shapes_key]`. Must match either the shapes
             index name or a column name (which will be set as the index if needed).
-
-
         filter_low_quality_transcripts : bool, default=True
             Whether to filter out low-quality and control transcripts that would otherwise skew metrics.
-
         filter_kwargs : dict or None, default=None
             If `filter_low_quality_transcripts` is True, these keyword arguments are forwarded
             to the filtering function.
-            Possible keys are: `min_qv`, `control_prefixes`, `inplace`.
-            Please refer to the function `_filter_control_and_low_quality_transcripts` for details.
+            Possible keys are `min_qv`, `control_prefixes` and `inplace`; see
+            :meth:`filter_control_and_low_quality_transcripts`.
 
         Notes
         -----
-        After initializing a SegTraQ instance, all SegTraQ modules can be run
-        directly from the object using its module facades.
-
-        Wrappers (run_baseline, run_nuclear_correlation, etc.) to run all metrics of a module are provided below.
+        The functions of each module can be called from the object with its keys, e.g.
+        `st.bl.num_cells()`. `run_baseline`, `run_region_similarity`, `run_volume`,
+        `run_clustering_stability`, `run_supervised` and `run_point_statistics` run all metrics of a
+        module, and `run_all` runs all modules.
         """
 
         # Validate spatialdata object
@@ -390,9 +367,13 @@ class SegTraQ:
         Returns
         -------
         None or dict
-            If `inplace=True`, returns None after writing to `sdata`.
-            If `inplace=False`, returns a dictionary of DataFrames. Entries for metrics
-            that were skipped because no nucleus shapes were available are `None`.
+            If `inplace=True`, returns None.
+            If `inplace=False`, returns a dict of DataFrames with keys:
+            - `"ious"` (nucleus matching)
+            - `"similarity_nucleus_cell"`
+            - `"similarity_nucleus_cytoplasm"`
+            - `"border_admixture_score"`
+            The first three are None without nucleus shapes.
         """
         iou_kwargs = {} if iou_kwargs is None else dict(iou_kwargs)
         similarity_nucleus_cell_kwargs = (
@@ -541,10 +522,13 @@ class SegTraQ:
 
         Returns
         -------
-        None or dict[str, object]
-            If `inplace=True`, returns `None`.
-
-            If `inplace=False`, returns a dictionary with available metric results.
+        None or dict
+            If `inplace=True`, returns None.
+            If `inplace=False`, returns a dict of DataFrames with keys:
+            - `"similarity_top_bottom"`
+            - `"vertical_signal_integrity_per_cell"` (None unless `run_ovrlpy=True`)
+            - `"label_transfer"`, only if label transfer was run
+            - `"fraction_heterotypic_overlap"`, only if it was computed
         """
         assert self.points_z_key is not None, (
             "Cannot run volume metrics for 2D data: `points_z_key` is None. "
@@ -778,11 +762,10 @@ class SegTraQ:
         -------
         None or dict
             If `inplace=True`, returns None.
-            If `inplace=False`, returns a dictionary with keys:
-
+            If `inplace=False`, returns a dict with keys:
             - `"connectedness_leiden"` or `"connectedness_{cell_type_key}"` : float
             - `"silhouette_score_leiden"` or `"silhouette_score_{cell_type_key}"` : float
-            - `"label_transfer"` : pandas.DataFrame, only if label transfer was performed
+            - `"label_transfer"` : pandas.DataFrame, only if label transfer was run
         """
         do_label_transfer = cell_type_key is None and adata_ref is not None
 
@@ -966,10 +949,14 @@ class SegTraQ:
         Returns
         -------
         None or dict
-            If `inplace=True`, returns `None`. If `inplace=False`, returns a
-            dictionary with keys `"label_transfer"`, `"markers"`,
-            `"marker_balanced_accuracy"`, `"contamination_strength"`, and
-            `"mutually_exclusive_coexpression_rate"`, "rctd_contamination".
+            If `inplace=True`, returns None.
+            If `inplace=False`, returns a dict with keys:
+            - `"label_transfer"` (None if `cell_type_key` was given)
+            - `"markers"`
+            - `"marker_balanced_accuracy"`
+            - `"contamination_strength"`: dict with `"per_cell"` and the two matrices of `sp.contamination_strength`
+            - `"mutually_exclusive_coexpression_rate"`
+            - `"rctd_contamination"` (None unless `run_rctd=True`)
         """
         label_transfer_kwargs = {} if label_transfer_kwargs is None else dict(label_transfer_kwargs)
         markers_from_reference_kwargs = (
@@ -1562,8 +1549,8 @@ class SegTraQ:
             - If `inplace=True`: returns None after modifying `self.sdata`.
             - If `inplace=False`: returns a new SpatialData object with filtered cells.
 
-        Example
-        -------
+        Examples
+        --------
         >>> st.filter_cells(col='cell_area', func=lambda x: x > 100)
         """
         adata = _filter_cells(

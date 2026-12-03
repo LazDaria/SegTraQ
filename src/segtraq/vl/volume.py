@@ -86,7 +86,7 @@ def vertical_signal_integrity_per_cell(
     Returns
     -------
     pd.DataFrame
-        DataFrame with columns [tables_cell_id_key, "vertical_signal_integrity"].
+        One row per cell with `tables_cell_id_key` and `vertical_signal_integrity`.
 
     References
     ----------
@@ -233,7 +233,7 @@ def similarity_top_bottom(
     Returns
     -------
     pd.DataFrame
-        DataFrame with `tables_cell_id_key`, `similarity_top_bottom` and
+        One row per cell with `tables_cell_id_key`, `similarity_top_bottom` and
         `similarity_top_bottom_p_value`.
 
     References
@@ -402,7 +402,8 @@ def fraction_heterotypic_overlap(
     Returns
     -------
     pd.DataFrame
-        DataFrame with columns [tables_cell_id_key, "heterotypic_overlap_area", "heterotypic_overlap_fraction"].
+        One row per cell with `tables_cell_id_key`, `heterotypic_overlap_area` and
+        `heterotypic_overlap_fraction`.
     """
     if unknown_policy not in {"exclude", "treat_as_label"}:
         raise ValueError(f"unknown_policy must be one of {{'exclude','treat_as_label'}}. Got: {unknown_policy}")

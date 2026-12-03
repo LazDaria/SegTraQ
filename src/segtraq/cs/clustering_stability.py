@@ -96,8 +96,8 @@ def connectedness(
     Returns
     -------
     float
-        The best (highest) chance-corrected cluster connectedness across resolutions.
-        NaN if fewer than two clusters have at least `min_cluster_size` cells.
+        Connectedness of `cell_type_key`, or the highest connectedness across resolutions. NaN if
+        fewer than two clusters have at least `min_cluster_size` cells.
     """
     adata = _prepare_cs_adata(
         sdata,
@@ -245,7 +245,8 @@ def silhouette_score(
     Returns
     -------
     float
-        The silhouette score of the clustering.
+        Silhouette score of `cell_type_key`, or the highest score across resolutions. NaN if there
+        are fewer than two clusters.
     """
     adata = _prepare_cs_adata(
         sdata,

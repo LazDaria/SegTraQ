@@ -349,12 +349,12 @@ def contamination_strength(
 
     Returns
     -------
-    per_cell_df : pandas.DataFrame
-        Per-cell contamination strength.
-    contamination_strength_matrix_df : pandas.DataFrame
-        Source-target matrix with mean source-specific contamination strength.
-    contamination_evaluable_cells_matrix_df : pandas.DataFrame
-        Source-target matrix with the number of evaluable target cells per pair.
+    per_cell_df : pd.DataFrame
+        One row per cell with `tables_cell_id_key` and `contamination_strength`.
+    contamination_strength_matrix_df : pd.DataFrame
+        Mean contamination strength per source (rows) and target (columns) cell type.
+    contamination_evaluable_cells_matrix_df : pd.DataFrame
+        Number of evaluable target cells per source (rows) and target (columns) cell type.
     """
     contamination_strength_matrix_key = "contamination_strength_matrix"
     contamination_evaluable_cells_matrix_key = "contamination_evaluable_cells_matrix"
@@ -611,11 +611,9 @@ def marker_balanced_accuracy(
 
     Returns
     -------
-    pandas.DataFrame
-        Cell identifier (`tables_cell_id_key`) and:
-            - ``marker_balanced_accuracy``
-            - ``n_evaluated_positive_markers``
-            - ``n_evaluated_negative_markers``
+    pd.DataFrame
+        One row per cell with `tables_cell_id_key`, `marker_balanced_accuracy`,
+        `n_evaluated_positive_markers` and `n_evaluated_negative_markers`.
     """
     adata = sdata.tables[tables_key]
 
@@ -807,11 +805,9 @@ def rctd_contamination(
 
     Returns
     -------
-    pandas.DataFrame
-        One row per cell with columns `tables_cell_id_key`
-        and `rctd_contamination`.
-        Cells excluded by RCTD, non-converged fits, and fits with invalid or
-        zero-total weights receive NaN.
+    pd.DataFrame
+        One row per cell with `tables_cell_id_key` and `rctd_contamination`. Cells that RCTD excludes
+        or cannot fit get NaN.
 
     Notes
     -----

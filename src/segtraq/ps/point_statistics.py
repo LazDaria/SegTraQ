@@ -43,14 +43,6 @@ def percentage_transcripts_in_compartments(
     The nucleus is the part of the cell that overlaps its matched nucleus, the cytoplasm the rest of
     the cell. Outside counts the transcripts assigned to the cell that lie outside its boundary.
 
-    Notes
-    -----
-    - Nuclei are matched to cells using `match_nuclei_to_cells` (one nucleus_id per cell).
-    - A transcript is counted as "inside cell" only if it spatially joins to some cell polygon
-      AND the joined polygon id equals its assigned `points_cell_id_key`.
-    - Nuclear transcripts are those that join to the matched nucleus polygon for their cell.
-      If no nucleus is matched for a cell, nuclear transcripts are zero by definition for that cell.
-
     Parameters
     ----------
     sdata : SpatialData
@@ -109,9 +101,17 @@ def percentage_transcripts_in_compartments(
 
     Returns
     -------
-    DataFrame indexed by cell id with counts and percentages:
-      num_total, num_in_cell, num_outside_cell, num_in_nucleus_overlap, num_in_cytoplasm
-      perc_outside_cell, perc_nucleus, perc_cytoplasm
+    pd.DataFrame
+        One row per cell with the numbers `num_total_<feature>`, `num_outside_cell_<feature>`,
+        `num_in_nucleus_overlap_<feature>` and `num_in_cytoplasm_<feature>` and the percentages
+        `perc_outside_cell_<feature>`, `perc_nucleus_<feature>` and `perc_cytoplasm_<feature>`,
+        where `<feature>` is `all_genes`, the gene name, or `<k>_genes` (see `genes`).
+
+    Notes
+    -----
+    - Nuclei are matched to cells with :func:`segtraq.rs.match_nuclei_to_cells`.
+    - A transcript is inside its cell only if it lies in the boundary of the cell it is assigned to.
+    - If no nucleus is matched to a cell, all its transcripts inside the cell count as cytoplasm.
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs
@@ -329,8 +329,9 @@ def distance_to_centroid(
 
     The centroid is that of the cell or of its matched nucleus (`centroid_region`). Transcripts spread
     evenly around the centroid give a small distance, even if they lie far from it; a large distance
-    means that the transcripts are concentrated in one part of the cell. A normalized version divides the
-    distance by the square root of the cell area.
+    means that the transcripts are concentrated in one part of the cell. The distance is divided by the
+    square root of the cell area, so that cells of different sizes can be compared; only this
+    normalized distance is stored in `obs`.
 
     Parameters
     ----------
@@ -389,14 +390,16 @@ def distance_to_centroid(
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     inplace : bool, default=True
-        Whether to add the results to `sdata.tables`.
+        Whether to add the normalized distance to `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
-        If `inplace=False`, returns a DataFrame containing per-cell mean transcript x/y, the chosen
-        centroid x/y, raw distance, and the normalized distance column `distance_<feature>`.
-        If `inplace=True`, returns the merged (two-column) DataFrame used to write into `.obs`.
+        If `inplace=False`, one row per cell with the mean transcript position, the centroid, the
+        cell area, `distance_to_<centroid_region>_centroid_<feature>` and the normalized
+        `distance_to_<centroid_region>_centroid_norm_<feature>`. If `inplace=True`, only the cell ID
+        and the normalized distance, which is stored in `obs`. `<feature>` is `all_genes`, the gene
+        name, or `<k>_genes` (see `genes`).
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs
@@ -565,8 +568,9 @@ def distance_to_membrane(
     Compute the mean distance of each cell's transcripts to a boundary.
 
     The boundary is that of the cell or of its matched nucleus (`membrane_region`). With
-    `signed=True`, distances are positive inside and negative outside the boundary. A normalized
-    version divides the distance by the square root of the cell area.
+    `signed=True`, distances are positive inside and negative outside the boundary. The mean
+    distance is divided by the square root of the cell area, so that cells of different sizes can be
+    compared; only this normalized distance is stored in `obs`.
 
     Parameters
     ----------
@@ -628,14 +632,15 @@ def distance_to_membrane(
         If True, returns signed distances (positive if transcript is inside/on the polygon,
         negative if outside). If False, returns unsigned distances to the boundary.
     inplace : bool, default=True
-        Whether to add the results to `sdata.tables`.
+        Whether to add the normalized distance to `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
-        If `inplace=False`, returns a DataFrame with per-cell mean distance columns:
-        - `distance_to_{membrane_region}_membrane_norm_<feature>`
-        If `inplace=True`, returns the DataFrame that was merged into `.obs`.
+        If `inplace=False`, one row per cell with `distance_to_<membrane_region>_membrane_<feature>`,
+        the cell area and the normalized `distance_to_<membrane_region>_membrane_norm_<feature>`. If
+        `inplace=True`, only the cell ID and the normalized distance, which is stored in `obs`.
+        `<feature>` is `all_genes`, the gene name, or `<k>_genes` (see `genes`).
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs
@@ -876,14 +881,8 @@ def membrane_distance_skewness(
     Returns
     -------
     pd.DataFrame
-        Per-cell results with columns:
-        - points_cell_id_key
-        - `skew_dist_to_{membrane_region}_membrane_<feature>`
-
-        where `<feature>` is:
-        - `"all_genes"` if `genes is None`
-        - the gene name if `genes` is a single string
-        - `"<k>_genes"` if `genes` is a list of length k (k>1)
+        One row per cell with `points_cell_id_key` and `skew_dist_to_cell_membrane_<feature>`.
+        `<feature>` is `all_genes`, the gene name, or `<k>_genes` (see `genes`).
 
     Raises
     ------

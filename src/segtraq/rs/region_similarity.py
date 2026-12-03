@@ -73,8 +73,9 @@ def match_nuclei_to_cells(
 
     Returns
     -------
-    pandas.DataFrame
-        One row per cell with the matched nucleus ID, IoU, and nucleus fraction.
+    pd.DataFrame
+        One row per cell with `nucleus_id`, `iou`, `nucleus_fraction` and the number of overlapping
+        nuclei (`num_nuclei`). Cells without a matched nucleus have NaN.
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs
@@ -242,8 +243,8 @@ def similarity_nucleus_cell(
     Returns
     -------
     pd.DataFrame
-        One row per cell with nucleus-match information, null-corrected
-        nucleus-cell similarity, and its permutation p-value.
+        One row per cell with the nucleus match (`nucleus_id`, `iou`, `nucleus_fraction`),
+        `similarity_nucleus_cell` and `similarity_nucleus_cell_p_value`.
 
     References
     ----------
@@ -517,8 +518,8 @@ def similarity_nucleus_cytoplasm(
     Returns
     -------
     pd.DataFrame
-        One row per cell with nucleus-match information, null-corrected
-        nucleus-cytoplasm similarity, and its permutation p-value.
+        One row per cell with the nucleus match (see :func:`match_nuclei_to_cells`),
+        `similarity_nucleus_cytoplasm` and `similarity_nucleus_cytoplasm_p_value`.
 
     References
     ----------
@@ -772,8 +773,7 @@ def border_admixture_score(
     Returns
     -------
     pd.DataFrame
-        One row per cell with null-corrected border-admixture score and
-        permutation p-value.
+        One row per cell with `border_admixture_score` and `border_admixture_p_value`.
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs

@@ -1756,17 +1756,17 @@ def validate_spatialdata(
         Cell ID key for `sdata.shapes[nucleus_shapes_key]`. Must match either the shapes
         index name or a column name (which will be set as the index if needed).
 
+    Returns
+    -------
+    bool
+        True if the SpatialData object passes all validation checks. Otherwise, an error or warning is raised.
+
     Raises
     ------
     TypeError
         If the input is not an instance of sd.SpatialData.
     ValueError
         If the SpatialData object does not contain points or if there are inconsistencies in cell IDs.
-
-    Returns
-    -------
-    bool
-        True if the SpatialData object passes all validation checks. Otherwise, an error or warning is raised.
     """
     if not isinstance(sdata, sd.SpatialData):
         raise TypeError("Input must be an instance of sd.SpatialData")
@@ -2418,6 +2418,11 @@ def cellpose(
         Whether to modify the spatialdata object in place.
     **kwargs
         Additional keyword arguments passed to the Cellpose algorithm.
+
+    Returns
+    -------
+    SpatialData or None
+        If `inplace=False`, a copy of `sdata` with the new shapes; otherwise None.
 
     References
     ----------
