@@ -132,20 +132,24 @@ def xenium_breast() -> sd.SpatialData:
     Xenium human breast cancer, Xenium segmentation, 450 µm crop (2,016 cells).
 
     Contains the DAPI image (``morphology_focus``), transcripts with quality values and z positions,
-    cell and nucleus boundaries and the cell x gene table (280 genes). Built from the GEO deposit
-    GSM9509160 with the reader of segtraq_analysis (chapter 4), because the deposit lacks files that
-    ``spatialdata_io.xenium`` needs.
+    cell and nucleus boundaries and the cell x gene table (280 genes). Source: sample B2 of Bilous
+    et al. (GEO GSM9509160), read with the reader of segtraq_analysis (chapter 4), because the
+    deposit lacks files that ``spatialdata_io.xenium`` needs.
 
     Returns
     -------
     SpatialData
+
+    References
+    ----------
+    Bilous et al. (2026), Nat. Methods. https://doi.org/10.1038/s41592-026-03089-8
     """
     return _read_zarr("xenium_breast_crop.zarr.zip")
 
 
 def proseg_breast(raw: bool = False) -> sd.SpatialData:
     """
-    Proseg 3 segmentation of the same crop as :func:`xenium_breast`.
+    Proseg 3.2.0 segmentation of the same crop as :func:`xenium_breast` (Bilous et al., GEO GSM9509160).
 
     Parameters
     ----------
@@ -180,6 +184,10 @@ def visium_hd_ovarian(raw: bool = False) -> sd.SpatialData:
     """
     Visium HD human ovarian cancer, Space Ranger cell segmentation, 500 µm crop.
 
+    Source: 10x Genomics dataset `Visium_HD_Human_Ovarian_Cancer_FF
+    <https://www.10xgenomics.com/datasets/visium-hd-cytassist-gene-expression-ovarian-cancer-discovery-fresh-frozen>`_
+    (fresh frozen, Space Ranger 4.0.1).
+
     Parameters
     ----------
     raw : bool, default=False
@@ -198,9 +206,15 @@ def cosmx_lung_fov() -> sd.SpatialData:
     """
     One field of view (FOV 11) of a CosMx lung adenocarcinoma tissue microarray, without SegTraQ metrics.
 
+    Source: tissue microarray 1 of Ozirmak Lermi et al. (GEO GSM9046088).
+
     Returns
     -------
     SpatialData
+
+    References
+    ----------
+    Ozirmak Lermi et al. (2025), Nat. Commun. https://doi.org/10.1038/s41467-025-63414-1
     """
     return _read_zarr("cosmx_lung_fov11.zarr.zip")
 
@@ -210,11 +224,16 @@ def cosmx_lung_tma() -> dict[int, sd.SpatialData]:
     All 36 fields of view of the CosMx lung adenocarcinoma tissue microarray, with all SegTraQ metrics.
 
     This is the archive of the multi-sample analysis in the SegTraQ manuscript (about 670 MB).
+    Source: tissue microarray 1 of Ozirmak Lermi et al. (GEO GSM9046088).
 
     Returns
     -------
     dict of int to SpatialData
         One object per FOV, keyed by FOV number.
+
+    References
+    ----------
+    Ozirmak Lermi et al. (2025), Nat. Commun. https://doi.org/10.1038/s41467-025-63414-1
     """
     import spatialdata as sd
 
@@ -230,14 +249,23 @@ def reference(tissue: Literal["breast", "ovarian", "lung"]) -> ad.AnnData:
     Parameters
     ----------
     tissue : {'breast', 'ovarian', 'lung'}
-        ``'breast'``: Janesick et al. Chromium, cell types in ``obs['celltype_major']``.
-        ``'ovarian'``: 10x Flex ovarian cancer, cell types in ``obs['transfer_label']``.
-        ``'lung'``: Lee et al. lung adenocarcinoma, cell types in ``obs['author_cell_type_level_1']``,
-        gene symbols in ``var['gene_symbol']``.
+        ``'breast'``: breast cancer scFFPE (Flex) of Janesick et al. (GEO GSM7782698, cell types from
+        Zenodo record 10076046), cell types in ``obs['celltype_major']``.
+        ``'ovarian'``: 10x Genomics dataset `17k Ovarian Cancer scFFPE
+        <https://www.10xgenomics.com/datasets/17k-human-ovarian-cancer-scFFPE>`_ (Flex), cell types in
+        ``obs['transfer_label']``.
+        ``'lung'``: lung adenocarcinoma of Lee et al. (CZ CELLxGENE Discover), cell types in
+        ``obs['author_cell_type_level_1']``, gene symbols in ``var['gene_symbol']``.
 
     Returns
     -------
     AnnData
+
+    References
+    ----------
+    Janesick et al. (2023), Nat. Commun. https://doi.org/10.1038/s41467-023-43458-x
+
+    Lee et al. (2026), Exp. Hematol. Oncol. https://doi.org/10.1186/s40164-025-00740-6
     """
     import anndata as ad
 
