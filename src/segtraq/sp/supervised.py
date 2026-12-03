@@ -80,7 +80,7 @@ def mutually_exclusive_coexpression_rate(
         Maximum ratio of observed to expected co-expression in the reference
         for a candidate pair to be considered mutually exclusive.
     inplace : bool, default=True
-        If True, store the result in
+        If True, store the table in
         `sdata.tables[tables_key].uns["mutually_exclusive_coexpression_rate"]`.
 
     Returns
@@ -95,6 +95,8 @@ def mutually_exclusive_coexpression_rate(
         positive association in the spatial data. `pvalue` is the one-sided
         Fisher exact p-value and `pvalue_adj` its Benjamini-Hochberg-adjusted
         value. `coexpression_fraction` is the fraction of cells expressing both genes.
+        If `inplace=True`, also stored in
+        `sdata.tables[tables_key].uns["mutually_exclusive_coexpression_rate"]`.
     """
     adata = sdata.tables[tables_key]
     columns = ["gene1", "gene2", "odds_ratio", "pvalue", "pvalue_adj", "a", "b", "c", "d", "coexpression_fraction"]
@@ -344,17 +346,23 @@ def contamination_strength(
         Key in `adata.obsp` containing a cell x cell adjacency / connectivity
         matrix that defines the spatial neighborhood.
     inplace : bool, default=True
-        If True, store `contamination_strength` in `.obs` and the strength and
-        evaluable-cell matrices in `.uns` of the selected table.
+        If True, store `contamination_strength` in `sdata.tables[tables_key].obs` and the matrices in
+        `sdata.tables[tables_key].uns["contamination_strength_matrix"]` and
+        `sdata.tables[tables_key].uns["contamination_evaluable_cells_matrix"]`.
 
     Returns
     -------
-    per_cell_df : pandas.DataFrame
-        Per-cell contamination strength.
-    contamination_strength_matrix_df : pandas.DataFrame
-        Source-target matrix with mean source-specific contamination strength.
-    contamination_evaluable_cells_matrix_df : pandas.DataFrame
-        Source-target matrix with the number of evaluable target cells per pair.
+    per_cell_df : pd.DataFrame
+        One row per cell with `tables_cell_id_key` and `contamination_strength`.
+    contamination_strength_matrix_df : pd.DataFrame
+        Mean contamination strength per source (rows) and target (columns) cell type.
+    contamination_evaluable_cells_matrix_df : pd.DataFrame
+        Number of evaluable target cells per source (rows) and target (columns) cell type.
+
+    If `inplace=True`, `contamination_strength` is also stored in `sdata.tables[tables_key].obs` and the matrices
+    in `sdata.tables[tables_key].uns["contamination_strength_matrix"]` and
+    `sdata.tables[tables_key].uns["contamination_evaluable_cells_matrix"]`. If the table has no spatial neighbor
+    graph (`neighbors_key`), a Delaunay graph is computed and added to the table in any case.
     """
     contamination_strength_matrix_key = "contamination_strength_matrix"
     contamination_evaluable_cells_matrix_key = "contamination_evaluable_cells_matrix"
@@ -607,15 +615,16 @@ def marker_balanced_accuracy(
         Key in `adata.obsp` containing a cell x cell adjacency / connectivity
         matrix that defines the spatial neighborhood.
     inplace : bool, default=True
-        If True, store marker purity results in `sdata.tables[tables_key].obs`.
+        If True, store the returned columns in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
-    pandas.DataFrame
-        Cell identifier (`tables_cell_id_key`) and:
-            - ``marker_balanced_accuracy``
-            - ``n_evaluated_positive_markers``
-            - ``n_evaluated_negative_markers``
+    pd.DataFrame
+        One row per cell with `tables_cell_id_key`, `marker_balanced_accuracy`,
+        `n_evaluated_positive_markers` and `n_evaluated_negative_markers`.
+        If `inplace=True`, the columns are also stored in `sdata.tables[tables_key].obs`. If the
+        table has no spatial neighbor graph (`neighbors_key`), a Delaunay graph is computed and
+        added to the table in any case.
     """
     adata = sdata.tables[tables_key]
 
@@ -802,16 +811,14 @@ def rctd_contamination(
         UMI_min=10 and UMI_min_sigma=100. User-provided settings override
         these values. All other arguments use RCTD defaults.
     inplace : bool, default=True
-        If True, store `rctd_contamination` in
-        `sdata.tables[tables_key].obs`.
+        If True, store `rctd_contamination` in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
-    pandas.DataFrame
-        One row per cell with columns `tables_cell_id_key`
-        and `rctd_contamination`.
-        Cells excluded by RCTD, non-converged fits, and fits with invalid or
-        zero-total weights receive NaN.
+    pd.DataFrame
+        One row per cell with `tables_cell_id_key` and `rctd_contamination`. Cells that RCTD excludes
+        or cannot fit get NaN.
+        If `inplace=True`, `rctd_contamination` is also stored in `sdata.tables[tables_key].obs`.
 
     Notes
     -----

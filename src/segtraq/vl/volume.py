@@ -81,12 +81,14 @@ def vertical_signal_integrity_per_cell(
     ovrlpy_analyse_kwargs : dict or None, default=None
         Additional keyword arguments passed to `ovrlpy.Ovrlp.analyse` if `ovrlp=None`.
     inplace : bool, default=True
-        Whether to add the results to `sdata.tables[tables_key].obs`.
+        If True, store `vertical_signal_integrity` in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
-        DataFrame with columns [tables_cell_id_key, "vertical_signal_integrity"].
+        One row per cell with `tables_cell_id_key` and `vertical_signal_integrity`.
+        If `inplace=True`, `vertical_signal_integrity` is also stored in
+        `sdata.tables[tables_key].obs`.
 
     References
     ----------
@@ -228,13 +230,14 @@ def similarity_top_bottom(
     parallel_backend : str, default="threading"
         Backend used by joblib for parallelization.
     inplace : bool, default=True
-        Whether to add the results to `sdata.tables[tables_key].obs`.
+        If True, store the returned columns in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
-        DataFrame with `tables_cell_id_key`, `similarity_top_bottom` and
+        One row per cell with `tables_cell_id_key`, `similarity_top_bottom` and
         `similarity_top_bottom_p_value`.
+        If `inplace=True`, the columns are also stored in `sdata.tables[tables_key].obs`.
 
     References
     ----------
@@ -397,12 +400,14 @@ def fraction_heterotypic_overlap(
             has NA/unknown type, its overlap fraction is set to NaN.
           - "treat_as_label": convert NA to `unknown_label` and treat it as a valid category.
     inplace : bool, default=True
-        Whether to merge the aggregated per-cell result into `sdata.tables[tables_key].obs`.
+        If True, store the returned columns in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
-        DataFrame with columns [tables_cell_id_key, "heterotypic_overlap_area", "heterotypic_overlap_fraction"].
+        One row per cell with `tables_cell_id_key`, `heterotypic_overlap_area` and
+        `heterotypic_overlap_fraction`.
+        If `inplace=True`, the columns are also stored in `sdata.tables[tables_key].obs`.
     """
     if unknown_policy not in {"exclude", "treat_as_label"}:
         raise ValueError(f"unknown_policy must be one of {{'exclude','treat_as_label'}}. Got: {unknown_policy}")
