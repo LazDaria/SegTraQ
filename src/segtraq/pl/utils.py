@@ -129,7 +129,7 @@ def _sample_anomaly_scores(
 
     Parameters
     ----------
-    metrics : pandas.DataFrame
+    metrics : pd.DataFrame
         One row per sample, one column per summary metric (e.g. sample-level values from
         ``table.uns`` or medians of per-cell values from ``table.obs``).
     directions : dict of str to int
@@ -145,9 +145,9 @@ def _sample_anomaly_scores(
 
     Returns
     -------
-    z : pandas.DataFrame
+    z : pd.DataFrame
         Direction-corrected z-scores (samples x metrics), before clipping and filling.
-    anomaly_score : pandas.Series
+    anomaly_score : pd.Series
         Mean anomaly score per sample; higher is more anomalous (about 0.5 is typical).
     """
     from scipy.stats import median_abs_deviation

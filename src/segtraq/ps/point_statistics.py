@@ -56,7 +56,7 @@ def percentage_transcripts_in_compartments(
         Gene prefixes excluded when `genes=None`. By default (``("MT-", "RPL", "RPS")``), mitochondrial
         and ribosomal genes are excluded. Has no effect when `genes` is
         explicitly specified. Set to None to use all genes.
-    cell_type_key : str
+    cell_type_key : str, default="transferred_cell_type"
         Column in `sdata.tables[tables_key].obs` with cell-type labels.
     cell_type_query : str, list[str] or None, default=None
         If provided, compute the metric only for cells whose `cell_type_key` matches these label(s).
@@ -349,7 +349,7 @@ def distance_to_centroid(
     exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
         Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
         and ribosomal genes are excluded.
-    cell_type_key : str
+    cell_type_key : str, default="transferred_cell_type"
         Column in `sdata.tables[tables_key].obs` with cell-type labels.
     cell_type_query : str, list[str] or None, default=None
         If provided, compute the metric only for cells whose `cell_type_key` matches these label(s).

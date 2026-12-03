@@ -395,7 +395,7 @@ def _join_points_regions(
     pts_joined : geopandas.GeoDataFrame
         Points with assigned region ids in column "region_id" (and geometry).
         Points that do not intersect any region have NA in "region_id" (because join is left).
-    counts : pandas.DataFrame
+    counts : pd.DataFrame
         Region x gene count matrix (rows = all regions from shapes index, columns = all genes).
     """
     transcripts = _get_filtered_points_df(
@@ -836,9 +836,9 @@ def _get_neighborhood_counts(
 
     Returns
     -------
-    pandas.DataFrame
+    pd.DataFrame
         Cell x gene count matrix for neighborhood transcripts.
-    pandas.Series
+    pd.Series
         Number of neighbors for each focal cell.
     """
     pts = _get_filtered_points_df(

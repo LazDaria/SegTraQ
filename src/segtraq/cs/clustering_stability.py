@@ -56,7 +56,7 @@ def connectedness(
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     resolution : float or list of float, default=0.2
         The resolution parameter(s) for Leiden clustering.
-    use_weights : bool
+    use_weights : bool, default=False
         Use edge weights to evaluate connectedness. If false, fraction of
         equal neighbors is used.
     min_cluster_size : int, default=10

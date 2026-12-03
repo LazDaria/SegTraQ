@@ -190,7 +190,7 @@ def _assign_celltype_by_pearson(
     ----------
     adata : AnnData
         Query dataset after normalization and log1p transformation.
-    ref_mean_df : pandas.DataFrame
+    ref_mean_df : pd.DataFrame
         Reference mean expression profiles with cell types as rows and genes as columns.
     tables_cell_id_key : str, default="cell_id"
         Column in `adata.obs` containing unique cell identifiers.
@@ -199,7 +199,7 @@ def _assign_celltype_by_pearson(
 
     Returns
     -------
-    pandas.DataFrame
+    pd.DataFrame
         DataFrame with columns `tables_cell_id_key`, `"transferred_cell_type"`,
         and `"pearson_score"`.
     """
@@ -552,7 +552,7 @@ def run_label_transfer(
     gn_max : float, default=np.inf
         Maximum number of detected genes allowed for a cell to be retained.
     cell_type_key : str, default="transferred_cell_type"
-        Column name used to store transferred labels in the query table's `.obs`.
+        Column of `sdata.tables[tables_key].obs` in which the transferred cell types are stored.
     ref_gene_key : str or None, default=None
         Column in `adata_ref.var` with the gene names. If None, `adata_ref.var_names` are used.
     use_hvg : bool or None, default=None
@@ -2575,7 +2575,7 @@ def _filter_control_and_low_quality_transcripts(
 
     Returns
     -------
-    sd.SpatialData
+    SpatialData
         SpatialData object with filtered transcript points and control genes
         removed from the expression table.
     """
