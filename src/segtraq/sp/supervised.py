@@ -37,23 +37,14 @@ def mutually_exclusive_coexpression_rate(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Assess unexpected co-expression of reference-defined mutually exclusive markers.
+    Test whether genes that are not co-expressed in the reference are co-expressed in the cells.
 
-    Candidate gene pairs are derived from reciprocal positive/negative marker
-    relationships between pairs of reference cell types. Positive markers must
-    be detected in at least `min_pos_frac` of cells of their corresponding
-    reference cell type. Pairs that are positive markers of the same cell type
-    are excluded.
-
-    Candidate pairs are retained as mutually exclusive if their observed
-    co-expression in the reference is at most `max_ref_coexpression_ratio`
-    times the co-expression expected under independence.
-
-    For each retained pair, co-expression in the spatial data is summarized
-    using a 2x2 detection table. A one-sided Fisher's exact test evaluates
-    whether the genes are positively associated in the spatial data
-    (odds ratio > 1). P-values are corrected across all tested pairs using
-    the Benjamini-Hochberg procedure.
+    A gene pair is tested if, for two cell types A and B, the first gene is a positive marker of A
+    and a negative marker of B and the second gene vice versa, each positive marker is detected in
+    at least `min_pos_frac` of the cells of its type, and the two genes are co-expressed in the
+    reference at most `max_ref_coexpression_ratio` times as often as expected under independence.
+    For each pair, a one-sided Fisher's exact test on the detection of the two genes in the cells
+    tests for co-expression; p-values are corrected with Benjamini-Hochberg.
 
     Parameters
     ----------
@@ -311,33 +302,15 @@ def contamination_strength(
     inplace: bool = True,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """
-    Compute local negative-marker contamination per cell and per source-target
-    cell-type pair.
+    Estimate the fraction of each cell's transcripts that come from neighboring cells of other types.
 
-    A gene is considered a locally relevant contamination marker for a target
-    cell if it is:
-    1. a negative marker of the target cell type, and
-    2. a positive marker of at least one neighboring source cell type.
-
-    If `require_neighbor_expression=True`, the gene must additionally be detected
-    in at least one neighboring cell of the corresponding source cell type.
-
-    Per-cell outputs (written to `adata.obs`):
-        - contamination_strength:
-            contamination_counts divided by the total transcript counts of the focal cell.
-            This estimates the fraction of assigned transcripts that correspond to
-            plausible local contamination.
-
-    Source-target summaries (written to `adata.uns`):
-        - contamination_strength_matrix:
-            Directed source-to-target matrix. Entry (c_src, c_tgt) is the mean
-            source-specific contamination strength across evaluable target cells
-            of type c_tgt with nonzero total counts.
-        - contamination_evaluable_cells_matrix:
-            Directed source-to-target matrix. Entry (c_src, c_tgt) is the number
-            of target cells for which contamination from source type c_src could
-            be evaluated.
-
+    The contamination markers of a cell are the negative markers of its type that are positive
+    markers of a neighboring cell type (with `require_neighbor_expression=True`, they must also be
+    detected in a neighboring cell of that type). The contamination strength is the number of
+    transcripts of these markers divided by the transcripts of the cell, stored in `obs`. The mean
+    per source and target cell type is stored in `uns["contamination_strength_matrix"]` and the
+    number of evaluable cells in `uns["contamination_evaluable_cells_matrix"]` (see
+    :func:`segtraq.pl.contamination_matrix`).
 
     Parameters
     ----------
@@ -595,19 +568,12 @@ def marker_balanced_accuracy(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Compute per-cell marker purity using balanced accuracy.
+    Score how well the markers detected in each cell fit its cell type.
 
-    For each cell of type c:
-        - positive markers of c are expected to be expressed
-        - relevant negative markers are negative markers of c that are also
-          positive markers of neighboring cell types
-
-    The score combines:
-        - positive_marker_recall: fraction of expected positive markers expressed
-          (analogous to recall/sensitivity at the marker-level)
-        - negative_marker_avoidance: fraction of relevant negative markers avoided
-          (analogous to specificity at the marker-level)
-        - marker_balanced_accuracy: mean of sensitivity and specificity
+    The balanced accuracy is the mean of the fraction of positive markers of the cell's type that are
+    detected (`positive_marker_recall`) and the fraction of relevant negative markers that are not
+    detected (`negative_marker_avoidance`). Relevant negative markers are negative markers of the
+    cell's type that are positive markers of a neighboring cell type.
 
     Parameters
     ----------
@@ -796,15 +762,12 @@ def rctd_contamination(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Estimate expression mixture using RCTD weights outside the dominant type.
+    Estimate the contribution of other cell types to each cell with RCTD.
 
-    RCTD is run in full mode to estimate contributions from all reference
-    cell types. For each cell, weights are normalized to sum to one and
-    rctd_contamination is computed as one minus the largest normalized weight.
-
-    Higher values indicate a larger estimated contribution outside the
-    dominant reference type. The score measures reference-dependent expression
-    mixture.
+    RCTD (Python implementation rctd-py) is run in full mode, which estimates the weight of every
+    reference cell type in each cell. The score is one minus the largest weight after normalizing the
+    weights to sum to one: 0 means that one cell type explains the cell, higher values a mixed
+    profile.
 
     Parameters
     ----------
@@ -853,6 +816,10 @@ def rctd_contamination(
     Notes
     -----
     Requires the optional package `rctd-py`.
+
+    References
+    ----------
+    Cable et al. (2022), Nat. Biotechnol. https://doi.org/10.1038/s41587-021-00830-w
     """
     try:
         from rctd import RCTDConfig, Reference, run_rctd

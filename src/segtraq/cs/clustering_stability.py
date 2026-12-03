@@ -36,17 +36,16 @@ def connectedness(
     n_jobs: int | None = None,
 ) -> float:
     """
-    Compute cluster connectedness for different Leiden clustering resolutions
-    and report the best (highest) one.
-    If a cell_type_key is provided, compute the connectedness for that clustering only.
+    Compute how well cell labels agree with the expression neighbors of the cells.
 
-    Connectedness measures how many of a cell's neighbors in the kNN graph share its
-    label. The per-cell values are averaged per cluster, and the per-cluster means
-    are averaged with equal weight, so that one dominant cluster cannot dominate the
-    score. Clusters smaller than `min_cluster_size` are left out of this average. The
-    result is corrected for chance: 1 means every neighbor shares the cell's label,
-    about 0 means no better than randomly assigned labels, and negative values mean
-    worse than random.
+    For each cell, connectedness is the fraction of its neighbors in the kNN graph (in PCA space) that
+    share its label. The values are averaged per cluster, the cluster means are averaged with equal
+    weight, and the result is corrected for chance: 1 means that all neighbors share the label, 0 that
+    they do so as often as expected by chance, and negative values less often. Clusters with fewer
+    than `min_cluster_size` cells and cells without a label are not scored.
+
+    The labels are taken from `cell_type_key`. If it is None, the cells are clustered with Leiden at
+    `resolution` (default 0.2); if several resolutions are given, the highest connectedness is returned.
 
     Parameters
     ----------
@@ -193,8 +192,13 @@ def silhouette_score(
     n_jobs: int | None = None,
 ) -> float:
     """
-    Compute the silhouette score for different resolutions and report the best one.
-    If a cell_type_key is provided, compute the silhouette score for provided labels.
+    Compute the silhouette score of cell labels in the PCA space of the expression.
+
+    The score ranges from -1 to 1; higher values mean that cells are closer to cells with the same
+    label than to cells with other labels.
+
+    The labels are taken from `cell_type_key`. If it is None, the cells are clustered with Leiden at
+    `resolution` (default 0.2); if several resolutions are given, the highest score is returned.
 
     Parameters
     ----------
@@ -203,8 +207,8 @@ def silhouette_score(
         cell x gene table (`tables`).
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
-    resolution : float, default=0.2
-        The resolution parameter for Leiden clustering.
+    resolution : float or list of float, default=0.2
+        The resolution parameter(s) for Leiden clustering.
     metric : str, default="euclidean"
         The metric to use for silhouette score calculation.
     tables_key : str, default="table"

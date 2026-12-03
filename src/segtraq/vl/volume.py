@@ -37,10 +37,10 @@ def vertical_signal_integrity_per_cell(
     """
     Compute the mean vertical signal integrity (VSI) of ovrlpy per cell.
 
-    If `ovrlp` is provided, the existing `ovrlpy.Ovrlp` object is used directly. If
-    `ovrlp=None`, ovrlpy is run internally. For each transcript, the
-    VSI value is read from the ovrlpy object and then averaged across transcripts
-    belonging to each cell.
+    ovrlpy compares the expression at the top and the bottom of the tissue section at each position;
+    a low VSI means that they differ, for example where cells overlap. The VSI is computed from the
+    transcripts alone, independent of the segmentation, and averaged over the transcripts of each
+    cell. If `ovrlp` is None, ovrlpy is run first; it needs z positions in µm.
 
     Parameters
     ----------
@@ -87,6 +87,10 @@ def vertical_signal_integrity_per_cell(
     -------
     pd.DataFrame
         DataFrame with columns [tables_cell_id_key, "vertical_signal_integrity"].
+
+    References
+    ----------
+    Tiesmeyer et al. (2026), Nat. Biotechnol. https://doi.org/10.1038/s41587-026-03004-8
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs
@@ -157,17 +161,15 @@ def similarity_top_bottom(
     parallel_backend: str = "threading",
     inplace: bool = True,
 ) -> pd.DataFrame:
-    """Compute PFlog1pPF cosine similarity between the bottom and top of each cell.
+    """Compare the expression of the top and the bottom of each cell.
 
-    Transcripts are split into bottom and top regions using within-cell z-quantiles,
-    optionally after correcting global z-drift. The resulting count profiles are
-    transformed with PFlog1pPF (shifted CLR) and compared using cosine similarity;
-    larger values indicate more similar transcript composition across cell depth.
-
-    If `n_permutations >= 100`, a conditional permutation test pools the bottom and
-    top counts and reallocates transcripts while preserving both region totals.
-    The lower-tail p-value quantifies whether the observed similarity is smaller
-    than expected under a shared-composition null model.
+    The transcripts in the lowest and highest `q` fraction of each cell's z positions form the
+    bottom and top profiles, by default after removing a global z drift of the tissue. Both are
+    transformed with PFlog1pPF and compared by cosine similarity. The score is this similarity minus
+    its mean under a permutation null that redistributes the pooled transcripts between top and
+    bottom: 0 means as similar as expected by chance, negative values less similar, as expected for
+    stacked cells. The lower-tail permutation p-value tests whether top and bottom are less similar
+    than expected.
 
     Parameters
     ----------
@@ -231,8 +233,12 @@ def similarity_top_bottom(
     Returns
     -------
     pd.DataFrame
-        DataFrame with `tables_cell_id_key` and `similarity_top_bottom`. If
-        `n_permutations >= 100`, `similarity_top_bottom_p_value` is also returned.
+        DataFrame with `tables_cell_id_key`, `similarity_top_bottom` and
+        `similarity_top_bottom_p_value`.
+
+    References
+    ----------
+    Booeshaghi et al. (2022), bioRxiv. https://doi.org/10.1101/2022.05.06.490859
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs
@@ -359,21 +365,13 @@ def fraction_heterotypic_overlap(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Compute cross-depth heterotypic overlap fraction per cell using one representative polygon per cell
-    (chosen as the polygon with the largest area across z layers).
+    Compute how much each cell overlaps with cells of another type in other z layers.
 
-    For a representative polygon i (cell_id, z_layer) with geometry P_i and type t_i:
-
-        overlap_area_i = Area( P_i ∩ Union_{j: z_j != z_i, id_j != id_i, t_j != t_i} P_j )
-        overlap_fraction_i = overlap_area_i / Area(P_i)
-
-    Candidates are restricted to bbox-overlapping polygons via a spatial index.
-
-    Unknown/NA types:
-      - unknown_policy="exclude": cells with NA/unknown type return NaN, and unknown-type
-        candidates are excluded from overlap.
-      - unknown_policy="treat_as_label": NA is replaced by `unknown_label` and treated as a
-        real category.
+    Requires a 3D segmentation with one boundary per cell and z layer (`shapes_key_list`), such as
+    Proseg. The largest boundary of each cell is intersected with the boundaries of cells of a
+    different type in the other z layers; the overlap area and its fraction of the cell area are
+    returned. Cells without a type are excluded (`unknown_policy="exclude"`) or treated as a type of
+    their own (`unknown_policy="treat_as_label"`).
 
     Parameters
     ----------

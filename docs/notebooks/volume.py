@@ -170,7 +170,7 @@ plt.show()
 # %% [markdown]
 # ## Vertical signal integrity
 # 
-# [ovrlpy](https://doi.org/10.1101/2025.01.13.632601) identifies regions where transcript
+# [ovrlpy](https://doi.org/10.1038/s41587-026-03004-8) identifies regions where transcript
 # neighborhoods in the top and bottom part of the tissue section differ in composition. The resulting
 # vertical signal integrity (VSI) is high where top and bottom agree and low where cells overlap. It is
 # computed from the transcripts alone, independent of the segmentation. `vertical_signal_integrity_per_cell`

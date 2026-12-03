@@ -36,13 +36,10 @@ def match_nuclei_to_cells(
     parallel_backend: str = "threading",
     inplace: bool = True,
 ) -> DataFrame:
-    """Compute the best-matching nucleus for each cell.
+    """Match each cell to the nucleus that overlaps it most.
 
-    Matching is based on Intersection-over-Union (IoU) or nucleus fraction
-    (area(cell ∩ nucleus) / area(nucleus)). Candidate nuclei are identified by
-    spatial overlap, and the highest-scoring nucleus is retained for each cell.
-    The final result also enforces a one-to-one assignment so that a nucleus is
-    not matched to multiple cells.
+    The overlap is measured as intersection over union (IoU) or as nucleus fraction,
+    area(cell ∩ nucleus) / area(nucleus) (`select_by`). Each nucleus is matched to at most one cell.
 
     Parameters
     ----------
@@ -176,13 +173,13 @@ def similarity_nucleus_cell(
     n_permutations: int = 200,
     random_state: int | None = 42,
 ) -> pd.DataFrame:
-    """Compare whole-cell and matched-nucleus profiles using PFlog1pPF cosine similarity.
+    """Compare the expression of each cell with the expression inside its matched nucleus.
 
-    The whole-cell expression profile is compared with the transcript profile
-    inside its matched nucleus after PFlog1pPF transformation. Because the cell
-    and nucleus profiles can share transcripts, the permutation null preserves
-    their observed transcript overlap. A lower-tail permutation p-value tests
-    whether the observed similarity is smaller than expected under this null.
+    Both count profiles are transformed with PFlog1pPF and compared by cosine similarity. The score
+    is this similarity minus its mean under a permutation null that keeps the numbers of shared and
+    region-specific transcripts: 0 means as similar as expected by chance, negative values less
+    similar. The lower-tail permutation p-value tests whether the profiles are less similar than
+    expected.
 
     Parameters
     ----------
@@ -247,6 +244,10 @@ def similarity_nucleus_cell(
     pd.DataFrame
         One row per cell with nucleus-match information, null-corrected
         nucleus-cell similarity, and its permutation p-value.
+
+    References
+    ----------
+    Booeshaghi et al. (2022), bioRxiv. https://doi.org/10.1101/2022.05.06.490859
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs
@@ -445,13 +446,13 @@ def similarity_nucleus_cytoplasm(
     n_permutations: int = 200,
     random_state: int | None = 42,
 ) -> pd.DataFrame:
-    """Compare matched nuclear and cytoplasmic profiles using PFlog1pPF cosine similarity.
+    """Compare the expression of the nucleus and the cytoplasm of each cell.
 
-    For each cell, transcripts are separated into those inside the matched
-    nucleus and those in the remaining cytoplasmic region. The two count profiles
-    are PFlog1pPF-transformed before cosine similarity is computed. When
-    `n_permutations >= 100`, a lower-tail permutation p-value tests whether the
-    observed similarity is smaller than expected under a shared-profile null.
+    The transcripts of a cell are split into those inside its matched nucleus and the rest. Both
+    count profiles are transformed with PFlog1pPF and compared by cosine similarity. The score is
+    this similarity minus its mean under a permutation null that redistributes the pooled transcripts
+    between the two regions: 0 means as similar as expected by chance, negative values less similar.
+    The lower-tail permutation p-value tests whether the profiles are less similar than expected.
 
     Parameters
     ----------
@@ -516,8 +517,12 @@ def similarity_nucleus_cytoplasm(
     Returns
     -------
     pd.DataFrame
-        One row per cell with nucleus-match information and null-calibrated
-        nucleus-cytoplasm similarity score and its permutation p-value.
+        One row per cell with nucleus-match information, null-corrected
+        nucleus-cytoplasm similarity, and its permutation p-value.
+
+    References
+    ----------
+    Booeshaghi et al. (2022), bioRxiv. https://doi.org/10.1101/2022.05.06.490859
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs
@@ -698,14 +703,14 @@ def border_admixture_score(
     parallel_backend: str = "threading",
     inplace: bool = True,
 ) -> pd.DataFrame:
-    """Return null-corrected border admixture improvement and permutation p-value.
+    """Measure how much the border of each cell resembles its neighboring cells.
 
-    The metric asks whether a cell's border profile is better explained as a
-    mixture of its center and neighboring-cell expression than by its center
-    alone. The mixture coefficient is fitted between the center and neighborhood
-    profiles, and the resulting improvement quantifies how much adding the neighborhood
-    component improves the border fit. The observed improvement is calibrated against
-    a permutation null, with bootstrap confidence intervals used to summarize uncertainty.
+    Each cell is split into a center and a border region. The border expression is fitted as a
+    mixture of the center and the neighborhood expression, and the improvement over a fit with the
+    center alone is computed. The score is this improvement minus its mean under a permutation null
+    that redistributes the transcripts between center and border: 0 means as much neighbor signal at
+    the border as expected by chance, positive values more. The upper-tail permutation p-value tests
+    whether the border contains more neighbor signal than expected.
 
     Parameters
     ----------

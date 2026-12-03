@@ -32,7 +32,7 @@ def celltype_proportions(
     save: str | None = None,
 ) -> pd.DataFrame:
     """
-    Plots a stacked barplot of cell type proportions per segmentation method.
+    Plot the cell-type composition of each segmentation method as stacked bars.
 
     Parameters
     ----------
@@ -122,10 +122,10 @@ def umap(
     save: str | None = None,
 ) -> pd.DataFrame:
     """
-    UMAP scatter plots per segmentation method, colored by a specified column.
-    One global legend or colorbar is used.
+    Plot a UMAP per segmentation method, colored by a column of `obs`.
 
-    The UMAP coordinates have to be computed beforehand, for example with `scanpy.tl.umap`.
+    All panels share one legend or colorbar. The UMAP coordinates have to be computed beforehand, for
+    example with `scanpy.tl.umap`.
 
     Parameters
     ----------
@@ -277,7 +277,7 @@ def boxplot_combined(
     save: str | None = None,
 ) -> pd.DataFrame:
     """
-    Combined boxplot with all methods overlaid, with cell types on the x-axis.
+    Plot a metric per cell type as boxplots, with all segmentation methods in one panel.
 
     Parameters
     ----------
@@ -368,7 +368,7 @@ def boxplot(
     save: str | None = None,
 ) -> pd.DataFrame:
     """
-    Boxplots per segmentation method, with cell types on the x-axis.
+    Plot a metric per cell type as boxplots, with one panel per segmentation method.
 
     Parameters
     ----------
@@ -812,7 +812,7 @@ def transcript_distribution_across_space(
     points_key: str = "transcripts",
 ) -> plt.Axes | list[plt.Axes]:
     """
-    Plot the marginal distribution of transcripts along one or more spatial axes.
+    Plot the distribution of the transcripts along one or more spatial axes.
 
     Parameters
     ----------
@@ -889,10 +889,9 @@ def feature_distribution_across_space(
     tables_key: str = "table",
 ) -> list[list[plt.Axes]]:
     """
-    Plot the distribution of one or more obs features across spatial axes.
+    Plot one or more columns of `obs` along one or more spatial axes.
 
-    For each feature, one subplot per axis is shown, arranged as a grid of
-    shape (n_features, n_axes).
+    One subplot is drawn per column and axis.
 
     Parameters
     ----------

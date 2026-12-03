@@ -38,10 +38,10 @@ def percentage_transcripts_in_compartments(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    For each cell, compute the percentage of transcripts assigned to that cell that fall in:
-      - nucleus overlap region: cell ∩ matched_nucleus
-      - cytoplasm region: cell - matched_nucleus (i.e. inside cell but not in nucleus overlap)
-      - outside cell: not inside the assigned cell polygon
+    Compute the percentage of each cell's transcripts in its nucleus, its cytoplasm and outside it.
+
+    The nucleus is the part of the cell that overlaps its matched nucleus, the cytoplasm the rest of
+    the cell. Outside counts the transcripts assigned to the cell that lie outside its boundary.
 
     Notes
     -----
@@ -325,13 +325,12 @@ def distance_to_centroid(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Compute the Euclidean distance between (i) the mean transcript coordinate per cell and
-    (ii) a centroid derived from either cell or nucleus shapes.
+    Compute the distance between the mean position of each cell's transcripts and a centroid.
 
-    If `centroid_region="cell"`, distances are measured to the centroid of `sdata.shapes[shapes_key]`.
-    If `centroid_region="nucleus"`, each cell is first matched to a nucleus (see `select_by`,
-    `min_intersection_area`) and distances are measured to that nucleus centroid. Optionally,
-    transcripts can be restricted to lie within the cell boundary (`restrict_to_within_boundary=True`).
+    The centroid is that of the cell or of its matched nucleus (`centroid_region`). Transcripts spread
+    evenly around the centroid give a small distance, even if they lie far from it; a large distance
+    means that the transcripts are concentrated in one part of the cell. A normalized version divides the
+    distance by the square root of the cell area.
 
     Parameters
     ----------
@@ -563,18 +562,11 @@ def distance_to_membrane(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Compute the mean transcript distance to the boundary ("membrane") of either the cell or
-    the matched nucleus.
+    Compute the mean distance of each cell's transcripts to a boundary.
 
-    For each transcript, the distance is measured to the boundary of the selected polygon:
-    - `membrane_region="cell"`: uses `sdata.shapes[shapes_key]`.
-    - `membrane_region="nucleus"`: matches each cell to a nucleus (see `select_by`,
-    `min_intersection_area`) and uses the boundary of that nucleus for all transcripts
-    assigned to the cell.
-
-    Distances can be returned as signed (positive inside/on the polygon, negative outside),
-    optionally restricted to transcripts within the boundary, and aggregated per cell
-    (mean distance). A normalized version divides by `sqrt(cell_area)` as a length scale.
+    The boundary is that of the cell or of its matched nucleus (`membrane_region`). With
+    `signed=True`, distances are positive inside and negative outside the boundary. A normalized
+    version divides the distance by the square root of the cell area.
 
     Parameters
     ----------
@@ -833,13 +825,10 @@ def membrane_distance_skewness(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Compute per-cell skewness of transcript distances to the cell boundary (membrane),
-    using only transcripts that are geometrically within/on the cell polygon.
+    Compute the skewness of the distances of each cell's transcripts to its boundary.
 
-    The function optionally filters by `cell_type_query`, selects non-background transcripts
-    assigned to those cells (optionally by `genes`), keeps transcripts inside or on the cell polygon,
-    computes their distance to the polygon boundary, and aggregates these distances per cell to obtain
-    skewness, returning NaN for mean and skewness when fewer than min_transcripts are available.
+    Only transcripts inside the cell are used. Cells with fewer than `min_transcripts` transcripts
+    get NaN.
 
     Parameters
     ----------
