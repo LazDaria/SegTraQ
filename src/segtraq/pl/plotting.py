@@ -40,18 +40,24 @@ def celltype_proportions(
         A dictionary mapping segmentation method names to SegTraQ objects.
     celltype_col : str
         The column name in `adata.obs` that contains cell type labels.
-    ct_palette : Mapping[str, str] | None, optional
+    ct_palette : Mapping[str, str] or None, default=None
         A mapping from cell type names to colors. If None, a default palette is used.
-    title : str, optional
+    title : str, default="Cell-type proportions"
         The title of the plot.
-    table_key : str, optional
+    table_key : str, default="table"
         The key to access the AnnData table in the SegTraQ object.
-    include_zeros : bool, optional
+    include_zeros : bool, default=True
         Whether to include cell types with zero counts in the plot.
-    missing_label : str, optional
+    missing_label : str, default="None"
         The label to use for missing cell type annotations.
-    save : str | None, optional
+    save : str or None, default=None
         If provided, the path to save the plot. If None, the plot is shown.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Number of cells per cell type and method, with the columns `Segmentation Method`,
+        `Cell Type` and `Count`.
     """
     # converting the dictionary of SegTraQ objects to a dictionary of AnnData objects
     method_to_adata = {method: stq.sdata.tables[table_key] for method, stq in method_to_segtraq.items()}
@@ -118,6 +124,41 @@ def umap(
     """
     UMAP scatter plots per segmentation method, colored by a specified column.
     One global legend or colorbar is used.
+
+    The UMAP coordinates have to be computed beforehand, for example with `scanpy.tl.umap`.
+
+    Parameters
+    ----------
+    method_to_segtraq : dict of str to SegTraQ
+        Segmentation methods to plot, mapping each method name to its SegTraQ object.
+    color : str
+        Column of `.obs` used to color the cells. Categorical columns get one color per category,
+        numeric columns a shared color scale.
+    palette : Mapping of str to str or None, default=None
+        Colors of the categories. If None, the `tab20` colormap is used. Categories that are not
+        in `palette` are shown in gray.
+    table_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
+    umap_key : str, default="X_umap"
+        Key of the UMAP coordinates in `.obsm`.
+    point_size : float, default=6.0
+        Size of the points.
+    figsize : tuple of float or None, default=None
+        Size of the figure. If None, 6 x 7 inches per panel.
+    cols : int, default=3
+        Number of panels per row.
+    legend : bool, default=False
+        Whether to show a legend (categorical columns) or a colorbar (numeric columns).
+    cmap : str, default="viridis"
+        Colormap for numeric columns.
+    save : str or None, default=None
+        If provided, the path of the file to save the figure to. If None, the plot is shown.
+
+    Returns
+    -------
+    pandas.DataFrame
+        UMAP coordinates (`x`, `y`) and `color` of all cells, with the method in the column
+        `Segmentation Method`.
     """
     # convert SegTraQ → AnnData
     method_to_adata = {method: stq.sdata.tables[table_key] for method, stq in method_to_segtraq.items()}
@@ -246,20 +287,26 @@ def boxplot_combined(
         The column name in `adata.obs` that contains cell type labels.
     value_key : str
         The column name in `adata.obs` that contains the values to plot.
-    method_palette : Mapping[str, str] | None, optional
+    method_palette : Mapping[str, str] or None, default=None
         A mapping from segmentation method names to colors. If None, a default palette is used.
-    table_key : str, optional
+    table_key : str, default="table"
         The key to access the AnnData table in the SegTraQ object.
-    x_order : list[str] | None, optional
+    x_order : list[str] or None, default=None
         The order of cell types on the x-axis. If None, cell types are sorted alphabetically.
-    title : str | None, optional
+    title : str or None, default=None
         The title of the plot. If None, a default title is used.
-    dropna : bool, optional
+    dropna : bool, default=True
         Whether to drop NaN values in the value column.
-    missing_label : str, optional
+    missing_label : str, default="None"
         The label to use for missing cell type annotations.
-    save : str | None, optional
+    save : str or None, default=None
         If provided, the path to save the plot. If None, the plot is shown.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Plotted values, with the columns `Segmentation Method`, `Cell Type`, `value` and
+        `variable`.
     """
     method_to_adata = {method: stq.sdata.tables[table_key] for method, stq in method_to_segtraq.items()}
 
@@ -331,20 +378,26 @@ def boxplot(
         The column name in `adata.obs` that contains cell type labels.
     value_key : str
         The column name in `adata.obs` that contains the values to plot.
-    method_palette : Mapping[str, str] | None, optional
+    method_palette : Mapping[str, str] or None, default=None
         A mapping from segmentation method names to colors. If None, a default palette is used.
-    x_order : list[str] | None, optional
+    x_order : list[str] or None, default=None
         The order of cell types on the x-axis. If None, cell types are sorted alphabetically.
-    table_key : str, optional
+    table_key : str, default="table"
         The key to access the AnnData table in the SegTraQ object.
-    title : str | None, optional
+    title : str or None, default=None
         The title of the plot. If None, no title is set.
-    dropna : bool, optional
+    dropna : bool, default=True
         Whether to drop NaN values in the value column.
-    missing_label : str, optional
+    missing_label : str, default="None"
         The label to use for missing cell type annotations.
-    save : str | None, optional
+    save : str or None, default=None
         If provided, the path to save the plot. If None, the plot is shown.
+
+    Returns
+    -------
+    pandas.DataFrame
+        Plotted values, with the columns `Segmentation Method`, `Cell Type`, `value` and
+        `variable`.
     """
     method_to_adata = {method: stq.sdata.tables[table_key] for method, stq in method_to_segtraq.items()}
 
@@ -432,7 +485,7 @@ def contamination_matrix(
     """
     Bubble plot of the contamination strength between cell types.
 
-    Each bubble is a source-target pair of cell types. The colour shows the mean contamination
+    Each bubble is a source-target pair of cell types. The color shows the mean contamination
     strength of target cells by the source cell type, and the size the number of target cells
     for which this contamination could be evaluated. Pairs with fewer than `min_evaluable_cells`
     evaluable target cells, or without a value, are not shown.
@@ -444,22 +497,21 @@ def contamination_matrix(
     ----------
     segtraq_obj : SegTraQ or SpatialData
         SegTraQ object (or SpatialData object) on which `contamination_strength` was run.
-    table_key : str, optional
-        The key of the table in `sdata.tables`, by default "table".
-    min_evaluable_cells : int, optional
-        Pairs with fewer evaluable target cells are not shown, by default 10.
-    sizes : tuple of float, optional
+    table_key : str, default="table"
+        The key of the table in `sdata.tables`.
+    min_evaluable_cells : int, default=10
+        Pairs with fewer evaluable target cells are not shown.
+    sizes : tuple of float, default=(5, 150)
         Bubble area (in points^2) for the smallest and the largest number of evaluable cells,
-        by default (5, 150).
-    cmap : str, optional
-        Colour map of the contamination strength, by default "viridis".
-    vmax : float or None, optional
-        Upper limit of the colour scale. If None, the largest shown value is used.
-    title : str or None, optional
+    cmap : str, default="viridis"
+        Colormap of the contamination strength.
+    vmax : float or None, default=None
+        Upper limit of the color scale. If None, the largest shown value is used.
+    title : str or None, default=None
         Title of the plot.
-    ax : matplotlib.axes.Axes or None, optional
+    ax : matplotlib.axes.Axes or None, default=None
         Axes to draw on. If None, a new figure is created and shown (or saved).
-    save : str or None, optional
+    save : str or None, default=None
         If provided, the path of the file to save the figure to. If None and `ax` is None, the
         plot is shown.
 
@@ -583,17 +635,17 @@ def metric_by_depth(
         A dictionary mapping segmentation method names to SegTraQ objects.
     metrics : dict of str to str, or list of str
         Columns of `adata.obs` to plot, optionally mapped to a label for the panel title.
-    directions : dict of str to int or None, optional
+    directions : dict of str to int or None, default=None
         +1 if higher is better, -1 if lower is better, per metric; shown as an arrow in the title.
-    n_bins : int, optional
-        Number of depth bins (quantiles of the pooled cells), by default 8.
-    min_cells : int, optional
-        Bins in which a method has fewer cells with a value are not shown, by default 30.
-    depth_key : str, optional
-        Column of `adata.obs` with the number of transcripts per cell, by default "transcript_count".
-    table_key : str, optional
-        The key to access the AnnData table in the SegTraQ object, by default "table".
-    save : str or None, optional
+    n_bins : int, default=8
+        Number of depth bins (quantiles of the pooled cells)
+    min_cells : int, default=30
+        Bins in which a method has fewer cells with a value are not shown.
+    depth_key : str, default="transcript_count"
+        Column of `adata.obs` with the number of transcripts per cell.
+    table_key : str, default="table"
+        The key to access the AnnData table in the SegTraQ object.
+    save : str or None, default=None
         If provided, the path of the file to save the figure to. If None, the plot is shown.
 
     Returns
@@ -615,7 +667,7 @@ def metric_by_depth(
 
     edges = np.unique(np.quantile(cells[depth_key].dropna(), np.linspace(0, 1, n_bins + 1)))
     cells["bin"] = pd.cut(cells[depth_key], edges, include_lowest=True)
-    bin_centre = cells.groupby("bin", observed=True)[depth_key].median()
+    bin_center = cells.groupby("bin", observed=True)[depth_key].median()
     share = cells.groupby(["method", "bin"], observed=True).size() / cells.groupby("method").size()
 
     rows = []
@@ -623,7 +675,7 @@ def metric_by_depth(
         stats = cells.groupby(["method", "bin"], observed=True)[column].agg(["mean", "sem", "count"]).reset_index()
         stats = stats[stats["count"] >= min_cells]
         stats["metric"] = column
-        stats["transcripts_per_cell"] = stats["bin"].map(bin_centre).astype(float)
+        stats["transcripts_per_cell"] = stats["bin"].map(bin_center).astype(float)
         stats["percent_of_cells"] = [
             100 * share.loc[(m, b)] for m, b in zip(stats["method"], stats["bin"], strict=True)
         ]
@@ -633,15 +685,15 @@ def metric_by_depth(
     ]
 
     fig, axes = plt.subplots(1, len(labels), figsize=(3.4 * len(labels), 3.2), sharex=True, squeeze=False)
-    colours = {m: plt.get_cmap("tab10")(i % 10) for i, m in enumerate(method_to_segtraq)}
+    colors = {m: plt.get_cmap("tab10")(i % 10) for i, m in enumerate(method_to_segtraq)}
     dot_area = lambda percent: 8 * np.asarray(percent, float)  # noqa: E731  (area in points^2)
     for ax, (column, label) in zip(axes[0], labels.items(), strict=True):
         for method in method_to_segtraq:
             df = result[(result["metric"] == column) & (result["method"] == method)]
             x, y, ci = df["transcripts_per_cell"], df["mean"], 1.96 * df["sem"]
-            ax.plot(x, y, color=colours[method], lw=1, label=method)
-            ax.fill_between(x, y - ci, y + ci, color=colours[method], alpha=0.2, lw=0)
-            ax.scatter(x, y, s=dot_area(df["percent_of_cells"]), color=colours[method], zorder=3, lw=0)
+            ax.plot(x, y, color=colors[method], lw=1, label=method)
+            ax.fill_between(x, y - ci, y + ci, color=colors[method], alpha=0.2, lw=0)
+            ax.scatter(x, y, s=dot_area(df["percent_of_cells"]), color=colors[method], zorder=3, lw=0)
         arrow = {1: " ↑", -1: " ↓"}.get(directions.get(column), "")
         ax.set(xscale="log", xlabel="Transcripts per cell", title=f"{label}{arrow}")
         ax.spines[["top", "right"]].set_visible(False)
@@ -698,20 +750,20 @@ def sample_anomaly_scores(
     directions : dict of str to int
         Metrics to use (columns of `metrics`) and their direction: +1 if higher is better, -1 if
         lower is better.
-    labels : dict of str to str or None, optional
+    labels : dict of str to str or None, default=None
         Row labels of the heatmap per metric. If None, the column names are used.
-    n_seeds : int, optional
-        Number of isolation forests with different random seeds, by default 200.
-    n_trees : int, optional
-        Number of trees per forest, by default 300.
-    clip_good : float or None, optional
-        Upper limit of the z-scores passed to the isolation forest, by default 0. None keeps
+    n_seeds : int, default=200
+        Number of isolation forests with different random seeds.
+    n_trees : int, default=300
+        Number of trees per forest.
+    clip_good : float or None, default=0.0
+        Upper limit of the z-scores passed to the isolation forest. None keeps
         deviations in both directions.
-    z_lim : float, optional
-        The colour scale of the heatmap is clipped at +-`z_lim`, by default 2.5.
-    sample_label : str, optional
-        Label of the x-axis, by default "Sample".
-    save : str or None, optional
+    z_lim : float, default=2.5
+        The color scale of the heatmap is clipped at +-`z_lim`.
+    sample_label : str, default="Sample"
+        Label of the x-axis.
+    save : str or None, default=None
         If provided, the path of the file to save the figure to. If None, the plot is shown.
 
     Returns
@@ -764,15 +816,15 @@ def transcript_distribution_across_space(
 
     Parameters
     ----------
-    sdata : sd.SpatialData
-        A SpatialData object containing a points element with transcript coordinates.
-    axes : str or list/tuple of str, optional
-        Spatial axis or axes to plot. Default is ('x', 'y').
-    filter_size : int, optional
-        Size of the filter kernel. Default is 21.
-    points_key : str, optional
-        Key inside ``sdata.points`` that holds the transcript DataFrame.
-        Default is ``'transcripts'``.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
+    axes : str or list/tuple of str, default=('x', 'y')
+        Spatial axis or axes to plot.
+    filter_size : int, default=21
+        Size of the filter kernel.
+    points_key : str, default="transcripts"
+        Key of the transcripts in `sdata.points`.
 
     Returns
     -------
@@ -844,17 +896,18 @@ def feature_distribution_across_space(
 
     Parameters
     ----------
-    sdata : sd.SpatialData
-        A SpatialData object containing an AnnData table.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     features : str or list/tuple of str
         One or more column names from ``adata.obs`` to plot.
-    axes : list/tuple of str, optional
+    axes : list/tuple of str, default=('centroid_x', 'centroid_y')
         Columns in ``adata.obs`` to use as spatial axes. Default is
         ``('centroid_x', 'centroid_y')``.
-    filter_size : int, optional
-        Size of the filter kernel. Default is 21.
-    tables_key : str, optional
-        Key inside ``sdata.tables``. Default is ``'table'``.
+    filter_size : int, default=21
+        Size of the filter kernel.
+    tables_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
 
     Returns
     -------

@@ -15,9 +15,12 @@ The crops are squares around the fields of view shown in the SegTraQ manuscript:
 from __future__ import annotations
 
 import os
+import sys
 import zipfile
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal
+
+from ._settings import settings
 
 if TYPE_CHECKING:
     import anndata as ad
@@ -47,7 +50,15 @@ _URLS = {COSMX_ARCHIVE: ANALYSIS_DATA_URL + COSMX_ARCHIVE}
 
 
 def cache_dir() -> Path:
-    """Folder where downloaded files are stored."""
+    """
+    Folder where downloaded files are stored.
+
+    Returns
+    -------
+    Path
+        The value of the environment variable ``SEGTRAQ_DATA_DIR`` if it is set, otherwise
+        ``pooch.os_cache("segtraq")``.
+    """
     import pooch
 
     return Path(os.environ.get("SEGTRAQ_DATA_DIR", pooch.os_cache("segtraq")))
@@ -85,7 +96,10 @@ def fetch(filename: str) -> Path:
             registry=_REGISTRY,
             urls=_URLS,
         )
-        path = Path(downloader.fetch(filename, progressbar=True))
+        # A text progress bar writes a new line per update in notebooks, so it is only shown in a
+        # terminal; pooch still logs one line per downloaded file.
+        progressbar = settings.progress and sys.stderr.isatty()
+        path = Path(downloader.fetch(filename, progressbar=progressbar))
 
     if path.suffix != ".zip":
         return path
@@ -135,7 +149,7 @@ def proseg_breast(raw: bool = False) -> sd.SpatialData:
 
     Parameters
     ----------
-    raw : bool, optional, default=False
+    raw : bool, default=False
         If True, return the object as written by Proseg (coordinates in µm, repositioned transcripts,
         no image or nuclei). If False, return it harmonised with the Xenium data: same coordinate
         system, DAPI image and nucleus boundaries, measured transcript positions and all transcripts.
@@ -168,7 +182,7 @@ def visium_hd_ovarian(raw: bool = False) -> sd.SpatialData:
 
     Parameters
     ----------
-    raw : bool, optional, default=False
+    raw : bool, default=False
         If True, return the object as read by ``spatialdata_io.visium_hd`` (2 µm bins and cells, no
         transcripts). If False, return the cells with one transcript per count from
         :func:`segtraq.bins_to_transcripts`.

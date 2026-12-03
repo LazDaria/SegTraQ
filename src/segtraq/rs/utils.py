@@ -348,45 +348,46 @@ def _join_points_regions(
     Parameters
     ----------
     sdata : SpatialData
-        A `SpatialData` object containing segmented and transcript-assigned spatial
-        transcriptomics data (images, tables, points, shapes and optional labels).
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     tables_key : str, default="table"
-        Key in `sdata.tables` for the cell-level metadata table.
+        Key of the cell x gene table in `sdata.tables`.
     region_key : str
         Key in `sdata.shapes` specifying which regions to use (e.g., `"nucleus_boundaries"`,
         `"cell_centers"`, `"cell_borders"`). Must contain a `geometry` column with polygons.
     points_key : str, default="transcripts"
-        Key in `sdata.points` for spot/transcript-level data.
+        Key of the transcripts in `sdata.points`.
     points_cell_id_key : str, default="cell_id"
-        Column in the points table linking each transcript/spot to a cell.
-    points_background_id : str or int, default="UNASSIGNED"
-        Identifier for transcripts not assigned to any cell (background).
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
     points_gene_key : str, default="feature_name"
-        Column specifying the gene/feature name for each transcript/spot.
+        Column in `sdata.points[points_key]` with the gene name of each transcript.
     points_x_key : str, default="x"
-        Column for the x-coordinate of each transcript/spot.
+        Column in `sdata.points[points_key]` with the x coordinate of each transcript.
     points_y_key : str, default="y"
-        Column for the y-coordinate of each transcript/spot.
+        Column in `sdata.points[points_key]` with the y coordinate of each transcript.
     tables_gene_key : str or None, default=None
-        Column in `sdata.tables[tables_key].var` containing gene identifiers.
-        If `None`, `sdata.tables[tables_key].var_names` are used.
-    genes : str | list[str] | None, optional
-        String or list of strings indicating the feature/gene(s) to calculate the mean transcript coordiantes on.
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
+    genes : str, list[str] or None, default=None
+        String or list of strings indicating the feature/gene(s) to calculate the mean transcript coordinates on.
         If None, all genes are used.
     cell_type_key : str
         Column in `sdata.tables[tables_key].obs` with cell-type labels.
-    cell_type_query : str | list[str] | None, optional
+    cell_type_query : str, list[str] or None, default=None
         If provided, compute the metric only for cells whose `cell_type_key` matches these label(s).
-    predicate: str, default="intersects"
+    predicate : str, default="intersects"
         Spatial predicate passed to `geopandas.sjoin`.
         Common options: "intersects" (default), "within", "contains".
         For points-in-polygons, "within" is often appropriate; "intersects" includes boundary hits.
-    require_points_region_ID_match: bool, default=True
+    require_points_region_ID_match : bool, default=True
         If not None, keep only points where the joined region id equals the values in this
         points column. Typical use: require_region_id_equals="cell_id" when `region_key`
         contains per-cell regions indexed by cell id (centers/borders).
         Set to None for nuclei (region ids are nucleus ids, not cell ids).
-    random_state: int, default=42
+    random_state : int, default=42
         Seed for choosing among multiple regions that contain the same point.
 
     Returns
@@ -934,14 +935,15 @@ def _find_neighbors_by_distance(
 
     Parameters
     ----------
-    sdata
-        SpatialData object.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     tables_key : str, default="table"
-        Key in `sdata.tables` for the cell table.
+        Key of the cell x gene table in `sdata.tables`.
     tables_cell_id_key : str, default="cell_id"
-        Column in `sdata.tables[tables_key].obs` containing cell ids.
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
     shapes_key : str, default="cell_boundaries"
-        Key in `sdata.shapes` containing cell polygons.
+        Key of the cell boundaries in `sdata.shapes`.
     radius_factor : float, default=1.0
         Distance threshold expressed as a multiple of the median equivalent
         cell radius.

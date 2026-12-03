@@ -47,14 +47,14 @@ def match_nuclei_to_cells(
     Parameters
     ----------
     sdata : SpatialData
-        A `SpatialData` object containing segmented and transcript-assigned spatial
-        transcriptomics data (images, tables, points, shapes and optional labels).
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     tables_key : str, default="table"
-        Key in `sdata.tables` for the cell-level metadata table.
+        Key of the cell x gene table in `sdata.tables`.
     tables_cell_id_key : str, default="cell_id"
-        Column in the cell table uniquely identifying each cell.
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
     shapes_key : str, default="cell_boundaries"
-        Key in `sdata.shapes` for cell boundary polygons.
+        Key of the cell boundaries in `sdata.shapes`.
     nucleus_shapes_key : str, default="nucleus_boundaries"
         Key in `sdata.shapes` for nucleus boundary polygons, if available.
     select_by : str, default="nucleus_fraction"
@@ -66,10 +66,11 @@ def match_nuclei_to_cells(
     min_intersection_area : float, default=0.0
         Minimum area (cell ∩ nucleus) required to consider a nucleus as a candidate.
         Overlaps <= this threshold are ignored.
-    n_jobs : int  or None, default=None
-        Number of parallel jobs across cells. `-1` uses all available CPU cores.
+    n_jobs : int or None, default=None
+        Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
+        cores.
     parallel_backend : str, default="threading"
-        Parallelization backend passed to joblib.
+        Backend used by joblib for parallelization.
     inplace : bool, default=True
         Whether to merge the results into `sdata.tables[tables_key].obs`.
 
@@ -186,32 +187,33 @@ def similarity_nucleus_cell(
     Parameters
     ----------
     sdata : SpatialData
-        A `SpatialData` object containing segmented and transcript-assigned
-        spatial transcriptomics data.
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     tables_key : str, default="table"
-        Key in `sdata.tables` for the cell-level metadata table.
+        Key of the cell x gene table in `sdata.tables`.
     tables_cell_id_key : str, default="cell_id"
-        Column in the cell table uniquely identifying each cell.
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_gene_key : str or None, default=None
-        Column in `sdata.tables[tables_key].var` containing gene identifiers.
-        If `None`, `sdata.tables[tables_key].var_names` are used.
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     shapes_key : str, default="cell_boundaries"
-        Key in `sdata.shapes` for cell boundary polygons.
+        Key of the cell boundaries in `sdata.shapes`.
     nucleus_shapes_key : str, default="nucleus_boundaries"
         Key in `sdata.shapes` for nucleus boundary polygons.
     points_key : str, default="transcripts"
-        Key in `sdata.points` for spot/transcript-level data.
+        Key of the transcripts in `sdata.points`.
     points_cell_id_key : str, default="cell_id"
-        Column in the points table linking each transcript/spot to a cell.
-    points_background_id : str or int, default="UNASSIGNED"
-        Identifier for transcripts not assigned to any cell.
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
     points_gene_key : str, default="feature_name"
-        Column specifying the gene/feature name for each transcript/spot.
+        Column in `sdata.points[points_key]` with the gene name of each transcript.
     points_x_key : str, default="x"
-        Column for the x-coordinate of each transcript/spot.
+        Column in `sdata.points[points_key]` with the x coordinate of each transcript.
     points_y_key : str, default="y"
-        Column for the y-coordinate of each transcript/spot.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, optional
+        Column in `sdata.points[points_key]` with the y coordinate of each transcript.
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
         Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
         and ribosomal genes are excluded. Set to None to use all genes.
     min_transcripts : int, default=10
@@ -228,10 +230,11 @@ def similarity_nucleus_cell(
     min_intersection_area : float, default=0.0
         Minimum area(cell ∩ nucleus) required to consider a nucleus as a
         candidate. Overlaps <= this threshold are ignored.
-    n_jobs : int  or None, default=None
-        Number of parallel jobs across cells. `-1` uses all available CPU cores.
+    n_jobs : int or None, default=None
+        Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
+        cores.
     parallel_backend : str, default="threading"
-        Parallelization backend passed to joblib.
+        Backend used by joblib for parallelization.
     inplace : bool, default=True
         Whether to merge the results into `sdata.tables[tables_key].obs`.
     n_permutations : int, default=200
@@ -453,32 +456,33 @@ def similarity_nucleus_cytoplasm(
     Parameters
     ----------
     sdata : SpatialData
-        A `SpatialData` object containing segmented and transcript-assigned
-        spatial transcriptomics data.
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     tables_key : str, default="table"
-        Key in `sdata.tables` for the cell-level metadata table.
+        Key of the cell x gene table in `sdata.tables`.
     tables_cell_id_key : str, default="cell_id"
-        Column in the cell table uniquely identifying each cell.
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_gene_key : str or None, default=None
-        Column in `sdata.tables[tables_key].var` containing gene identifiers.
-        If `None`, `sdata.tables[tables_key].var_names` are used.
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     shapes_key : str, default="cell_boundaries"
-        Key in `sdata.shapes` for cell boundary polygons.
+        Key of the cell boundaries in `sdata.shapes`.
     nucleus_shapes_key : str, default="nucleus_boundaries"
         Key in `sdata.shapes` for nucleus boundary polygons.
     points_key : str, default="transcripts"
-        Key in `sdata.points` for spot/transcript-level data.
+        Key of the transcripts in `sdata.points`.
     points_cell_id_key : str, default="cell_id"
-        Column in the points table linking each transcript/spot to a cell.
-    points_background_id : str or int, default="UNASSIGNED"
-        Identifier for transcripts not assigned to any cell.
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
     points_gene_key : str, default="feature_name"
-        Column specifying the gene/feature name for each transcript/spot.
+        Column in `sdata.points[points_key]` with the gene name of each transcript.
     points_x_key : str, default="x"
-        Column for the x-coordinate of each transcript/spot.
+        Column in `sdata.points[points_key]` with the x coordinate of each transcript.
     points_y_key : str, default="y"
-        Column for the y-coordinate of each transcript/spot.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, optional
+        Column in `sdata.points[points_key]` with the y coordinate of each transcript.
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
         Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
         and ribosomal genes are excluded. Set to None to use all genes.
     min_transcripts : int, default=10
@@ -497,10 +501,11 @@ def similarity_nucleus_cytoplasm(
     min_intersection_area : float, default=0.0
         Minimum area (cell ∩ nucleus) required to consider a nucleus as a
         candidate. Overlaps <= this threshold are ignored.
-    n_jobs : int  or None, default=None
-        Number of parallel jobs across cells. `-1` uses all available CPU cores.
+    n_jobs : int or None, default=None
+        Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
+        cores.
     parallel_backend : str, default="threading"
-        Parallelization backend passed to joblib.
+        Backend used by joblib for parallelization.
     inplace : bool, default=True
         Whether to merge the results into `sdata.tables[tables_key].obs`.
     n_permutations : int, default=200
@@ -704,30 +709,32 @@ def border_admixture_score(
 
     Parameters
     ----------
-    sdata
-        SpatialData object.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     tables_key : str, default="table"
-        Key in `sdata.tables` for the cell table.
+        Key of the cell x gene table in `sdata.tables`.
     tables_cell_id_key : str, default="cell_id"
-        Column in the cell table containing cell ids.
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_gene_key : str or None, default=None
-        Column in `sdata.tables[tables_key].var` containing gene identifiers.
-        If `None`, `sdata.tables[tables_key].var_names` are used.
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     shapes_key : str, default="cell_boundaries"
-        Key in `sdata.shapes` containing cell polygons.
+        Key of the cell boundaries in `sdata.shapes`.
     points_key : str, default="transcripts"
-        Key in `sdata.points` containing transcript points.
+        Key of the transcripts in `sdata.points`.
     points_cell_id_key : str, default="cell_id"
-        Column in the transcript table containing transcript-assigned cell ids.
-    points_background_id : str or int, default="UNASSIGNED"
-        Identifier used for background or unassigned transcripts.
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
     points_x_key : str, default="x"
-        X-coordinate column in the transcript table.
+        Column in `sdata.points[points_key]` with the x coordinate of each transcript.
     points_y_key : str, default="y"
-        Y-coordinate column in the transcript table.
+        Column in `sdata.points[points_key]` with the y coordinate of each transcript.
     points_gene_key : str, default="feature_name"
-        Column containing gene names.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, optional
+        Column in `sdata.points[points_key]` with the gene name of each transcript.
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
         Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
         and ribosomal genes are excluded. Set to None to use all genes.
     border_fraction_of_radius : float, default=0.2
@@ -749,10 +756,11 @@ def border_admixture_score(
         Number of permutations per cell. Must be >= 100.
     random_state : int or None, default=42
         Seed for reproducible cell-wise permutations.
-    n_jobs : int  or None, default=None
-        Number of parallel jobs across cells. `-1` uses all available CPU cores.
+    n_jobs : int or None, default=None
+        Number of CPU cores. If None, `segtraq.settings.n_jobs` is used (default 1); -1 uses all
+        cores.
     parallel_backend : str, default="threading"
-        Parallelization backend passed to joblib.
+        Backend used by joblib for parallelization.
     inplace : bool, default=True
         If True, merge the results into `sdata.tables[tables_key].obs`.
 

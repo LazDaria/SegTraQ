@@ -49,18 +49,18 @@ def _get_pca_and_neighbors(
     gene_key : str or None, default=None
         Column in `adata.var` containing gene identifiers.
         If `None`, `adata.var_names` are used.
-    n_neighbors: int
+    n_neighbors : int
         Number of neighbors for `sc.pp.neighbors`.
-    n_pcs: int
+    n_pcs : int
         Number of PCs for `sc.pp.pca` and `sc.pp.neighbors`.
-    target_sum: float or None
+    target_sum : float or None
         If not None, passed as `target_sum` to `sc.pp.normalize_total` when
         computing the norm_log layer. Ignored if the norm_log layer already exists.
     use_hvg : bool or None, default=None
         If `None`, use HVGs automatically when the panel contains more than
         8,000 genes. If `True`, always use HVGs. If False, use all genes
         remaining after `exclude_gene_prefixes` filtering.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, optional
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
         Gene prefixes excluded from PCA feature selection. By default (``("MT-", "RPL", "RPS")``),
         mitochondrial and ribosomal genes are excluded. This filtering is
         applied independently of HVG selection. Set to None to use all genes.
@@ -207,7 +207,7 @@ def run_leiden_clustering_on_adata(
     n_neighbors : int, default=15
         Number of neighbors used when recomputing the neighbor graph.
         Ignored if `recompute_neighbors=False`.
-    leiden_kwargs : dict, optional
+    leiden_kwargs : dict or None, default=None
         Additional keyword arguments to pass to `scanpy.tl.leiden()`.
         By default, `n_iterations=2` is used. This can be overridden via
         `leiden_kwargs`. For example, `flavor="igraph"` can be used to specify
@@ -334,7 +334,7 @@ def _connectedness(
         Nonzero entries indicate graph neighbors.
     labels : np.ndarray
         Cluster labels of shape (n_cells,).
-    use_weights: bool
+    use_weights : bool
         Use edge weights to evaluate connectedness. If false, fraction of
         equal neighbors is used.
     min_cluster_size : int, default=10

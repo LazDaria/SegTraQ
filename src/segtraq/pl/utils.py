@@ -135,11 +135,11 @@ def _sample_anomaly_scores(
     directions : dict of str to int
         Metrics to use (columns of ``metrics``) and their direction: +1 if higher is better, -1 if
         lower is better.
-    n_seeds : int, optional, default=200
+    n_seeds : int, default=200
         Number of isolation forests with different random seeds.
-    n_trees : int, optional, default=300
+    n_trees : int, default=300
         Number of trees per forest.
-    clip_good : float or None, optional, default=0.0
+    clip_good : float or None, default=0.0
         Upper limit of the z-scores passed to the isolation forest. None keeps deviations in both
         directions.
 

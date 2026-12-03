@@ -57,33 +57,31 @@ def mutually_exclusive_coexpression_rate(
 
     Parameters
     ----------
-    sdata : SpatialData-like
-        Must contain `tables[tables_key]` as an AnnData with expression data.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     adata_ref : AnnData
         Reference AnnData object containing annotated cells.
     ref_cell_type : str
-        Column in `adata_ref.obs` containing reference cell-type labels.
+        Column in `adata_ref.obs` with the reference cell types.
     markers : dict or None, default=None
         Mapping of cell types to positive and negative markers:
         `{cell_type: {"positive": list[str], "negative": list[str]}}`.
         If None, markers are loaded from
         `sdata.tables[tables_key].uns["segtraq_markers"]`.
     tables_key : str, default="table"
-        Key of the AnnData table in `sdata.tables`.
+        Key of the cell x gene table in `sdata.tables`.
     tables_gene_key : str or None, default=None
-        Column in `sdata.tables[tables_key].var` containing the canonical gene
-        identifiers used by SegTraQ. If None, `var_names` are used.
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     query_gene_key : str or None, default=None
-        Alternative column in `sdata.tables[tables_key].var` containing gene
-        identifiers matching `adata_ref.var[ref_gene_key]`. If None,
-        `tables_gene_key` is used.
+        Column in `sdata.tables[tables_key].var` with the gene names that match the reference genes.
+        If None, `tables_gene_key` is used.
     tables_raw_counts_layer : str or None, default=None
         Layer containing raw spatial counts. If None, `.X` is used.
     ref_gene_key : str or None, default=None
-        Column in `adata_ref.var` containing gene identifiers matching the
-        query gene identifiers. If None, `adata_ref.var_names` are used.
+        Column in `adata_ref.var` with the gene names. If None, `adata_ref.var_names` are used.
     ref_raw_counts_layer : str or None, default=None
-        Layer containing raw reference counts. If None, `.X` is used.
+        Layer of `adata_ref` with the raw counts. If None, `adata_ref.X` is used.
     min_pos_frac : float, default=0.25
         Minimum fraction of cells of the corresponding reference cell type
         in which a positive marker must be detected.
@@ -343,36 +341,36 @@ def contamination_strength(
 
     Parameters
     ----------
-    sdata : SpatialData-like
-        Must contain `tables[tables_key]` as an AnnData with expression and `.obs` metadata.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     cell_type_key : str
         Column in the AnnData `.obs` with cell-type labels.
     markers : dict or None, default=None
         Mapping of cell types to positive and negative markers:
         {cell_type: {"positive": list[str], "negative": list[str]}}.
         If None, markers are loaded from `adata.uns["segtraq_markers"]`.
-    tables_key : str, optional, default="table"
-        Key of the AnnData table in `sdata.tables`.
-    tables_raw_counts_layer : str | None, optional
+    tables_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
+    tables_raw_counts_layer : str or None, default=None
         Layer containing count data. If `None`, `adata.X` is used if it looks
         like counts.
         If a layer is specified, it must exist and contain count-like values.
-    tables_cell_id_key : str, optional, default="cell_id"
-        Column in the AnnData `.obs` with unique cell IDs.
-    tables_centroid_x_key : str or None, optional, default="x_centroid"
+    tables_cell_id_key : str, default="cell_id"
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
+    tables_centroid_x_key : str or None, default="x_centroid"
         Column in the cell table with the x-coordinate of the cell centroid.
-    tables_centroid_y_key : str or None, optional, default="y_centroid"
+    tables_centroid_y_key : str or None, default="y_centroid"
         Column in the cell table with the y-coordinate of the cell centroid.
     tables_gene_key : str or None, default=None
-        Column in `sdata.tables[tables_key].var` containing gene identifiers.
-        If `None`, `sdata.tables[tables_key].var_names` are used.
-    require_neighbor_expression : bool, optional, default=True
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
+    require_neighbor_expression : bool, default=True
         If True, contamination is only counted when the relevant gene is
         expressed in at least one neighboring cell of the source type.
-    neighbors_key : str, optional, default="spatial_connectivities"
+    neighbors_key : str, default="spatial_connectivities"
         Key in `adata.obsp` containing a cell x cell adjacency / connectivity
         matrix that defines the spatial neighborhood.
-    inplace : bool, optional, default=True
+    inplace : bool, default=True
         If True, store `contamination_strength` in `.obs` and the strength and
         evaluable-cell matrices in `.uns` of the selected table.
 
@@ -613,36 +611,36 @@ def marker_balanced_accuracy(
 
     Parameters
     ----------
-    sdata : SpatialData-like
-        Must contain `tables[tables_key]` as an AnnData with expression and `.obs` metadata.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     cell_type_key : str
         Column in the AnnData `.obs` with cell-type labels.
     markers : dict or None, default=None
         Mapping of cell types to positive and negative markers:
         {cell_type: {"positive": list[str], "negative": list[str]}}.
         If None, markers are loaded from `adata.uns["segtraq_markers"]`.
-    tables_key : str, optional, default="table"
-        Key of the AnnData table in `sdata.tables`.
-    tables_raw_counts_layer : str | None, optional
+    tables_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
+    tables_raw_counts_layer : str or None, default=None
         Layer containing count data. If `None`, `adata.X` is used if it looks
         like counts.
         If a layer is specified, it must exist and contain count-like values.
-    tables_cell_id_key : str, optional, default="cell_id"
-        Column in the AnnData `.obs` with unique cell IDs.
-    tables_centroid_x_key : str or None, optional, default="x_centroid"
+    tables_cell_id_key : str, default="cell_id"
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
+    tables_centroid_x_key : str or None, default="x_centroid"
         Column in the cell table with the x-coordinate of the cell centroid.
-    tables_centroid_y_key : str or None, optional, default="y_centroid"
+    tables_centroid_y_key : str or None, default="y_centroid"
         Column in the cell table with the y-coordinate of the cell centroid.
     tables_gene_key : str or None, default=None
-        Column in `sdata.tables[tables_key].var` containing gene identifiers.
-        If `None`, `sdata.tables[tables_key].var_names` are used.
-    require_neighbor_expression : bool, optional, default=True
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
+    require_neighbor_expression : bool, default=True
         If True, contamination is only counted when the relevant gene is
         expressed in at least one neighboring cell of the source type.
-    neighbors_key : str, optional, default="spatial_connectivities"
+    neighbors_key : str, default="spatial_connectivities"
         Key in `adata.obsp` containing a cell x cell adjacency / connectivity
         matrix that defines the spatial neighborhood.
-    inplace : bool, optional, default=True
+    inplace : bool, default=True
         If True, store marker purity results in `sdata.tables[tables_key].obs`.
 
     Returns
@@ -810,31 +808,29 @@ def rctd_contamination(
 
     Parameters
     ----------
-    sdata : SpatialData-like
-        Must contain `tables[tables_key]` as an AnnData with expression data.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     adata_ref : AnnData
         Reference AnnData containing raw counts and cell-type annotations.
         Cells with missing annotations are excluded.
     ref_cell_type : str
-        Column in `adata_ref.obs` containing reference cell-type labels.
+        Column in `adata_ref.obs` with the reference cell types.
     tables_key : str, default="table"
-        Key of the AnnData table in `sdata.tables`.
+        Key of the cell x gene table in `sdata.tables`.
     tables_cell_id_key : str, default="cell_id"
-        Column in the spatial table's `.obs` containing unique cell IDs.
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_gene_key : str or None, default=None
-        Column in the spatial table's `.var` containing gene identifiers.
-        If None, `var_names` are used.
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     query_gene_key : str or None, default=None
-        Alternative column in the spatial table's `.var` containing gene
-        identifiers matching the reference. If None, `tables_gene_key` is used.
+        Column in `sdata.tables[tables_key].var` with the gene names that match the reference genes.
+        If None, `tables_gene_key` is used.
     tables_raw_counts_layer : str or None, default=None
         Layer containing raw spatial counts. If None, `.X` is used.
     ref_gene_key : str or None, default=None
-        Column in `adata_ref.var` containing matching gene identifiers.
-        If None, `adata_ref.var_names` are used. Selected gene identifiers
-        must be unique, non-missing strings.
+        Column in `adata_ref.var` with the gene names. If None, `adata_ref.var_names` are used.
     ref_raw_counts_layer : str or None, default=None
-        Layer containing raw reference counts. If None, `.X` is used.
+        Layer of `adata_ref` with the raw counts. If None, `adata_ref.X` is used.
     rctd_kwargs : dict or None, default=None
         Nested dictionary of optional arguments for RCTD, with sections
         "reference", "config", and "run", e.g.

@@ -51,47 +51,47 @@ def connectedness(
 
     Parameters
     ----------
-    sdata : sd.SpatialData
-        The SpatialData object containing clustering information.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     tables_gene_key : str or None, default=None
-        Column in `sdata.tables[tables_key].var` containing gene identifiers.
-        If `None`, `sdata.tables[tables_key].var_names` are used.
-    resolution : float or list of float, optional
-        The resolution parameter(s) for Leiden clustering, by default 0.2.
-    use_weights: bool
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
+    resolution : float or list of float, default=0.2
+        The resolution parameter(s) for Leiden clustering.
+    use_weights : bool
         Use edge weights to evaluate connectedness. If false, fraction of
         equal neighbors is used.
-    min_cluster_size : int, optional
+    min_cluster_size : int, default=10
         Clusters (or cell types) with fewer cells than this are not included in the
-        average, by default 10. Their cells still count as neighbors of other cells.
-    tables_key : str, optional
-        The key in sdata.tables where the relevant AnnData is stored, by default "table".
-    key_prefix : str, optional
-        Prefix for clustering keys in .obs, by default "leiden_subset".
-    random_state : int, optional
-        Seed for reproducibility, by default 42.
-    cell_type_key : str, optional
+        average. Their cells still count as neighbors of other cells.
+    tables_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
+    key_prefix : str, default="leiden_subset"
+        Prefix of the Leiden cluster columns written to `sdata.tables[tables_key].obs`. The
+        columns are named `{key_prefix}_cells{n_cells}_res{resolution}_seed{random_state}`.
+    random_state : int, default=42
+        Seed for reproducibility.
+    cell_type_key : str or None, default=None
         If provided, compute cluster connectedness for this clustering only.
-    use_hvg: bool or None, optional
+    use_hvg : bool or None, default=None
         If `None`, use 2,000 HVGs for PCA when the panel contains more than
         8,000 genes. If `True`, always use HVGs. If `False`, use all genes.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, optional
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
         Gene prefixes excluded from PCA feature selection. By default (``("MT-", "RPL", "RPS")``),
         mitochondrial and ribosomal genes are excluded. This filtering is
         applied independently of HVG selection. Set to None to use all genes.
-    n_neighbors: int, optional
-        Number of neighbors to use for computing the connectivity matrix. Default is 15.
-    n_pcs: int, optional
-        Number of principal components to compute for PCA. Default is 50.
-    target_sum: float | None, optional
+    n_neighbors : int, default=15
+        Number of neighbors to use for computing the connectivity matrix.
+    n_pcs : int, default=50
+        Number of principal components to compute for PCA.
+    target_sum : float or None, default=None
         Target sum for normalization in `scanpy.pp.normalize_total()` before PCA.
-        Default is None.
-    inplace : bool, optional
-        Whether to store the computed cluster connectedness in sdata.uns, by default True.
-    leiden_kwargs : dict, optional
+    inplace : bool, default=True
+        Whether to store the computed cluster connectedness in sdata.uns.
+    leiden_kwargs : dict or None, default=None
         Additional keyword arguments to pass to `scanpy.tl.leiden()`.
         For example, `flavor='igraph'` can be used to specify the Leiden implementation.
-    n_jobs : int or None, optional
+    n_jobs : int or None, default=None
         Number of threads used by numba, BLAS and OpenMP for PCA, neighbor
         graph construction and clustering. If None, uses `segtraq.settings.n_jobs` (default: 1).
         Set to -1 to use all CPUs available to the current process.
@@ -203,43 +203,43 @@ def silhouette_score(
 
     Parameters
     ----------
-    sdata : sd.SpatialData
-        The SpatialData object containing clustering information.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     tables_gene_key : str or None, default=None
-        Column in `sdata.tables[tables_key].var` containing gene identifiers.
-        If `None`, `sdata.tables[tables_key].var_names` are used.
-    resolution : float, optional
-        The resolution parameter for Leiden clustering, by default 0.2.
-    metric : str, optional
-        The metric to use for silhouette score calculation, by default "euclidean".
-    tables_key : str, optional
-        The key in sdata.tables where the relevant AnnData is stored, by default "table".
-    key_prefix : str, optional
-        The prefix for the keys under which the clustering results are stored, by default "leiden_subset".
-    random_state : int, optional
-        Seed for reproducibility, by default 42.
-    cell_type_key : str, optional
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
+    resolution : float, default=0.2
+        The resolution parameter for Leiden clustering.
+    metric : str, default="euclidean"
+        The metric to use for silhouette score calculation.
+    tables_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
+    key_prefix : str, default="leiden_subset"
+        Prefix of the Leiden cluster columns written to `sdata.tables[tables_key].obs`. The
+        columns are named `{key_prefix}_cells{n_cells}_res{resolution}_seed{random_state}`.
+    random_state : int, default=42
+        Seed for reproducibility.
+    cell_type_key : str or None, default=None
         If provided, compute the silhouette score for provided labels.
-    use_hvg: bool or None, optional
+    use_hvg : bool or None, default=None
         If `None`, use 2,000 HVGs for PCA when the panel contains more than
         8,000 genes. If `True`, always use HVGs. If `False`, use all genes.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, optional
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
         Gene prefixes excluded from PCA feature selection. By default (``("MT-", "RPL", "RPS")``),
         mitochondrial and ribosomal genes are excluded. This filtering is
         applied independently of HVG selection. Set to None to use all genes.
-    n_neighbors: int, optional
-        Number of neighbors to use for computing the connectivity matrix. Default is 15.
-    n_pcs: int, optional
-        Number of principal components to compute for PCA. Default is 50.
-    target_sum: float | None, optional
+    n_neighbors : int, default=15
+        Number of neighbors to use for computing the connectivity matrix.
+    n_pcs : int, default=50
+        Number of principal components to compute for PCA.
+    target_sum : float or None, default=None
         Target sum for normalization in `scanpy.pp.normalize_total()` before PCA.
-        Default is None.
-    inplace : bool, optional
-        Whether to store the computed silhouette score in sdata.uns, by default True.
-    leiden_kwargs : dict, optional
+    inplace : bool, default=True
+        Whether to store the computed silhouette score in sdata.uns.
+    leiden_kwargs : dict or None, default=None
         Additional keyword arguments to pass to `scanpy.tl.leiden()`.
         For example, `flavor='igraph'` can be used to specify the Leiden implementation.
-    n_jobs : int or None, optional
+    n_jobs : int or None, default=None
         Number of threads used by numba, BLAS and OpenMP for PCA, neighbor
         graph construction and clustering. If None, uses `segtraq.settings.n_jobs` (default: 1).
         Set to -1 to use all CPUs available to the current process.
