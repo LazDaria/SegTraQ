@@ -160,7 +160,7 @@ rctd.head()
 # that express both genes.
 # 
 # In this small crop, only a few cells express both genes of a pair, and many pairs are tested, so
-# the adjusted p-values are rarely below 0.05.
+# the adjusted p-values are not below 0.05.
 
 # %%
 mecr = st.sp.mutually_exclusive_coexpression_rate(adata_ref=adata_ref, ref_cell_type="celltype_major")

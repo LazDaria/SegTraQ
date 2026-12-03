@@ -14,14 +14,14 @@
 
 # %% [markdown]
 # # Comparing segmentation methods on Xenium data
-#
+# 
 # Different segmentation methods assign the same transcripts to cells in different ways. 
 # SegTraQ can be used to compare the segmentation quality of different methods. 
-#
+# 
 # We compare two segmentations of a Xenium human breast cancer sample (GEO GSM9509160): the
 # default Xenium segmentation (nucleus expansion) and Proseg. We use a 450 µm crop, about 2,000
 # cells.
-#
+# 
 # We use the Proseg object as Proseg writes it (see [Loading data](io.ipynb)). Proseg removes
 # low-quality transcripts and control probes, so its object contains fewer transcripts than the
 # Xenium object. Metrics that depend on the transcript total, such as the percentage of unassigned
@@ -64,7 +64,7 @@ proseg
 
 # %% [markdown]
 # ## Run SegTraQ
-#
+# 
 # The Xenium object uses the SegTraQ defaults. Proseg names cells and genes differently, so we pass
 # the keys. Proseg also assigns every transcript a cell ID column, with missing values for
 # transcripts outside cells (`points_background_id=None`). Proseg stores the positions to which it
@@ -106,7 +106,7 @@ for method, s in st.items():
 
 # %% [markdown]
 # ## Cells coloured by cell type
-#
+# 
 # SegTraQ transfers cell types from the reference to the cells (`transferred_cell_type`). Cells with
 # fewer than 10 transcripts or 5 genes are not labelled (grey). 
 
@@ -132,14 +132,14 @@ _ = segtraq.pl.celltype_proportions(
 # %% [markdown]
 # Proseg segmentation is transcript-informed and not limited to a fixed distance around the nucleus.
 # Cells are therefore more varied in shape.
-#
+# 
 # ## Compare cells with the same number of transcripts
-#
+# 
 # Many metrics depend on the number of transcripts per cell: with more transcripts, more
 # transcripts of a neighbouring cell can be mixed in. A method that makes larger cells can look
 # worse only because its cells contain more transcripts. We therefore compare cells with similar
 # numbers of transcripts.
-#
+# 
 # `segtraq.pl.metric_by_depth` pools the cells of both methods and splits them into bins with the
 # same number of cells (by default eight bins, the octiles of transcripts per cell; set with
 # `n_bins`). Within each bin it shows the mean of each metric per method. The size of each dot shows
@@ -153,15 +153,16 @@ _ = segtraq.pl.metric_by_depth(
         "marker_balanced_accuracy": "Marker balanced accuracy",
         "contamination_strength": "Contamination strength",
         "border_admixture_score": "Border admixture",
+        "similarity_top_bottom": "Top-bottom similarity",
     },
-    directions={"marker_balanced_accuracy": +1, "contamination_strength": -1, "border_admixture_score": -1},
+    directions={"marker_balanced_accuracy": +1, "contamination_strength": -1, "border_admixture_score": -1, "similarity_top_bottom": +1},
 )
 
 # %% [markdown]
 # ↑ higher is better, ↓ lower is better. Bands show 95 % confidence intervals.
-#
+# 
 # ## Summary table
-#
+# 
 # Finally, we summarise each method with one value per metric: the mean over cells for per-cell
 # metrics, and the stored value for sample-level metrics. The better value of each metric is shown
 # in bold.
@@ -178,6 +179,7 @@ SUMMARY = {  # label: (where, key, aggregation, +1 / -1 / 0 for no preferred dir
     "Marker balanced accuracy": ("obs", "marker_balanced_accuracy", "mean", +1),
     "Contamination strength": ("obs", "contamination_strength", "mean", -1),
     "Border admixture": ("obs", "border_admixture_score", "mean", -1),
+    "Top-bottom similarity": ("obs", "similarity_top_bottom", "mean", +1),
     "Cell-type connectedness": ("uns", "connectedness_transferred_cell_type", None, +1),
     "Cell-type silhouette score": ("uns", "silhouette_score_transferred_cell_type", None, +1),
 }
@@ -209,18 +211,20 @@ summary.style.apply(bold_best, axis=1).format("{:.3g}")
 
 # %% [markdown]
 # In this crop:
-#
+# 
 # - Xenium assigns almost all transcripts to cells; Proseg leaves about 6 % of its transcripts
 #   outside cells. This percentage is computed from fewer transcripts for Proseg, which left out
-#   low-quality transcripts (see above). Cells of both methods contain a similar number of
-#   transcripts per cell.
+#   low-quality transcripts (see above). Xenium has more transcripts and gene per cell.
 # - Proseg cells overlap less with the nuclei (nucleus fraction, IoU), because Proseg does not
 #   grow cells from the nuclei by a fixed distance.
-# - Proseg cells are purer: higher marker balanced accuracy, lower contamination strength and lower
+# - Proseg cells are purer: higher marker balanced accuracy, higher top-bottom similarity, higher
+#   connectedness and silhouette score, lower contamination strength and lower
 #   border admixture, also at the same number of transcripts per cell.
-#
+# 
 # Which method is preferable depends on the downstream analysis. For example, cell typing needs pure
 # cells, while some analyses benefit from higher transcript coverage.
 
 # %% [markdown]
-#
+# 
+
+

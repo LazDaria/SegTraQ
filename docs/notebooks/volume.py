@@ -15,7 +15,7 @@
 # %% [markdown]
 # # Module: volume
 # 
-# Tissue sections are about 5-10 µm thick, so cells can lie on top of each other. A 2D segmentation
+# Tissue sections are about 5 to 10 µm thick, so cells can lie on top of each other. A 2D segmentation
 # then assigns the transcripts of two stacked cells to one cell. The volume module (`vl`) uses the z
 # positions of the transcripts to detect such cells.
 # 

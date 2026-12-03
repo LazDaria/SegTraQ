@@ -92,7 +92,7 @@ def plot_cells(columns, titles, cmap="viridis", centred=False, genes=None):
 # `match_nuclei_to_cells` matches each cell to the nucleus it overlaps most and measures the overlap:
 # 
 # - `nucleus_fraction`: the fraction of the nucleus covered by the cell. A low value means that the
-#   cell covers only part of a nucleus ((e.g. due to oversegmentation).
+#   cell covers only part of a nucleus (e.g. due to oversegmentation).
 # - `iou`: intersection over union of cell and nucleus. A low value means that the cell extends far
 #   beyond the nucleus.
 # - `num_nuclei`: the number of nuclei the cell overlaps.

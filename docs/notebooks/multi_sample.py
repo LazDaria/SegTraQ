@@ -15,7 +15,7 @@
 # %% [markdown]
 # # Identifying low-quality samples in a CosMx TMA
 #
-# Large studies contain many samples, and some of them may be of poor segmentation quality. SegTraQ provides several quality metrics to identify low quality samples. 
+# Large studies contain many samples, and some of them can be of poor segmentation quality. SegTraQ provides several quality metrics to identify low quality samples. 
 #
 # We use a CosMx tissue microarray of lung adenocarcinoma (GEO GSM9046088): 18 cores imaged as
 # 36 fields of view (FOVs). Each FOV is one SpatialData object.

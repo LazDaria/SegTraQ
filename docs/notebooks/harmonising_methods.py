@@ -27,7 +27,7 @@
 # SegTraQ can compute all metrics. We do this for a Xenium and a Proseg object of the same sample,
 # and then for Visium HD. Read the [loading data tutorial](io.ipynb) first.
 # 
-# As in the basic tutorial, we show the code that reads the original outputs but load small,
+# As in the basic tutorial, we show code that reads the original outputs but load small,
 # prepared crops instead (`segtraq.datasets`).
 
 # %%
