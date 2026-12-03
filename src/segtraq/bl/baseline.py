@@ -17,13 +17,13 @@ def num_cells(sdata: sd.SpatialData, tables_key: str = "table", inplace: bool = 
 
     Parameters
     ----------
-    sdata : sd.SpatialData
-        The SpatialData object containing spatial information and a table.
-    tables_key : str, optional
-        The key in the `tables` attribute of `sdata` that corresponds to table.
-        Default is "table".
-    inplace : bool, optional
-        If True, modifies the SpatialData object in place. Default is True.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
+    tables_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
+    inplace : bool, default=True
+        If True, modifies the SpatialData object in place.
 
     Returns
     -------
@@ -44,14 +44,15 @@ def num_transcripts(
 
     Parameters
     ----------
-    sdata : sd.SpatialData
-        The SpatialData object containing transcript information.
-    points_key : str, optional
-        The key to access transcript data within the spatial data object. Default is "transcripts".
-    tables_key : str, optional
-        The key to access the AnnData table from `sdata.tables`. Default is "table".
-    inplace : bool, optional
-        If True, modifies the SpatialData object in place. Default is True.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
+    points_key : str, default="transcripts"
+        Key of the transcripts in `sdata.points`.
+    tables_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
+    inplace : bool, default=True
+        If True, modifies the SpatialData object in place.
 
     Returns
     -------
@@ -81,16 +82,17 @@ def num_genes(
 
     Parameters
     ----------
-    sdata : sd.SpatialData
-        The SpatialData object containing gene information.
-    points_key : str, optional
-        The key to access transcript data within the spatial data object. Default is "transcripts".
-    points_gene_key : str, optional
-        The key to access gene names within the transcript data. Default is "feature_name".
-    tables_key : str, optional
-        The key to access the AnnData table from `sdata.tables`. Default is "table".
-    inplace : bool, optional
-        If True, modifies the SpatialData object in place. Default is True.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
+    points_key : str, default="transcripts"
+        Key of the transcripts in `sdata.points`.
+    points_gene_key : str, default="feature_name"
+        Column in `sdata.points[points_key]` with the gene name of each transcript.
+    tables_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
+    inplace : bool, default=True
+        If True, modifies the SpatialData object in place.
 
     Returns
     -------
@@ -131,7 +133,7 @@ def perc_unassigned_transcripts(
     sdata: sd.SpatialData,
     points_key: str = "transcripts",
     points_cell_id_key: str = "cell_id",
-    points_background_id: int = -1,
+    points_background_id: str | int | None = "UNASSIGNED",
     tables_key: str = "table",
     inplace: bool = True,
 ) -> float:
@@ -140,25 +142,26 @@ def perc_unassigned_transcripts(
 
     Parameters
     ----------
-    sdata : sd.SpatialData
-        The spatial data object containing transcript information.
-    points_key : str, optional
-        The key to access transcript data within the spatial data object. Default is "transcripts".
-    points_cell_id_key : str, optional
-        The key to access cell assignment information within the transcript data. Default is "cell_id".
-    unassigned_key : int, optional
-        The value indicating an unassigned transcript. Default is -1.
-    points_background_id : str, optional
-        The key to access the AnnData table from `sdata.tables`. Default is "table".
-    tables_key : str, optional
-        The key to access the AnnData table from `sdata.tables`. Default is "table".
-    inplace : bool, optional
-        If True, modifies the SpatialData object in place. Default is True.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
+    points_key : str, default="transcripts"
+        Key of the transcripts in `sdata.points`.
+    points_cell_id_key : str, default="cell_id"
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
+    tables_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
+    inplace : bool, default=True
+        If True, modifies the SpatialData object in place.
 
     Returns
     -------
     float
-        The fraction of transcripts that are unassigned.
+        Percentage of transcripts that are not assigned to a cell (0-100).
     """
     points = sdata.points[points_key][points_cell_id_key]
     is_background = _is_background(points, points_background_id)
@@ -179,7 +182,7 @@ def perc_unassigned_transcripts_per_gene(
     points_key: str = "transcripts",
     points_gene_key: str = "feature_name",
     points_cell_id_key: str = "cell_id",
-    points_background_id: int = -1,
+    points_background_id: str | int | None = "UNASSIGNED",
     tables_key: str = "table",
     inplace: bool = True,
 ) -> pd.DataFrame:
@@ -188,22 +191,24 @@ def perc_unassigned_transcripts_per_gene(
 
     Parameters
     ----------
-    sdata : sd.SpatialData
-        The spatial data object containing transcript information.
-    points_key : str, optional
-        The key to access transcript data within the spatial data object. Default is "transcripts".
-    points_gene_key : str, optional
-        The key for gene names in the transcript data. Default is "feature_name".
-    points_cell_id_key : str, optional
-        The key for cell assignment information within the transcript data. Default is "cell_id".
-    points_background_id : int, optional
-        The value indicating an unassigned transcript. Default is -1.
-    tables_key : str, optional
-        The key to access the AnnData table from `sdata.tables`. Default is "table".
-    inplace : bool, optional
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
+    points_key : str, default="transcripts"
+        Key of the transcripts in `sdata.points`.
+    points_gene_key : str, default="feature_name"
+        Column in `sdata.points[points_key]` with the gene name of each transcript.
+    points_cell_id_key : str, default="cell_id"
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
+    tables_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
+    inplace : bool, default=True
         If True, stores the resulting DataFrame in
         `sdata.tables[tables_key].uns["perc_unassigned_transcripts_per_gene"]`.
-        Default is True.
 
     Returns
     -------
@@ -243,7 +248,7 @@ def transcripts_per_cell(
     tables_cell_id_key: str = "cell_id",
     points_key: str = "transcripts",
     points_cell_id_key: str = "cell_id",
-    points_background_id: int = -1,
+    points_background_id: str | int | None = "UNASSIGNED",
     tables_key: str = "table",
     inplace: bool = True,
 ) -> pd.DataFrame:
@@ -252,20 +257,23 @@ def transcripts_per_cell(
 
     Parameters
     ----------
-    sdata : sd.SpatialData
-        A SpatialData object containing transcript and cell assignment information.
-    tables_cell_id_key : str
-        Column in `sdata.tables[tables_key].obs` containing cell IDs to match with sdata.shapes[shapes_key] index.
-    points_key : str, optional
-        The key in `sdata.points` corresponding to transcript data. Default is "transcripts".
-    points_cell_id_key : str, optional
-        The column name in the transcript data that contains cell assignment information. Default is "cell_id".
-    points_background_id: int = -1
-        The value indicating an unassigned transcript. Default is -1.
-    tables_key : str, optional
-        The key to access the AnnData table from `sdata.tables`. Default is "table".
-    inplace : bool, optional
-        If True, modifies the SpatialData object in place. Default is True.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
+    tables_cell_id_key : str, default="cell_id"
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
+    points_key : str, default="transcripts"
+        Key of the transcripts in `sdata.points`.
+    points_cell_id_key : str, default="cell_id"
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
+    tables_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
+    inplace : bool, default=True
+        If True, modifies the SpatialData object in place.
 
     Returns
     -------
@@ -293,7 +301,7 @@ def genes_per_cell(
     points_key: str = "transcripts",
     points_cell_id_key: str = "cell_id",
     points_gene_key: str = "feature_name",
-    points_background_id: int = -1,
+    points_background_id: str | int | None = "UNASSIGNED",
     tables_key: str = "table",
     inplace: bool = True,
 ) -> pd.DataFrame:
@@ -302,22 +310,25 @@ def genes_per_cell(
 
     Parameters
     ----------
-    sdata : object
-        An object containing spatial transcriptomics data with a `points` attribute.
-    tables_cell_id_key : str
-        Column in `sdata.tables[tables_key].obs` containing cell IDs to match with sdata.shapes[shapes_key] index.
-    points_key : str, optional
-        The key to access the transcript data within `sdata.points` (default is "transcripts").
-    points_cell_id_key : str, optional
-        The column name in the transcript data representing cell identifiers (default is "cell_id").
-    points_gene_key : str, optional
-        The column name in the transcript data representing gene names (default is "feature_name").
-    points_background_id: int = -1
-        The value indicating an unassigned transcript. Default is -1.
-    tables_key : str, optional
-        The key to access the AnnData table from `sdata.tables`. Default is "table".
-    inplace : bool, optional
-        If True, modifies the SpatialData object in place. Default is True.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
+    tables_cell_id_key : str, default="cell_id"
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
+    points_key : str, default="transcripts"
+        Key of the transcripts in `sdata.points`.
+    points_cell_id_key : str, default="cell_id"
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
+    points_gene_key : str, default="feature_name"
+        Column in `sdata.points[points_key]` with the gene name of each transcript.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
+    tables_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
+    inplace : bool, default=True
+        If True, modifies the SpatialData object in place.
 
     Returns
     -------
@@ -346,7 +357,7 @@ def mean_transcripts_per_gene_per_cell(
     points_key: str = "transcripts",
     points_cell_id_key: str = "cell_id",
     points_gene_key: str = "feature_name",
-    points_background_id: int = -1,
+    points_background_id: str | int | None = "UNASSIGNED",
     tables_key: str = "table",
     inplace: bool = True,
 ) -> pd.DataFrame:
@@ -364,22 +375,25 @@ def mean_transcripts_per_gene_per_cell(
 
     Parameters
     ----------
-    sdata : object
-        An object containing spatial transcriptomics data with a `points` attribute.
-    tables_cell_id_key : str
-        Column in `sdata.tables[tables_key].obs` containing cell IDs to match with sdata.shapes[shapes_key] index.
-    points_key : str, optional
-        The key to access the transcript data within `sdata.points` (default is "transcripts").
-    points_cell_id_key : str, optional
-        The column name in the transcript data representing cell identifiers (default is "cell_id").
-    points_gene_key : str, optional
-        The column name in the transcript data representing gene names (default is "feature_name").
-    points_background_id: int = -1
-        The value indicating an unassigned transcript. Default is -1.
-    tables_key : str, optional
-        The key to access the AnnData table from `sdata.tables`. Default is "table".
-    inplace : bool, optional
-        If True, modifies the SpatialData object in place. Default is True.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
+    tables_cell_id_key : str, default="cell_id"
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
+    points_key : str, default="transcripts"
+        Key of the transcripts in `sdata.points`.
+    points_cell_id_key : str, default="cell_id"
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
+    points_gene_key : str, default="feature_name"
+        Column in `sdata.points[points_key]` with the gene name of each transcript.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
+    tables_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
+    inplace : bool, default=True
+        If True, modifies the SpatialData object in place.
 
     Returns
     -------
@@ -423,7 +437,7 @@ def transcript_density(
     tables_area_key: str = "cell_area",
     points_key: str = "transcripts",
     points_cell_id_key: str = "cell_id",
-    points_background_id: int = -1,
+    points_background_id: str | int | None = "UNASSIGNED",
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
@@ -432,22 +446,25 @@ def transcript_density(
 
     Parameters
     ----------
-    sdata : sd.SpatialData
-        The SpatialData object containing spatial transcriptomics data.
-    tables_key : str, optional
-        The key to access the AnnData table from `sdata.tables`. Default is "table".
-    tables_cell_id_key : str, optional
-        The key in the table indicating cell identifiers. Default is "cell_id".
-    tables_area_key: str, optional
-        The key in the table indicating the cell area. Default is "cell_area".
-    points_key : str, optional
-        The key to access the transcript data within `sdata.points` (default is "transcripts").
-    points_cell_id_key : str, optional
-        The column name in the transcript data representing cell identifiers (default is "cell_id").
-    points_background_id: int = -1
-        The value indicating an unassigned transcript. Default is -1.
-    inplace : bool, optional
-        If True, modifies the SpatialData object in place. Default is True.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
+    tables_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
+    tables_cell_id_key : str, default="cell_id"
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
+    tables_area_key : str, default="cell_area"
+        The key in the table indicating the cell area.
+    points_key : str, default="transcripts"
+        Key of the transcripts in `sdata.points`.
+    points_cell_id_key : str, default="cell_id"
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
+    inplace : bool, default=True
+        If True, modifies the SpatialData object in place.
 
     Returns
     -------
@@ -487,8 +504,8 @@ def transcript_density(
 def morphological_features(
     sdata: sd.SpatialData,
     tables_cell_id_key: str = "cell_id",
-    tables_centroid_x_key: str = "centroid_x",
-    tables_centroid_y_key: str = "centroid_y",
+    tables_centroid_x_key: str | None = "x_centroid",
+    tables_centroid_y_key: str | None = "y_centroid",
     shapes_key: str = "cell_boundaries",
     features_to_compute: list | None = None,
     n_jobs: int | None = None,  # number of parallel jobs, -1 uses all CPUs
@@ -501,29 +518,34 @@ def morphological_features(
 
     Parameters
     ----------
-    sdata : object
-        Spatial data object containing cell shape information. Must have a `.shapes` attribute with geometries.
-    tables_cell_id_key : str
-        Column in `sdata.tables[tables_key].obs containing cell IDs to match with `shapes_cell_id_key`.
-    tables_centroid_x_key : str, optional
-        Column in `sdata.tables[tables_key].obs` to store the x-coordinate of the centroid (default is "centroid_x").
-    tables_centroid_y_key : str, optional
-        Column in `sdata.tables[tables_key].obs` to store the y-coordinate of the centroid (default is "centroid_y").
-    shapes_key : str, optional
-        Key in `sdata.shapes` specifying the geometry column (default is "cell_boundaries").
-    features_to_compute : list of str, optional
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
+    tables_cell_id_key : str, default="cell_id"
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
+    tables_centroid_x_key : str or None, default="x_centroid"
+        Column in `sdata.tables[tables_key].obs` with the x coordinate of the cell centroids. If
+        this or `tables_centroid_y_key` is None and `features_to_compute` is None, the centroids
+        are computed from the cell boundaries and stored as `centroid_x` and `centroid_y`.
+    tables_centroid_y_key : str or None, default="y_centroid"
+        Column in `sdata.tables[tables_key].obs` with the y coordinate of the cell centroids. See
+        `tables_centroid_x_key`.
+    shapes_key : str, default="cell_boundaries"
+        Key of the cell boundaries in `sdata.shapes`.
+    features_to_compute : list of str or None, default=None
         List of morphological features to compute. If None, all available features are computed.
         Available features: "centroid", "num_polygons", "cell_area", "perimeter", "circularity",
-        "solidity", "convexity", "elongation", "eccentricity", "compactness".
-    n_jobs : int, optional
-        Number of parallel jobs to use for computation.
-        Default is None. `-1` uses all available CPU cores.
-    parallel_backend : str, optional
-        Parallelization backend to use with joblib. Default is "threading".
-    tables_key : str, optional
-        The key to access the AnnData table from `sdata.tables`. Default is "table".
-    inplace : bool, optional
-        If True, modifies the SpatialData object in place. Default is True.
+        "solidity", "convexity", "elongation", "eccentricity", "compactness". With
+        `features_to_compute=None`, centroids are only computed if a centroid key is None.
+    n_jobs : int or None, default=None
+        Number of CPU cores used to compute the features of the cells in parallel. If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
+    parallel_backend : str, default="threading"
+        Backend used by joblib for parallelization.
+    tables_key : str, default="table"
+        Key of the cell x gene table in `sdata.tables`.
+    inplace : bool, default=True
+        If True, modifies the SpatialData object in place.
 
     Returns
     -------

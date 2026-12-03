@@ -54,7 +54,7 @@ def test_sdata_3D():
     st.SegTraQ(
         sdata_3D,
         points_cell_id_key="assignment",
-        points_background_id=None,
+        points_background_id=4294967295,  # Proseg 2 marks unassigned transcripts with this ID
         points_gene_key="gene",
         tables_area_key="volume",
         tables_cell_id_key="cell",

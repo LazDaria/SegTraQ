@@ -53,57 +53,59 @@ def percentage_transcripts_in_compartments(
 
     Parameters
     ----------
-    sdata : sd.SpatialData
-        The SpatialData object containing spatial transcriptomics data.
-    genes : str | list[str] | None, optional
-        String or list of strings indicating the feature/gene(s) to calculate the mean transcript coordiantes on.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
+    genes : str, list[str] or None, default=None
+        String or list of strings indicating the feature/gene(s) to calculate the mean transcript coordinates on.
         If None, all genes except those matching `exclude_gene_prefixes`
         are used.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, optional
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
         Gene prefixes excluded when `genes=None`. By default (``("MT-", "RPL", "RPS")``), mitochondrial
         and ribosomal genes are excluded. Has no effect when `genes` is
         explicitly specified. Set to None to use all genes.
     cell_type_key : str
         Column in `sdata.tables[tables_key].obs` with cell-type labels.
-    cell_type_query : str | list[str] | None, optional
+    cell_type_query : str, list[str] or None, default=None
         If provided, compute the metric only for cells whose `cell_type_key` matches these label(s).
     tables_key : str, default="table"
-        The key to access the AnnData table from `sdata.tables`. Default is "table".
+        Key of the cell x gene table in `sdata.tables`.
     tables_cell_id_key : str, default="cell_id"
-        Column in the cell table uniquely identifying each cell.
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_gene_key : str or None, default=None
-        Column in `sdata.tables[tables_key].var` containing gene identifiers.
-        If `None`, `sdata.tables[tables_key].var_names` are used.
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     shapes_key : str, default="cell_boundaries"
-        The key in `sdata.shapes` specifying the geometry column. Default is "cell_boundaries".
-    nucleus_shapes_key : str | None, default="nucleus_boundaries"
+        Key of the cell boundaries in `sdata.shapes`.
+    nucleus_shapes_key : str or None, default="nucleus_boundaries"
         Key in `sdata.shapes` for nucleus boundary polygons (required if `centroid_region="nucleus"`).
     points_key : str, default="transcripts"
-        The key in the transcript table indicating transcript identifiers. Default is "transcripts".
+        Key of the transcripts in `sdata.points`.
     points_cell_id_key : str, default="cell_id"
-        Column in the points table linking each transcript/spot to a cell.
-    points_background_id : str | int, default="UNASSIGNED"
-        The cell ID value indicating background transcripts that should be ignored.
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
     points_gene_key : str, default="feature_name"
-        The key to access gene names within the transcript data. Default is "feature_name".
+        Column in `sdata.points[points_key]` with the gene name of each transcript.
     points_x_key : str, default="x"
-        Column for the x-coordinate of each transcript/spot.
+        Column in `sdata.points[points_key]` with the x coordinate of each transcript.
     points_y_key : str, default="y"
-        Column for the y-coordinate of each transcript/spot.
+        Column in `sdata.points[points_key]` with the y coordinate of each transcript.
     select_by : {"iou","nucleus_fraction"}, default="nucleus_fraction"
         Criterion to choose the best nucleus for each cell when `centroid_region="nucleus"`.
     min_intersection_area : float, default=0.0
         Minimum overlap area required to consider a nucleus a candidate for a cell.
-    n_jobs : int  or None, default=None
-        Number of parallel jobs for cell-nucleus matching (if needed).
-        `-1` uses all available CPU cores.
-    parallel_backend : str, optional
-        Parallelization backend to use with joblib. Default is "threading".
+    n_jobs : int or None, default=None
+        Number of CPU cores used to match cells and nuclei (if needed). If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
+    parallel_backend : str, default="threading"
+        Backend used by joblib for parallelization.
     predicate : str, default="intersects"
         Geometric predicate used to assign transcripts to cell or nucleus polygons during
         spatial joins (e.g. "covers" includes boundary points, "intersects" is more permissive).
     inplace : bool, default=True
-        Whether to add the results to `sdata.tables`. Default is True.
+        Whether to add the results to `sdata.tables`.
 
     Returns
     -------
@@ -333,43 +335,45 @@ def distance_to_centroid(
 
     Parameters
     ----------
-    sdata : sd.SpatialData
-        The SpatialData object containing spatial transcriptomics data.
-    genes : str | list[str] | None, optional
-        String or list of strings indicating the feature/gene(s) to calculate the mean transcript coordiantes on.
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
+    genes : str, list[str] or None, default=None
+        String or list of strings indicating the feature/gene(s) to calculate the mean transcript coordinates on.
         If None, all genes except those matching `exclude_gene_prefixes`
         are used.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, optional
-                Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
-                and ribosomal genes are excluded.
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
+        Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
+        and ribosomal genes are excluded.
     cell_type_key : str
         Column in `sdata.tables[tables_key].obs` with cell-type labels.
-    cell_type_query : str | list[str] | None, optional
+    cell_type_query : str, list[str] or None, default=None
         If provided, compute the metric only for cells whose `cell_type_key` matches these label(s).
     tables_key : str, default="table"
-        The key to access the AnnData table from `sdata.tables`. Default is "table".
+        Key of the cell x gene table in `sdata.tables`.
     tables_cell_id_key : str, default="cell_id"
-        Column in the cell table uniquely identifying each cell.
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_area_key : str, default="cell_area"
         Column in the table with cell area (used for normalization).
     tables_gene_key : str or None, default=None
-        Column in `sdata.tables[tables_key].var` containing gene identifiers.
-        If `None`, `sdata.tables[tables_key].var_names` are used.
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     points_gene_key : str, default="feature_name"
-        The key to access gene names within the transcript data. Default is "feature_name".
+        Column in `sdata.points[points_key]` with the gene name of each transcript.
     points_key : str, default="transcripts"
-        The key in the transcript table indicating transcript identifiers. Default is "transcripts".
+        Key of the transcripts in `sdata.points`.
     points_cell_id_key : str, default="cell_id"
-        Column in the points table linking each transcript/spot to a cell.
-    points_background_id : str | int, default="UNASSIGNED"
-        The cell ID value indicating background transcripts that should be ignored.
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
     points_x_key : str, default="x"
-        Column for the x-coordinate of each transcript/spot.
+        Column in `sdata.points[points_key]` with the x coordinate of each transcript.
     points_y_key : str, default="y"
-        Column for the y-coordinate of each transcript/spot.
+        Column in `sdata.points[points_key]` with the y coordinate of each transcript.
     shapes_key : str, default="cell_boundaries"
-        The key in `sdata.shapes` specifying the geometry column. Default is "cell_boundaries".
-    nucleus_shapes_key : str | None, default="nucleus_boundaries"
+        Key of the cell boundaries in `sdata.shapes`.
+    nucleus_shapes_key : str or None, default="nucleus_boundaries"
         Key in `sdata.shapes` for nucleus boundary polygons (required if `centroid_region="nucleus"`).
     centroid_region : {"cell","nucleus"}, default="cell"
         Which shape centroid to use as the reference for distances.
@@ -380,13 +384,13 @@ def distance_to_centroid(
         Criterion to choose the best nucleus for each cell when `centroid_region="nucleus"`.
     min_intersection_area : float, default=0.0
         Minimum overlap area required to consider a nucleus a candidate for a cell.
-    n_jobs : int  or None, default=None
-        Number of parallel jobs for cell-nucleus matching (if needed).
-        `-1` uses all available CPU cores.
-    parallel_backend : str, optional
-        Parallelization backend to use with joblib. Default is "threading".
+    n_jobs : int or None, default=None
+        Number of CPU cores used to match cells and nuclei (if needed). If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
+    parallel_backend : str, default="threading"
+        Backend used by joblib for parallelization.
     inplace : bool, default=True
-        Whether to add the results to `sdata.tables`. Default is True.
+        Whether to add the results to `sdata.tables`.
 
     Returns
     -------
@@ -574,43 +578,45 @@ def distance_to_membrane(
 
     Parameters
     ----------
-    sdata : sd.SpatialData
-        The SpatialData object containing spatial transcriptomics data.
-    genes : str | list[str] | None, optional
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
+    genes : str, list[str] or None, default=None
         String or list of strings indicating the feature/gene(s) to calculate the mean transcript distances on.
         If None, all genes except those matching `exclude_gene_prefixes`
         are used.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, optional
-                Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
-                and ribosomal genes are excluded.
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
+        Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
+        and ribosomal genes are excluded.
     cell_type_key : str, default="transferred_cell_type"
         Column in `sdata.tables[tables_key].obs` with cell-type labels.
-    cell_type_query : str | list[str] | None, optional
+    cell_type_query : str, list[str] or None, default=None
         If provided, compute the metric only for cells whose `cell_type_key` matches these label(s).
     tables_key : str, default="table"
-        The key to access the AnnData table from `sdata.tables`. Default is "table".
+        Key of the cell x gene table in `sdata.tables`.
     tables_cell_id_key : str, default="cell_id"
-        Column in the cell table uniquely identifying each cell.
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_area_key : str, default="cell_area"
         Column in the table with cell area (used for normalization).
     tables_gene_key : str or None, default=None
-        Column in `sdata.tables[tables_key].var` containing gene identifiers.
-        If `None`, `sdata.tables[tables_key].var_names` are used.
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     points_gene_key : str, default="feature_name"
-        The key to access gene names within the transcript data. Default is "feature_name".
+        Column in `sdata.points[points_key]` with the gene name of each transcript.
     points_key : str, default="transcripts"
-        The key in the transcript table indicating transcript identifiers. Default is "transcripts".
+        Key of the transcripts in `sdata.points`.
     points_cell_id_key : str, default="cell_id"
-        Column in the points table linking each transcript/spot to a cell.
-    points_background_id : str | int, default="UNASSIGNED"
-        The cell ID value indicating background transcripts that should be ignored.
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
     points_x_key : str, default="x"
-        Column for the x-coordinate of each transcript/spot.
+        Column in `sdata.points[points_key]` with the x coordinate of each transcript.
     points_y_key : str, default="y"
-        Column for the y-coordinate of each transcript/spot.
+        Column in `sdata.points[points_key]` with the y coordinate of each transcript.
     shapes_key : str, default="cell_boundaries"
-        The key in `sdata.shapes` specifying the geometry column. Default is "cell_boundaries".
-    nucleus_shapes_key : str | None, default="nucleus_boundaries"
+        Key of the cell boundaries in `sdata.shapes`.
+    nucleus_shapes_key : str or None, default="nucleus_boundaries"
         Key in `sdata.shapes` for nucleus boundary polygons (required if `membrane_region="nucleus"`).
     membrane_region : {"cell","nucleus"}, default="cell"
         Which boundary to use when computing distances.
@@ -621,16 +627,16 @@ def distance_to_membrane(
         Criterion to choose the best nucleus for each cell when `membrane_region="nucleus"`.
     min_intersection_area : float, default=0.0
         Minimum overlap area required to consider a nucleus a candidate for a cell.
-    n_jobs : int, default=None
-        Number of parallel jobs for cell-nucleus matching (if needed).
-        `-1` uses all available CPU cores.
-    parallel_backend : str, optional
-        Parallelization backend to use with joblib. Default is "threading".
+    n_jobs : int or None, default=None
+        Number of CPU cores used to match cells and nuclei (if needed). If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
+    parallel_backend : str, default="threading"
+        Backend used by joblib for parallelization.
     signed : bool, default=True
         If True, returns signed distances (positive if transcript is inside/on the polygon,
         negative if outside). If False, returns unsigned distances to the boundary.
     inplace : bool, default=True
-        Whether to add the results to `sdata.tables`. Default is True.
+        Whether to add the results to `sdata.tables`.
 
     Returns
     -------
@@ -815,7 +821,7 @@ def membrane_distance_skewness(
     cell_type_query: str | list[str] | None = None,
     tables_key: str = "table",
     tables_cell_id_key: str = "cell_id",
-    tables_gene_key: str = None,
+    tables_gene_key: str | None = None,
     points_gene_key: str = "feature_name",
     points_key: str = "transcripts",
     points_cell_id_key: str = "cell_id",
@@ -837,46 +843,46 @@ def membrane_distance_skewness(
 
     Parameters
     ----------
-    sdata : sd.SpatialData
-        The SpatialData object containing spatial transcriptomics data.
-    genes : str | list[str] | None, optional
+    sdata : SpatialData
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
+    genes : str, list[str] or None, default=None
         String or list of strings indicating the feature/gene(s) to calculate the mean transcript distances on.
         If None, all genes except those matching `exclude_gene_prefixes`
         are used.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, optional
-                Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
-                and ribosomal genes are excluded.
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
+        Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
+        and ribosomal genes are excluded.
     cell_type_key : str, default="transferred_cell_type"
         Column in `sdata.tables[tables_key].obs` with cell-type labels.
-    cell_type_query : str | list[str] | None, optional
+    cell_type_query : str, list[str] or None, default=None
         If provided, compute the metric only for cells whose `cell_type_key` matches these label(s).
     tables_key : str, default="table"
-        The key to access the AnnData table from `sdata.tables`. Default is "table".
+        Key of the cell x gene table in `sdata.tables`.
     tables_cell_id_key : str, default="cell_id"
-        Column in the cell table uniquely identifying each cell.
-    tables_area_key : str, default="cell_area"
-        Column in the table with cell area (used for normalization).
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_gene_key : str or None, default=None
-        Column in `sdata.tables[tables_key].var` containing gene identifiers.
-        If `None`, `sdata.tables[tables_key].var_names` are used.
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     points_gene_key : str, default="feature_name"
-        The key to access gene names within the transcript data. Default is "feature_name".
+        Column in `sdata.points[points_key]` with the gene name of each transcript.
     points_key : str, default="transcripts"
-        The key in the transcript table indicating transcript identifiers. Default is "transcripts".
+        Key of the transcripts in `sdata.points`.
     points_cell_id_key : str, default="cell_id"
-        Column in the points table linking each transcript/spot to a cell.
-    points_background_id : str | int, default="UNASSIGNED"
-        The cell ID value indicating background transcripts that should be ignored.
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
     points_x_key : str, default="x"
-        Column for the x-coordinate of each transcript/spot.
+        Column in `sdata.points[points_key]` with the x coordinate of each transcript.
     points_y_key : str, default="y"
-        Column for the y-coordinate of each transcript/spot.
+        Column in `sdata.points[points_key]` with the y coordinate of each transcript.
     shapes_key : str, default="cell_boundaries"
-        The key in `sdata.shapes` specifying the geometry column. Default is "cell_boundaries".
-    min_transcripts: int, default=20
-        Miinimum number of transcripts required to compute a skewness.
+        Key of the cell boundaries in `sdata.shapes`.
+    min_transcripts : int, default=5
+        Minimum number of transcripts required to compute a skewness.
     inplace : bool, default=True
-        Whether to add the results to `sdata.tables`. Default is True.
+        Whether to add the results to `sdata.tables`.
 
     Returns
     -------

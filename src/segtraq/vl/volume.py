@@ -35,11 +35,7 @@ def vertical_signal_integrity_per_cell(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Compute per-cell mean VSI by sampling a precomputed VSI map at transcript locations.
-
-    This metric assumes `vsi_map` is defined on the same coordinate system and scaling
-    as the transcript coordinates in `sdata.points[points_key]`, i.e. VSI values are
-    indexed directly by integer x/y coordinates after optional shift-to-origin.
+    Compute the mean vertical signal integrity (VSI) of ovrlpy per cell.
 
     If `ovrlp` is provided, the existing `ovrlpy.Ovrlp` object is used directly. If
     `ovrlp=None`, ovrlpy is run internally. For each transcript, the
@@ -49,32 +45,36 @@ def vertical_signal_integrity_per_cell(
     Parameters
     ----------
     sdata : SpatialData
-        A `SpatialData` object.
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     ovrlp : ovrlpy.Ovrlp or None, default=None
-        Precomputed ovrlpy object with VSI already calculated. If `None`, ovrlpy is run
-        internally using `n_comp`.
+        Precomputed ovrlpy object with VSI already calculated. If None, ovrlpy is run on the
+        transcripts; its number of components can be set with
+        `ovrlpy_init_kwargs={"n_components": ...}`.
     points_key : str, default="transcripts"
-        Key in `sdata.points` for the transcript-level points table.
+        Key of the transcripts in `sdata.points`.
     points_gene_key : str, default="feature_name"
-        Column in the points table containing gene names.
+        Column in `sdata.points[points_key]` with the gene name of each transcript.
     points_cell_id_key : str, default="cell_id"
-        Column in the points table linking each transcript to a cell.
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
     points_x_key : str, default="x"
-        Column in the points table containing transcript x-coordinates.
+        Column in `sdata.points[points_key]` with the x coordinate of each transcript.
     points_y_key : str, default="y"
-        Column in the points table containing transcript y-coordinates.
+        Column in `sdata.points[points_key]` with the y coordinate of each transcript.
     points_z_key : str, default="z"
-        Column in the points table containing transcript z-coordinates.
+        Column in `sdata.points[points_key]` with the z coordinate of each transcript.
     tables_key : str, default="table"
-        Key in `sdata.tables` for the cell-level metadata table. If `inplace=True`,
-        results are merged into `sdata.tables[tables_key].obs`.
+        Key of the cell x gene table in `sdata.tables`.
     tables_cell_id_key : str, default="cell_id"
-        Column in the cell table uniquely identifying each cell.
-    points_background_id : str or int, default="UNASSIGNED"
-        Identifier for transcripts not assigned to any cell (background).
-    n_jobs : int  or None, default=None
-        Number of jobs passed to `ovrlpy.Ovrlp` if `ovrlp=None`.
-    random_state : int, default=42
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
+    n_jobs : int or None, default=None
+        Number of workers of ovrlpy (`n_workers` of `ovrlpy.Ovrlp`), used if `ovrlp=None`. If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
+    random_state : int, default=123
         Random seed passed to `ovrlpy.Ovrlp` if `ovrlp=None`.
     ovrlpy_init_kwargs : dict or None, default=None
         Additional keyword arguments passed to `ovrlpy.Ovrlp` if `ovrlp=None`.
@@ -172,29 +172,31 @@ def similarity_top_bottom(
     Parameters
     ----------
     sdata : SpatialData
-        A `SpatialData` object containing transcript-assigned spatial transcriptomics data.
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     tables_key : str, default="table"
-        Key in `sdata.tables` for the cell-level metadata table.
+        Key of the cell x gene table in `sdata.tables`.
     tables_cell_id_key : str, default="cell_id"
-        Column in the cell table uniquely identifying each cell.
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
     tables_gene_key : str or None, default=None
-        Column in `sdata.tables[tables_key].var` containing gene identifiers.
-        If `None`, `sdata.tables[tables_key].var_names` are used.
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     points_key : str, default="transcripts"
-        Key in `sdata.points` for transcript-level data.
+        Key of the transcripts in `sdata.points`.
     points_cell_id_key : str, default="cell_id"
-        Column in the points table linking each transcript to a cell.
-    points_background_id : str or int, default="UNASSIGNED"
-        Identifier for transcripts not assigned to any cell (background).
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
+    points_background_id : str, int or None, default="UNASSIGNED"
+        Cell ID of transcripts that are not assigned to a cell. If None, transcripts with a missing
+        cell ID are unassigned.
     points_gene_key : str, default="feature_name"
-        Column specifying the gene/feature name for each transcript.
+        Column in `sdata.points[points_key]` with the gene name of each transcript.
     points_x_key : str, default="x"
-        Column for the x-coordinate of each transcript.
+        Column in `sdata.points[points_key]` with the x coordinate of each transcript.
     points_y_key : str, default="y"
-        Column for the y-coordinate of each transcript.
+        Column in `sdata.points[points_key]` with the y coordinate of each transcript.
     points_z_key : str, default="z"
-        Column specifying the z coordinate / depth for each transcript.
-    exclude_gene_prefixes : str, list of str, tuple of str, or None, optional
+        Column in `sdata.points[points_key]` with the z coordinate of each transcript.
+    exclude_gene_prefixes : str, list of str, tuple of str, or None, default=("MT-", "RPL", "RPS")
         Gene prefixes excluded. By default (``("MT-", "RPL", "RPS")``), mitochondrial
         and ribosomal genes are excluded. Set to None to use all genes.
     correct_z_drift : bool, default=True
@@ -218,10 +220,11 @@ def similarity_top_bottom(
         Number of conditional permutations used to compute the p-value. Must be >= 100.
     random_state : int or None, default=42
         Random seed used to generate reproducible per-cell permutation streams.
-    n_jobs : int  or None, default=None
-        Number of parallel jobs used for per-cell profile comparisons.
+    n_jobs : int or None, default=None
+        Number of CPU cores used to compare the per-cell profiles in parallel. If None,
+        `segtraq.settings.n_jobs` is used (default 1); -1 uses all cores.
     parallel_backend : str, default="threading"
-        Parallelization backend passed to joblib.
+        Backend used by joblib for parallelization.
     inplace : bool, default=True
         Whether to add the results to `sdata.tables[tables_key].obs`.
 
@@ -381,16 +384,16 @@ def fraction_heterotypic_overlap(
         Keys in `sdata.shapes` for per-z-layer cell boundary polygons
         (e.g. ["cell_boundaries_z0", ..., "cell_boundaries_z3"]).
     tables_key : str, default="table"
-        Key in `sdata.tables` for the cell-level metadata table.
+        Key of the cell x gene table in `sdata.tables`.
     tables_cell_id_key : str, default="cell_id"
-        Column in the cell table uniquely identifying each cell.
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
     cell_type_key : str, default="transferred_cell_type"
         Column in the cell table containing cell-type labels (e.g. transferred from scRNA-seq).
-    shapes_cell_id_key : str, optional, default="cell_id"
+    shapes_cell_id_key : str, default="cell_id"
         Index name of shapes GeoDataFrame linking polygons to cell IDs.
     unknown_label : str, default="Unknown"
         Label name to use when treating NA as a separate category (unknown_policy="treat_as_label").
-    unknown_policy : str, default="exclude"
+    unknown_policy : str, default="treat_as_label"
         How to handle Unknown/NA cell types:
           - "exclude": exclude polygons with NA/unknown types from comparisons. If the focal cell
             has NA/unknown type, its overlap fraction is set to NaN.

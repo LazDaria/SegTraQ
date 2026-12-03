@@ -78,22 +78,24 @@ def _run_ovrlpy(
     Parameters
     ----------
     sdata : SpatialData
-        A `SpatialData` object.
+        SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
+        cell x gene table (`tables`).
     n_jobs : int
         Number of workers passed to `ovrlpy.Ovrlp`.
     points_key : str, default="transcripts"
-        Key in `sdata.points` for the transcript-level points table.
+        Key of the transcripts in `sdata.points`.
     points_gene_key : str, default="feature_name"
-        Column in the points table containing gene names.
+        Column in `sdata.points[points_key]` with the gene name of each transcript.
     points_cell_id_key : str, default="cell_id"
-        Column in the points table linking each transcript to a cell.
+        Column in `sdata.points[points_key]` with the ID of the cell that each transcript is
+        assigned to.
     points_x_key : str, default="x"
-        Column in the points table containing transcript x-coordinates.
+        Column in `sdata.points[points_key]` with the x coordinate of each transcript.
     points_y_key : str, default="y"
-        Column in the points table containing transcript y-coordinates.
+        Column in `sdata.points[points_key]` with the y coordinate of each transcript.
     points_z_key : str, default="z"
-        Column in the points table containing transcript z-coordinates.
-    random_state : int, default=42
+        Column in `sdata.points[points_key]` with the z coordinate of each transcript.
+    random_state : int, default=123
         Random seed passed to `ovrlpy.Ovrlp` to ensure reproducible results.
     ovrlpy_init_kwargs : dict or None, default=None
         Additional keyword arguments passed to `ovrlpy.Ovrlp`.
@@ -110,8 +112,10 @@ def _run_ovrlpy(
     ovrlpy_init_kwargs = ovrlpy_init_kwargs or {}
     ovrlpy_analyse_kwargs = ovrlpy_analyse_kwargs or {}
 
+    # select the columns first: renaming e.g. `observed_x` to `x` would otherwise duplicate an existing `x`
     coordinate_df = (
         sdata.points[points_key]
+        .loc[:, [points_gene_key, points_x_key, points_y_key, points_z_key, points_cell_id_key]]
         .rename(
             columns={
                 points_gene_key: "gene",
@@ -120,7 +124,6 @@ def _run_ovrlpy(
                 points_z_key: "z",
             }
         )
-        .loc[:, ["gene", "x", "y", "z", points_cell_id_key]]
         .compute()
     )
 

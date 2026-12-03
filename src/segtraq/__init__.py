@@ -3,7 +3,7 @@
 __author__ = """Daria Lazic, Matthias Meyer-Bender, Martin Emons"""
 __email__ = "daria.lazic@embl.de, matthias.meyerbender@embl.de, martin.emons@uzh.ch"
 
-from . import bl, cs, pl, ps, rs, sp, vl
+from . import bl, cs, datasets, pl, ps, rs, sp, vl
 from ._settings import settings
 from .SegTraQ import SegTraQ
 from .utils import (
@@ -29,6 +29,7 @@ for _f in (
 __all__ = [
     "bl",
     "cs",
+    "datasets",
     "rs",
     "sp",
     "pl",
