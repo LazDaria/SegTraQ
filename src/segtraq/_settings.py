@@ -1,10 +1,13 @@
 class Settings:
+    """Global settings of SegTraQ, available as `segtraq.settings`."""
+
     def __init__(self):
         self._n_jobs = 1
         self._progress = True
 
     @property
     def n_jobs(self):
+        """Number of CPU cores used if a function's `n_jobs` is None (default 1); -1 uses all cores."""
         # note that for the clustering stability metrics,
         # we use the n_jobs parameter to control the number of threads used by
         # numba, BLAS and OpenMP for PCA, neighbor graph construction and clustering.
@@ -21,6 +24,7 @@ class Settings:
 
     @property
     def progress(self):
+        """Whether the `run_*` methods show progress bars (default True)."""
         return self._progress
 
     @progress.setter

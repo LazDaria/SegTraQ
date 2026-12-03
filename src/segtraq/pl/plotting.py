@@ -36,26 +36,26 @@ def celltype_proportions(
 
     Parameters
     ----------
-    method_to_segtraq : dict[str, object]
-        A dictionary mapping segmentation method names to SegTraQ objects.
+    method_to_segtraq : dict of str to SegTraQ
+        Segmentation methods to plot, mapping each method name to its SegTraQ object.
     celltype_col : str
-        The column name in `adata.obs` that contains cell type labels.
-    ct_palette : Mapping[str, str] or None, default=None
-        A mapping from cell type names to colors. If None, a default palette is used.
+        Column of `obs` with the cell types.
+    ct_palette : dict of str to str or None, default=None
+        Colors of the cell types. If None, a default palette is used.
     title : str, default="Cell-type proportions"
-        The title of the plot.
+        Title of the plot.
     table_key : str, default="table"
-        The key to access the AnnData table in the SegTraQ object.
+        Key of the cell x gene table in `sdata.tables`.
     include_zeros : bool, default=True
-        Whether to include cell types with zero counts in the plot.
+        Whether to include cell types without cells.
     missing_label : str, default="None"
-        The label to use for missing cell type annotations.
+        Label of cells without a cell type.
     save : str or None, default=None
-        If provided, the path to save the plot. If None, the plot is shown.
+        Path of the file to save the figure to. If None, the figure is shown.
 
     Returns
     -------
-    pandas.DataFrame
+    pd.DataFrame
         Number of cells per cell type and method, with the columns `Segmentation Method`,
         `Cell Type` and `Count`.
     """
@@ -132,9 +132,9 @@ def umap(
     method_to_segtraq : dict of str to SegTraQ
         Segmentation methods to plot, mapping each method name to its SegTraQ object.
     color : str
-        Column of `.obs` used to color the cells. Categorical columns get one color per category,
+        Column of `obs` used to color the cells. Categorical columns get one color per category,
         numeric columns a shared color scale.
-    palette : Mapping of str to str or None, default=None
+    palette : dict of str to str or None, default=None
         Colors of the categories. If None, the `tab20` colormap is used. Categories that are not
         in `palette` are shown in gray.
     table_key : str, default="table"
@@ -152,11 +152,11 @@ def umap(
     cmap : str, default="viridis"
         Colormap for numeric columns.
     save : str or None, default=None
-        If provided, the path of the file to save the figure to. If None, the plot is shown.
+        Path of the file to save the figure to. If None, the figure is shown.
 
     Returns
     -------
-    pandas.DataFrame
+    pd.DataFrame
         UMAP coordinates (`x`, `y`) and `color` of all cells, with the method in the column
         `Segmentation Method`.
     """
@@ -281,30 +281,30 @@ def boxplot_combined(
 
     Parameters
     ----------
-    method_to_segtraq : dict[str, object]
-        A dictionary mapping segmentation method names to SegTraQ objects.
+    method_to_segtraq : dict of str to SegTraQ
+        Segmentation methods to plot, mapping each method name to its SegTraQ object.
     celltype_col : str
-        The column name in `adata.obs` that contains cell type labels.
+        Column of `obs` with the cell types.
     value_key : str
-        The column name in `adata.obs` that contains the values to plot.
-    method_palette : Mapping[str, str] or None, default=None
-        A mapping from segmentation method names to colors. If None, a default palette is used.
+        Column of `obs` with the values to plot.
+    method_palette : dict of str to str or None, default=None
+        Colors of the segmentation methods. If None, a default palette is used.
     table_key : str, default="table"
-        The key to access the AnnData table in the SegTraQ object.
-    x_order : list[str] or None, default=None
-        The order of cell types on the x-axis. If None, cell types are sorted alphabetically.
+        Key of the cell x gene table in `sdata.tables`.
+    x_order : list of str or None, default=None
+        Order of the cell types on the x-axis. If None, they are sorted alphabetically.
     title : str or None, default=None
-        The title of the plot. If None, a default title is used.
+        Title of the plot. If None, `"<value_key> by Cell Type"` is used.
     dropna : bool, default=True
-        Whether to drop NaN values in the value column.
+        Whether to drop cells without a value.
     missing_label : str, default="None"
-        The label to use for missing cell type annotations.
+        Label of cells without a cell type.
     save : str or None, default=None
-        If provided, the path to save the plot. If None, the plot is shown.
+        Path of the file to save the figure to. If None, the figure is shown.
 
     Returns
     -------
-    pandas.DataFrame
+    pd.DataFrame
         Plotted values, with the columns `Segmentation Method`, `Cell Type`, `value` and
         `variable`.
     """
@@ -372,30 +372,30 @@ def boxplot(
 
     Parameters
     ----------
-    method_to_segtraq : dict[str, object]
-        A dictionary mapping segmentation method names to SegTraQ objects.
+    method_to_segtraq : dict of str to SegTraQ
+        Segmentation methods to plot, mapping each method name to its SegTraQ object.
     celltype_col : str
-        The column name in `adata.obs` that contains cell type labels.
+        Column of `obs` with the cell types.
     value_key : str
-        The column name in `adata.obs` that contains the values to plot.
-    method_palette : Mapping[str, str] or None, default=None
-        A mapping from segmentation method names to colors. If None, a default palette is used.
-    x_order : list[str] or None, default=None
-        The order of cell types on the x-axis. If None, cell types are sorted alphabetically.
+        Column of `obs` with the values to plot.
+    method_palette : dict of str to str or None, default=None
+        Colors of the segmentation methods. If None, a default palette is used.
+    x_order : list of str or None, default=None
+        Order of the cell types on the x-axis. If None, they are sorted alphabetically.
     table_key : str, default="table"
-        The key to access the AnnData table in the SegTraQ object.
+        Key of the cell x gene table in `sdata.tables`.
     title : str or None, default=None
-        The title of the plot. If None, no title is set.
+        Title of the figure. If None, no title is set.
     dropna : bool, default=True
-        Whether to drop NaN values in the value column.
+        Whether to drop cells without a value.
     missing_label : str, default="None"
-        The label to use for missing cell type annotations.
+        Label of cells without a cell type.
     save : str or None, default=None
-        If provided, the path to save the plot. If None, the plot is shown.
+        Path of the file to save the figure to. If None, the figure is shown.
 
     Returns
     -------
-    pandas.DataFrame
+    pd.DataFrame
         Plotted values, with the columns `Segmentation Method`, `Cell Type`, `value` and
         `variable`.
     """
@@ -498,11 +498,12 @@ def contamination_matrix(
     segtraq_obj : SegTraQ or SpatialData
         SegTraQ object (or SpatialData object) on which `contamination_strength` was run.
     table_key : str, default="table"
-        The key of the table in `sdata.tables`.
+        Key of the cell x gene table in `sdata.tables`.
     min_evaluable_cells : int, default=10
         Pairs with fewer evaluable target cells are not shown.
     sizes : tuple of float, default=(5, 150)
-        Bubble area (in points^2) for the smallest and the largest number of evaluable cells,
+        Bubble area (in points^2) for the smallest and the largest number of evaluable cells, with
+        linear scaling in between.
     cmap : str, default="viridis"
         Colormap of the contamination strength.
     vmax : float or None, default=None
@@ -512,12 +513,11 @@ def contamination_matrix(
     ax : matplotlib.axes.Axes or None, default=None
         Axes to draw on. If None, a new figure is created and shown (or saved).
     save : str or None, default=None
-        If provided, the path of the file to save the figure to. If None and `ax` is None, the
-        plot is shown.
+        Path of the file to save the figure to. If None and `ax` is None, the figure is shown.
 
     Returns
     -------
-    pandas.DataFrame
+    pd.DataFrame
         One row per shown pair with the columns `source`, `target`, `contamination_strength` and
         `evaluable_cells`.
     """
@@ -631,26 +631,26 @@ def metric_by_depth(
 
     Parameters
     ----------
-    method_to_segtraq : dict[str, object]
-        A dictionary mapping segmentation method names to SegTraQ objects.
+    method_to_segtraq : dict of str to SegTraQ
+        Segmentation methods to plot, mapping each method name to its SegTraQ object.
     metrics : dict of str to str, or list of str
-        Columns of `adata.obs` to plot, optionally mapped to a label for the panel title.
+        Columns of `obs` to plot, optionally mapped to a label for the panel title.
     directions : dict of str to int or None, default=None
         +1 if higher is better, -1 if lower is better, per metric; shown as an arrow in the title.
     n_bins : int, default=8
-        Number of depth bins (quantiles of the pooled cells)
+        Number of depth bins (quantiles of the pooled cells).
     min_cells : int, default=30
         Bins in which a method has fewer cells with a value are not shown.
     depth_key : str, default="transcript_count"
-        Column of `adata.obs` with the number of transcripts per cell.
+        Column of `obs` with the number of transcripts per cell.
     table_key : str, default="table"
-        The key to access the AnnData table in the SegTraQ object.
+        Key of the cell x gene table in `sdata.tables`.
     save : str or None, default=None
-        If provided, the path of the file to save the figure to. If None, the plot is shown.
+        Path of the file to save the figure to. If None, the figure is shown.
 
     Returns
     -------
-    pandas.DataFrame
+    pd.DataFrame
         One row per method, metric and bin with the columns `method`, `metric`, `bin`,
         `transcripts_per_cell` (median of the bin), `mean`, `sem`, `n_values` and `percent_of_cells`.
     """
@@ -744,7 +744,7 @@ def sample_anomaly_scores(
 
     Parameters
     ----------
-    metrics : pandas.DataFrame
+    metrics : pd.DataFrame
         One row per sample, one column per summary metric (e.g. sample-level values from
         `table.uns` or means of per-cell values from `table.obs`).
     directions : dict of str to int
@@ -764,13 +764,13 @@ def sample_anomaly_scores(
     sample_label : str, default="Sample"
         Label of the x-axis.
     save : str or None, default=None
-        If provided, the path of the file to save the figure to. If None, the plot is shown.
+        Path of the file to save the figure to. If None, the figure is shown.
 
     Returns
     -------
-    z : pandas.DataFrame
+    z : pd.DataFrame
         Direction-corrected z-scores (samples x metrics), before clipping and filling.
-    anomaly_score : pandas.Series
+    anomaly_score : pd.Series
         Mean anomaly score per sample; higher is more anomalous (about 0.5 is typical).
     fig : matplotlib.figure.Figure
         The figure.
@@ -812,17 +812,20 @@ def transcript_distribution_across_space(
     points_key: str = "transcripts",
 ) -> plt.Axes | list[plt.Axes]:
     """
-    Plot the distribution of the transcripts along one or more spatial axes.
+    Plot the number of transcripts along one or more spatial axes.
+
+    The transcripts are counted in bins of one coordinate unit, and the counts are smoothed with a
+    moving average of `filter_size` bins.
 
     Parameters
     ----------
     sdata : SpatialData
         SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
         cell x gene table (`tables`).
-    axes : str or list/tuple of str, default=('x', 'y')
-        Spatial axis or axes to plot.
+    axes : str, list of str or tuple of str, default=("x", "y")
+        Columns of `sdata.points[points_key]` to use as spatial axes.
     filter_size : int, default=21
-        Size of the filter kernel.
+        Width of the moving average in bins. Must be odd.
     points_key : str, default="transcripts"
         Key of the transcripts in `sdata.points`.
 
@@ -835,7 +838,7 @@ def transcript_distribution_across_space(
     Raises
     ------
     ValueError
-        If any of the requested axes are not present in the points DataFrame.
+        If an axis is not a column of `sdata.points[points_key]`.
     """
     # ── 0. Handle inputs ─────────────────────────────────────────────────────
     single = isinstance(axes, str)
@@ -891,20 +894,21 @@ def feature_distribution_across_space(
     """
     Plot one or more columns of `obs` along one or more spatial axes.
 
-    One subplot is drawn per column and axis.
+    For each column and axis, the mean value of the cells is computed in bins of one coordinate unit
+    and smoothed with a moving average of `filter_size` bins. One subplot is drawn per column and
+    axis.
 
     Parameters
     ----------
     sdata : SpatialData
         SpatialData object with the transcripts (`points`), the cell boundaries (`shapes`) and the
         cell x gene table (`tables`).
-    features : str or list/tuple of str
-        One or more column names from ``adata.obs`` to plot.
-    axes : list/tuple of str, default=('centroid_x', 'centroid_y')
-        Columns in ``adata.obs`` to use as spatial axes. Default is
-        ``('centroid_x', 'centroid_y')``.
+    features : str, list of str or tuple of str
+        Columns of `obs` to plot.
+    axes : list of str or tuple of str, default=("centroid_x", "centroid_y")
+        Columns of `obs` to use as spatial axes.
     filter_size : int, default=21
-        Size of the filter kernel.
+        Width of the moving average in bins. Must be odd.
     tables_key : str, default="table"
         Key of the cell x gene table in `sdata.tables`.
 
@@ -916,7 +920,7 @@ def feature_distribution_across_space(
     Raises
     ------
     ValueError
-        If any requested feature or axis is not found in obs.
+        If a feature or axis is not a column of `obs`.
     """
     # ── 0. Handle inputs ─────────────────────────────────────────────────────
     features = [features] if isinstance(features, str) else list(features)
