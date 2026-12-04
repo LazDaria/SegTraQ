@@ -38,6 +38,7 @@ DEFAULT_CONTROL_PREFIXES = (
 DEFAULT_FILTER_KWARGS = {
     "min_qv": 20,
     "control_prefixes": DEFAULT_CONTROL_PREFIXES,
+    "extra_control_prefixes": None,
     "inplace": True,
 }
 

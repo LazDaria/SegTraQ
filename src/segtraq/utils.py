@@ -56,7 +56,8 @@ def _looks_like_counts(x, n: int = 1000, tol: float = 1e-8) -> bool:
     if np.issubdtype(arr.dtype, np.integer):
         return True
 
-    samp = arr if arr.size <= n else np.random.choice(arr, n, replace=False)
+    # a local generator: deterministic, and the global random state of the user is not changed
+    samp = arr if arr.size <= n else np.random.default_rng(0).choice(arr, n, replace=False)
     return np.all(samp >= 0) and np.allclose(samp, np.round(samp), atol=tol)
 
 
@@ -2532,6 +2533,7 @@ def _filter_control_and_low_quality_transcripts(
     sdata,
     min_qv: float | None = 20.0,
     control_prefixes: tuple | list | None = DEFAULT_CONTROL_PREFIXES,
+    extra_control_prefixes: str | list | tuple | None = None,
     points_key: str = "transcripts",
     points_gene_key: str = "feature_name",
     points_cell_id_key: str = "cell_id",
@@ -2564,8 +2566,14 @@ def _filter_control_and_low_quality_transcripts(
         Minimum quality value (qv) threshold for transcripts to be retained.
         If None, no filtering is applied based on quality.
     control_prefixes : tuple, list or None, default=DEFAULT_CONTROL_PREFIXES
-        Gene-name prefixes identifying control probes to remove. The default covers the control
-        probes of Xenium, CosMx and MERSCOPE and the deprecated probes of Visium HD (``DEPRECATED_``).
+        Gene-name prefixes identifying control probes to remove; replaces the default list. The
+        default covers the control probes of Xenium, CosMx and MERSCOPE and the deprecated probes of
+        Visium HD: ``('NegControlProbe_', 'antisense_', 'NegControlCodeword', 'BLANK_', 'Blank-',
+        'NegPrb', 'DeprecatedCodeword_', 'UnassignedCodeword_', 'Intergenic_Region_', 'DEPRECATED_')``.
+        If None, no control probes are removed (except `extra_control_prefixes`).
+    extra_control_prefixes : str, list, tuple or None, default=None
+        Further gene-name prefixes of control probes, added to `control_prefixes`, e.g.
+        ``['SystemControl']``.
     points_key : str, default='transcripts'
         Key of the transcripts in `sdata.points`.
     points_gene_key : str, default='feature_name'
@@ -2593,6 +2601,10 @@ def _filter_control_and_low_quality_transcripts(
         SpatialData object with filtered transcript points and control genes
         removed from the expression table.
     """
+    if isinstance(extra_control_prefixes, str):
+        extra_control_prefixes = [extra_control_prefixes]
+    control_prefixes = (*(control_prefixes or ()), *(extra_control_prefixes or ()))
+
     if inplace:
         if control_prefixes or min_qv is not None:
             filtering = f"control probes matching prefixes {tuple(control_prefixes)}" if control_prefixes else ""

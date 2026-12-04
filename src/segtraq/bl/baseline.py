@@ -124,8 +124,8 @@ def num_genes(
         warnings.warn(
             f"The number of genes differs between points ({num_genes_points}) and tables ({num_genes_adata}). "
             f"Example genes that are missed: {genes_not_in_both[: min(5, len(genes_not_in_both))]}. "
-            f"If these are control probes, please make sure to include them in the SegTraQ constructor. "
-            "For example: SegTraQ(filter_kwargs={'control_prefixes': [...], 'control_genes': [...]}). "
+            f"If these are control probes, add their prefixes to the filter of the SegTraQ object. "
+            "For example: SegTraQ(filter_kwargs={'extra_control_prefixes': [...]}). "
             f"Storing the number of genes from the points layer.",
             stacklevel=2,
         )

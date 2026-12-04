@@ -129,8 +129,10 @@ class SegTraQ:
         filter_kwargs : dict or None, default=None
             If `filter_low_quality_transcripts` is True, these keyword arguments are forwarded
             to the filtering function.
-            Possible keys are `min_qv`, `control_prefixes` and `inplace`; see
-            :meth:`filter_control_and_low_quality_transcripts`.
+            Possible keys are `min_qv`, `control_prefixes`, `extra_control_prefixes` and `inplace`
+            (see :meth:`filter_control_and_low_quality_transcripts`); other keys raise an error. To
+            remove further control probes, add their prefixes, e.g.
+            ``filter_kwargs={'extra_control_prefixes': ['SystemControl']}``.
 
         Notes
         -----
@@ -166,6 +168,12 @@ class SegTraQ:
 
         # optionally filter out low-quality and control transcripts that would otherwise skew metrics
         if filter_low_quality_transcripts:
+            unknown = set(filter_kwargs or {}) - set(DEFAULT_FILTER_KWARGS)
+            if unknown:
+                raise ValueError(
+                    f"Unknown key(s) in filter_kwargs: {sorted(unknown)}. "
+                    f"Possible keys: {sorted(DEFAULT_FILTER_KWARGS)}."
+                )
             resolved_kwargs = {**DEFAULT_FILTER_KWARGS, **(filter_kwargs or {})}
             # by default, this modifies the input SpatialData object in-place and
             # issues a warning about this
@@ -173,6 +181,7 @@ class SegTraQ:
                 sdata,
                 min_qv=resolved_kwargs["min_qv"],
                 control_prefixes=resolved_kwargs["control_prefixes"],
+                extra_control_prefixes=resolved_kwargs["extra_control_prefixes"],
                 points_key=points_key,
                 points_gene_key=points_gene_key,
                 points_qv_key=points_qv_key,
@@ -1635,6 +1644,7 @@ class SegTraQ:
         self,
         min_qv: float | None = 20.0,
         control_prefixes: tuple | list | None = DEFAULT_CONTROL_PREFIXES,
+        extra_control_prefixes: str | list | tuple | None = None,
         inplace: bool = True,
     ):
         """
@@ -1649,8 +1659,14 @@ class SegTraQ:
             Minimum quality value (QV) of the transcripts to keep. If None, transcripts are not
             filtered by quality.
         control_prefixes : tuple, list or None, default=DEFAULT_CONTROL_PREFIXES
-            Gene-name prefixes identifying control probes to remove. The default covers the control
-            probes of Xenium, CosMx and MERSCOPE and the deprecated probes of Visium HD (``DEPRECATED_``).
+            Gene-name prefixes identifying control probes to remove; replaces the default list. The
+            default covers the control probes of Xenium, CosMx and MERSCOPE and the deprecated probes of
+            Visium HD: ``('NegControlProbe_', 'antisense_', 'NegControlCodeword', 'BLANK_', 'Blank-',
+            'NegPrb', 'DeprecatedCodeword_', 'UnassignedCodeword_', 'Intergenic_Region_', 'DEPRECATED_')``.
+            If None, no control probes are removed (except `extra_control_prefixes`).
+        extra_control_prefixes : str, list, tuple or None, default=None
+            Further gene-name prefixes of control probes, added to `control_prefixes`, e.g.
+            ``['SystemControl']``.
         inplace : bool, default=True
             If True, filter the transcripts (`points`) and the cell x gene table of `self.sdata`. If
             False, return a filtered copy.
@@ -1665,6 +1681,7 @@ class SegTraQ:
             sdata=self.sdata,
             min_qv=min_qv,
             control_prefixes=control_prefixes,
+            extra_control_prefixes=extra_control_prefixes,
             points_key=self.points_key,
             points_gene_key=self.points_gene_key,
             points_cell_id_key=self.points_cell_id_key,

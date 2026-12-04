@@ -228,3 +228,16 @@ def test_filter_keeps_points_metadata(sdata_new):
     filtered = sdata.points["transcripts"]
     assert filtered.attrs["spatialdata_attrs"] == {"feature_key": "feature_name", "instance_key": "cell_id"}
     assert filtered.npartitions == 2
+
+
+def test_filter_extra_control_prefixes_added_to_defaults(sdata_new):
+    """extra_control_prefixes removes further genes, in addition to the default control prefixes."""
+    genes = sdata_new.tables["table"].var_names
+    extra = genes[0]
+
+    filtered = _filter_control_and_low_quality_transcripts(sdata_new, extra_control_prefixes=extra, inplace=False)
+
+    point_genes = filtered.points["transcripts"]["feature_name"].compute().astype(str)
+    assert not point_genes.str.startswith(extra).any()
+    assert not point_genes.str.startswith(CONTROL_PREFIXES).any()
+    assert not filtered.tables["table"].var_names.str.startswith(extra).any()

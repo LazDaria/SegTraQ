@@ -83,3 +83,8 @@ def test_filter_method_uses_points_qv_key(sdata_new):
     filtered = obj.filter_control_and_low_quality_transcripts(min_qv=20, inplace=False)
 
     assert (filtered.points["transcripts"]["quality"].compute() >= 20).all()
+
+
+def test_constructor_unknown_filter_kwargs(sdata_new):
+    with pytest.raises(ValueError, match="Unknown key"):
+        st.SegTraQ(sdata_new, images_key="image", filter_kwargs={"control_genes": ["X"], "inplace": False})
