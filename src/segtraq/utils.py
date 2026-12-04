@@ -2609,6 +2609,13 @@ def _filter_control_and_low_quality_transcripts(
     # Materialize the points to perform filtering.
     pts_pd = pts.compute()
     points_transformation = pts.attrs["transform"]
+    # keep the partitioning and the SpatialData metadata (gene and cell ID columns) of the points
+    n_partitions = pts.npartitions
+    points_keys = {
+        key: column
+        for key, column in pts.attrs.get("spatialdata_attrs", {}).items()
+        if key in ("feature_key", "instance_key") and column in pts_pd.columns
+    }
 
     # Control probes: prefix filters.
     prefix_mask = (
@@ -2634,8 +2641,9 @@ def _filter_control_and_low_quality_transcripts(
 
     # Write filtered points back.
     sdata.points[points_key] = sd.models.PointsModel.parse(
-        dd.from_pandas(pts_pd, npartitions=1),
+        dd.from_pandas(pts_pd, npartitions=n_partitions),
         transformations=points_transformation,
+        **points_keys,
     )
 
     # Remove control genes from the expression table.
