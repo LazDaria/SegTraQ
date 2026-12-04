@@ -345,7 +345,9 @@ def _get_norm_log(
         adata = adata.copy()
 
     raw = _get_count_matrix(adata, layer=layer, layer_arg=layer_arg)  # validates integer counts
-    adata.uns.pop("log1p", None)  # set by sc.pp.log1p for the previous layer
+    # scanpy < 1.13 notes in uns['log1p'] that the object is log-transformed, also when only a layer is;
+    # X still holds counts, so the note of the user (if any) is restored after the transformation
+    log1p_note = adata.uns.pop("log1p", None)
 
     # Preserve raw counts and create the SegTraQ-normalized layer.
     adata.layers[NORM_LOG_LAYER] = raw.copy()
@@ -360,6 +362,9 @@ def _get_norm_log(
         adata,
         layer=NORM_LOG_LAYER,
     )
+    adata.uns.pop("log1p", None)
+    if log1p_note is not None:
+        adata.uns["log1p"] = log1p_note
     adata.uns[NORM_LOG_PARAMS_KEY] = params
 
     return adata
@@ -969,7 +974,12 @@ def _get_segtraq_markers(
     markers: dict[str, dict[str, list[str]]] | None,
     tables_gene_key: str | None = None,
 ) -> dict[str, dict[str, list[str]]]:
-    """Return provided markers or load stored SegTraQ markers from ``adata.uns``."""
+    """Return provided markers or load stored SegTraQ markers from ``adata.uns``.
+
+    Stored markers are gene names (in `tables_gene_key`). Marker genes that are no longer in the table
+    are left out with a warning. Markers stored by older SegTraQ versions as positions in the gene list
+    are still read.
+    """
     if markers is not None:
         return markers
 
@@ -984,16 +994,38 @@ def _get_segtraq_markers(
         adata=adata,
         gene_key=tables_gene_key,
     )
-
     stored = adata.uns["segtraq_markers"]
 
-    return {
-        cell_type: {
-            "positive": genes[np.asarray(marker_sets["positive"], dtype=int)].tolist(),
-            "negative": genes[np.asarray(marker_sets["negative"], dtype=int)].tolist(),
-        }
+    def _to_names(values) -> list[str]:
+        values = np.asarray(values)
+        if np.issubdtype(values.dtype, np.integer):  # positions, as stored by older SegTraQ versions
+            return genes[values.astype(int)].tolist()
+        return [str(v) for v in values]
+
+    loaded = {
+        cell_type: {key: _to_names(marker_sets[key]) for key in ("positive", "negative")}
         for cell_type, marker_sets in stored.items()
     }
+
+    all_markers = {g for marker_sets in loaded.values() for genes_ in marker_sets.values() for g in genes_}
+    missing = all_markers - set(genes)
+    if all_markers and missing == all_markers:
+        raise ValueError(
+            "None of the stored marker genes are in the table genes. The markers may have been stored "
+            "with another gene column; check `tables_gene_key` or compute the markers again."
+        )
+    if missing:
+        warnings.warn(
+            f"{len(missing)} stored marker genes are no longer in the table and are left out, e.g. "
+            f"{sorted(missing)[:5]}.",
+            UserWarning,
+            stacklevel=2,
+        )
+        loaded = {
+            cell_type: {key: [g for g in genes_ if g not in missing] for key, genes_ in marker_sets.items()}
+            for cell_type, marker_sets in loaded.items()
+        }
+    return loaded
 
 
 def _store_segtraq_markers(
@@ -1002,7 +1034,7 @@ def _store_segtraq_markers(
     tables_key: str = "table",
     tables_gene_key: str | None = None,
 ) -> None:
-    """Store SegTraQ markers in `.uns` as gene indices."""
+    """Store SegTraQ markers in `.uns['segtraq_markers']` as gene names (in `tables_gene_key`)."""
 
     adata = sdata.tables[tables_key]
 
@@ -1011,19 +1043,16 @@ def _store_segtraq_markers(
         gene_key=tables_gene_key,
     )
 
-    def _to_indices(marker_genes):
-        idx = genes.get_indexer(marker_genes)
-
-        if np.any(idx < 0):
-            missing = np.asarray(marker_genes)[idx < 0]
-            raise ValueError(f"Marker genes not found in table genes: {missing.tolist()}")
-
-        return idx.astype(np.int32)
+    def _to_names(marker_genes):
+        missing = sorted(set(marker_genes) - set(genes))
+        if missing:
+            raise ValueError(f"Marker genes not found in table genes: {missing}")
+        return np.asarray(list(marker_genes), dtype=object)
 
     stored_markers = {
         cell_type: {
-            "positive": _to_indices(marker_sets["positive"]),
-            "negative": _to_indices(marker_sets["negative"]),
+            "positive": _to_names(marker_sets["positive"]),
+            "negative": _to_names(marker_sets["negative"]),
         }
         for cell_type, marker_sets in markers.items()
     }

@@ -174,7 +174,7 @@ def _store_cs_results(table: AnnData, adata: AnnData, keep: np.ndarray) -> None:
         table.varm[PCA_KEY] = adata.varm[PCA_KEY]
     for key in (CONNECTIVITIES_KEY, DISTANCES_KEY):
         table.obsp[key] = (expand @ adata.obsp[key] @ expand.T).tocsr()
-    for key in (PCA_KEY, NEIGHBORS_KEY, CS_PARAMS_KEY, NORM_LOG_PARAMS_KEY, "log1p"):
+    for key in (PCA_KEY, NEIGHBORS_KEY, CS_PARAMS_KEY, NORM_LOG_PARAMS_KEY):
         if key in adata.uns:
             table.uns[key] = adata.uns[key]
 

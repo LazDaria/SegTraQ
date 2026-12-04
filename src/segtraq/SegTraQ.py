@@ -1442,8 +1442,8 @@ class SegTraQ:
         Parameters
         ----------
         inplace : bool, default=True
-            If True, store the markers in `sdata.tables[tables_key].uns['segtraq_markers']`, where the
-            supervised metrics find them.
+            If True, store the markers (gene names) in `sdata.tables[tables_key].uns['segtraq_markers']`,
+            where the supervised metrics find them.
 
         Returns
         -------

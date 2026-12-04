@@ -50,11 +50,6 @@ GRAPH_KEYS = (CONNECTIVITIES_KEY, DISTANCES_KEY)
 # only the entries present in both the result and the reference are compared.
 SCANPY_PARAMS = (PCA_KEY, NEIGHBORS_KEY)
 
-# scanpy's note that an object was log-transformed (`uns['log1p']`) is written by scanpy < 1.13 also
-# when only a layer is log-transformed (as SegTraQ's normalized layer), but not by newer versions;
-# it is compared only if present in both.
-SCANPY_UNS_NOTES = ("log1p",)
-
 
 def _load_generator():
     # tests are imported with `--import-mode=importlib`, so the script cannot be imported by name
@@ -118,11 +113,7 @@ def _assert_equal(actual, expected, where):
 
 
 def _drop_version_dependent_params(actual_uns, expected_uns):
-    """Keep only the scanpy parameters and notes present in both (see SCANPY_PARAMS, SCANPY_UNS_NOTES)."""
-    for key in SCANPY_UNS_NOTES:
-        if (key in actual_uns) != (key in expected_uns):
-            actual_uns.pop(key, None)
-            expected_uns.pop(key, None)
+    """Keep only the scanpy parameters present in both (see SCANPY_PARAMS)."""
     for key in SCANPY_PARAMS:
         a, e = actual_uns.get(key), expected_uns.get(key)
         if isinstance(a, Mapping) and isinstance(e, Mapping) and "params" in a and "params" in e:
