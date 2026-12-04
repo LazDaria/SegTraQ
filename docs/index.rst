@@ -37,7 +37,7 @@ SegTraQ (Segmentation and Transcript Assignment Quality Control) is a Python too
    notebooks/baseline
    notebooks/region_similarity
    notebooks/supervised
-   notebooks/clustering_stability
+   notebooks/cluster_separability
    notebooks/volume
    notebooks/point_statistics
 
@@ -46,7 +46,7 @@ SegTraQ (Segmentation and Transcript Assignment Quality Control) is a Python too
    :caption: API reference
 
    modules/baseline
-   modules/clustering_stability
+   modules/cluster_separability
    modules/region_similarity
    modules/supervised
    modules/point_statistics

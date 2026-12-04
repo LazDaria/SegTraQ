@@ -136,7 +136,7 @@ class SegTraQ:
         -----
         The functions of each module can be called from the object with its keys, e.g.
         `st.bl.num_cells()`. `run_baseline`, `run_region_similarity`, `run_volume`,
-        `run_clustering_stability`, `run_supervised` and `run_point_statistics` run all metrics of a
+        `run_cluster_separability`, `run_supervised` and `run_point_statistics` run all metrics of a
         module, and `run_all` runs all modules.
         """
 
@@ -674,7 +674,7 @@ class SegTraQ:
 
         return out
 
-    def run_clustering_stability(
+    def run_cluster_separability(
         self,
         key_prefix: str = "leiden",
         cell_type_key: str | None = None,
@@ -693,7 +693,7 @@ class SegTraQ:
         _leave: bool = True,
     ):
         """
-        Run clustering stability (cs) metrics.
+        Run cluster separability (cs) metrics.
 
         If `cell_type_key` is provided, it is used to compute connectedness and silhouette score
         based on existing cell-type annotations.
@@ -777,7 +777,7 @@ class SegTraQ:
             _require_reference(
                 adata_ref,
                 ref_cell_type,
-                condition="label transfer for clustering stability",
+                condition="label transfer for cluster separability",
             )
 
         label_transfer_kwargs = {} if label_transfer_kwargs is None else dict(label_transfer_kwargs)
@@ -805,7 +805,7 @@ class SegTraQ:
 
         with _StepProgress(
             total=2 + int(do_label_transfer),
-            desc="Clustering stability",
+            desc="Cluster separability",
             leave=_leave,
         ) as p:
             if do_label_transfer:
@@ -1205,7 +1205,7 @@ class SegTraQ:
         baseline_kwargs: dict[str, Any] | None = None,
         region_similarity_kwargs: dict[str, Any] | None = None,
         volume_kwargs: dict[str, Any] | None = None,
-        clustering_stability_kwargs: dict[str, Any] | None = None,
+        cluster_separability_kwargs: dict[str, Any] | None = None,
         supervised_kwargs: dict[str, Any] | None = None,
         point_statistics_kwargs: dict[str, Any] | None = None,
     ):
@@ -1213,7 +1213,7 @@ class SegTraQ:
         Run all SegTraQ metrics across all modules.
 
         Calls, in order, `run_baseline`, `run_region_similarity`, `run_volume`,
-        `run_clustering_stability`, `run_supervised` and `run_point_statistics`.
+        `run_cluster_separability`, `run_supervised` and `run_point_statistics`.
 
         If `cell_type_key` is `None` and both `adata_ref` and `ref_cell_type` are provided,
         label transfer is run once upfront via `self.run_label_transfer()`, and the resulting
@@ -1252,7 +1252,7 @@ class SegTraQ:
         cell_type_key : str or None, default=None
             Column in `sdata.tables[tables_key].obs` containing cell-type labels, reused by every
             module that accepts one (including cluster connectedness and silhouette score in
-            `run_clustering_stability`). If `None` and `adata_ref`/`ref_cell_type` are provided,
+            `run_cluster_separability`). If `None` and `adata_ref`/`ref_cell_type` are provided,
             label transfer is run once upfront and its result is used instead.
         markers : dict or None, default=None
             Marker genes forwarded to `run_supervised`, in the form
@@ -1271,8 +1271,8 @@ class SegTraQ:
             Extra keyword arguments for `run_region_similarity`.
         volume_kwargs : dict or None, default=None
             Extra keyword arguments for `run_volume`.
-        clustering_stability_kwargs : dict or None, default=None
-            Extra keyword arguments for `run_clustering_stability`.
+        cluster_separability_kwargs : dict or None, default=None
+            Extra keyword arguments for `run_cluster_separability`.
         supervised_kwargs : dict or None, default=None
             Extra keyword arguments for `run_supervised`.
         point_statistics_kwargs : dict or None, default=None
@@ -1283,7 +1283,7 @@ class SegTraQ:
         None or dict
             If `inplace=True`, returns None; the results are stored in the SpatialData object.
             If `inplace=False`, returns a dict with keys `'baseline'`, `'region_similarity'`,
-            `'volume'`, `'clustering_stability'`, `'supervised'`, and `'point_statistics'`
+            `'volume'`, `'cluster_separability'`, `'supervised'`, and `'point_statistics'`
             (each `None` for a module that was skipped), plus a `'skipped'` dict mapping the
             name of every skipped module to the reason it could not be computed.
         """
@@ -1291,7 +1291,7 @@ class SegTraQ:
         baseline_kwargs = {} if baseline_kwargs is None else dict(baseline_kwargs)
         region_similarity_kwargs = {} if region_similarity_kwargs is None else dict(region_similarity_kwargs)
         volume_kwargs = {} if volume_kwargs is None else dict(volume_kwargs)
-        clustering_stability_kwargs = {} if clustering_stability_kwargs is None else dict(clustering_stability_kwargs)
+        cluster_separability_kwargs = {} if cluster_separability_kwargs is None else dict(cluster_separability_kwargs)
         supervised_kwargs = {} if supervised_kwargs is None else dict(supervised_kwargs)
         point_statistics_kwargs = {} if point_statistics_kwargs is None else dict(point_statistics_kwargs)
 
@@ -1311,7 +1311,7 @@ class SegTraQ:
         _check_reserved_kwargs("baseline_kwargs", baseline_kwargs, {"inplace"})
         _check_reserved_kwargs("region_similarity_kwargs", region_similarity_kwargs, {"inplace"})
         _check_reserved_kwargs("volume_kwargs", volume_kwargs, reference_kwargs.keys() | {"cell_type_key", "inplace"})
-        _check_reserved_kwargs("clustering_stability_kwargs", clustering_stability_kwargs, {"cell_type_key", "inplace"})
+        _check_reserved_kwargs("cluster_separability_kwargs", cluster_separability_kwargs, {"cell_type_key", "inplace"})
         _check_reserved_kwargs(
             "supervised_kwargs", supervised_kwargs, reference_kwargs.keys() | {"cell_type_key", "markers", "inplace"}
         )
@@ -1334,11 +1334,11 @@ class SegTraQ:
                 **reference_kwargs,
                 **volume_kwargs,
             ),
-            "clustering_stability": lambda: self.run_clustering_stability(
+            "cluster_separability": lambda: self.run_cluster_separability(
                 cell_type_key=cell_type_key,
                 inplace=inplace,
                 _leave=False,
-                **clustering_stability_kwargs,
+                **cluster_separability_kwargs,
             ),
             "supervised": lambda: self.run_supervised(
                 cell_type_key=cell_type_key,

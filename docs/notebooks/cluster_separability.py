@@ -13,14 +13,14 @@
 # ---
 
 # %% [markdown]
-# # Module: clustering stability
+# # Module: cluster separability
 # 
 # Cells are usually clustered into cell types by their expression. Segmentation errors mix the expression of neighbouring cells and make clusters less distinct. With a good segmentation, the
 # clusters should be more clearly separated.
-# The clustering stability module (`cs`) measures this.
+# The cluster separability module (`cs`) measures this.
 # 
 # <center>
-#  <img src='../_static/img/docs/clustering_stability.png' width='90%' />
+#  <img src='../_static/img/docs/cluster_separability.png' width='90%' />
 # </center>
 # 
 # We compare two segmentations of the same crop of a Xenium human breast cancer sample: the default
@@ -122,11 +122,11 @@ _ = segtraq.pl.umap(st, color="transferred_cell_type", legend=True, cols=2)
 # %% [markdown]
 # ## Run the whole module
 # 
-# `run_clustering_stability` computes all metrics in one call. 
+# `run_cluster_separability` computes all metrics in one call. 
 
 # %%
 st_xenium = segtraq.SegTraQ(segtraq.datasets.xenium_breast())
-st_xenium.run_clustering_stability()
+st_xenium.run_cluster_separability()
 pd.Series({k: v for k, v in st_xenium.sdata.tables["table"].uns.items() if isinstance(v, float)})
 
 # %% [markdown]
@@ -135,5 +135,5 @@ pd.Series({k: v for k, v in st_xenium.sdata.tables["table"].uns.items() if isins
 # cell types.
 
 # %%
-st_xenium.run_clustering_stability(adata_ref=adata_ref, ref_cell_type="celltype_major")
+st_xenium.run_cluster_separability(adata_ref=adata_ref, ref_cell_type="celltype_major")
 pd.Series({k: v for k, v in st_xenium.sdata.tables["table"].uns.items() if isinstance(v, float)})

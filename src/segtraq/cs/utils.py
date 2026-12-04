@@ -134,7 +134,7 @@ def _prepare_cs_adata(
     """Prepare non-zero-count cells while reusing stored PCA when possible."""
     adata = _filter_zero_count_cells(sdata.tables[tables_key], layer=tables_raw_counts_layer)
     if adata.n_obs < 2:
-        raise ValueError("Fewer than two non-zero-count cells remain for clustering stability analysis.")
+        raise ValueError("Fewer than two non-zero-count cells remain for cluster separability analysis.")
 
     return _get_pca_and_neighbors(
         adata,

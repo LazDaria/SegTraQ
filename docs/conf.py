@@ -164,7 +164,7 @@ MODULE_PAGES = {
     "segtraq.bl": "modules/baseline",
     "segtraq.rs": "modules/region_similarity",
     "segtraq.sp": "modules/supervised",
-    "segtraq.cs": "modules/clustering_stability",
+    "segtraq.cs": "modules/cluster_separability",
     "segtraq.ps": "modules/point_statistics",
     "segtraq.vl": "modules/volume",
     "segtraq.pl": "modules/plotting",

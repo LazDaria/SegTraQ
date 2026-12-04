@@ -1,4 +1,4 @@
-from .clustering_stability import (
+from .cluster_separability import (
     connectedness,
     silhouette_score,
 )

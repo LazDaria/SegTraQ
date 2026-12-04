@@ -23,7 +23,7 @@ ATOL = 1e-6
 # depends on Python's (randomized) string hashing
 UNORDERED_UNS_FRAMES = {"mutually_exclusive_coexpression_rate": ["gene1", "gene2"]}
 
-# the clustering-stability metrics run PCA -> kNN graph -> Leiden. PCA picks up rounding differences
+# the cluster-separability metrics run PCA -> kNN graph -> Leiden. PCA picks up rounding differences
 # between scipy versions and CPUs, which can move a few borderline cells into another Leiden cluster.
 # exact cluster assignments are therefore not compared, only that the clusterings agree and that the
 # derived stability scores are reproducible within a tolerance.
@@ -188,13 +188,13 @@ def test_run_all_skips_modules_missing_prerequisites(segtraq_obj):
     assert result["volume"] is not None
     assert "similarity_top_bottom" in result["volume"]
 
-    assert result["clustering_stability"] is not None
-    assert "connectedness_leiden" in result["clustering_stability"]
+    assert result["cluster_separability"] is not None
+    assert "connectedness_leiden" in result["cluster_separability"]
 
     assert result["point_statistics"] is not None
     assert "centroid_offset" in result["point_statistics"]
 
-    for name in ("baseline", "region_similarity", "volume", "clustering_stability", "point_statistics"):
+    for name in ("baseline", "region_similarity", "volume", "cluster_separability", "point_statistics"):
         assert name not in result["skipped"]
 
 

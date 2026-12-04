@@ -96,7 +96,7 @@ proseg.points["transcripts"].head()
 # %% [markdown]
 # Proseg uses its own column names: cell IDs are in `assignment` and genes in `gene`. Transcripts
 # outside cells have a missing cell ID. The object has no nucleus boundaries, so the
-# nucleus-based metrics would be skipped. The [clustering stability module](clustering_stability.ipynb)
+# nucleus-based metrics would be skipped. The [cluster separability module](cluster_separability.ipynb)
 # runs SegTraQ on this object and shows which names to pass.
 # 
 # ### Cell boundaries per z layer
