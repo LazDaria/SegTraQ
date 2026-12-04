@@ -22,38 +22,53 @@ classifiers = [
 ]
 license = "MIT"
 dependencies = [
-  "typer",
+  "typer>=0.9",
   "scanpy>=1.12", 
-  "spatialdata>=0.8.0",  # not strictly required
-  "spatialdata-plot>=0.4.0",  # not strictly required
-  "joblib",
-  "geopandas",
-  "rtree",
-  "rasterio",
+  "spatialdata>=0.8.0",
+  "spatialdata-plot>=0.4.0",
+  "joblib>=1.3",
+  "geopandas>=1.0",
+  "rtree>=1.1",
+  "rasterio>=1.3.10",
   "squidpy>=1.8.3",
-  "tqdm",
-  "anndata>=0.12", # to support zarr v3
+  "tqdm>=4.65",
+  "anndata>=0.12.2", # to support zarr v3
   "ovrlpy>=1.2.0",
-  "ome_zarr>=0.13.0",
-  "ipywidgets",  # required for nicer progress bars in notebooks
-  "pooch",  # downloads the tutorial data (segtraq.datasets)
+  "ome_zarr>=0.16.0",
+  "ipywidgets>=8.0",  # required for nicer progress bars in notebooks
+  "pooch>=1.8.2",  # downloads the tutorial data (segtraq.datasets)
+  # imported directly by segtraq
+  "numpy>=2.0",
+  "pandas>=2.2.2",
+  "scipy>=1.13",
+  "shapely>=2.1",
+  "scikit-learn>=1.6",
+  "matplotlib>=3.9",
+  "seaborn>=0.13.2",
+  "dask>=2026.3.0",
+  "xarray>=2025.1.2",
+  "polars>=1.25",
+  "statsmodels>=0.14.5",
+  "numba>=0.60",
+  "threadpoolctl>=3.1",
+  "packaging>=25.0",
 ]
 requires-python = ">= 3.12"
 
 [project.optional-dependencies]
 test = [
-    "coverage",
-    "pytest",
-    "ruff",
-    "ty",
-    "ipdb",
-    "igraph",
-    "leidenalg",
-    "black[jupyter]",
-    "pytest-cov",
+    "coverage>=7.3",
+    "pytest>=7.4",
+    "ruff>=0.4",
+    "ty>=0.0.1a16",
+    "ipdb>=0.13",
+    "igraph>=0.11.2",
+    "leidenalg>=0.10.2",
+    "black[jupyter]>=24.1",
+    "pytest-cov>=4.1",
 ]
 rctd = [
-    "rctd-py",
+    "rctd-py>=0.3.0",
 ]
 
 docs = [
