@@ -1,4 +1,5 @@
 import numpy as np
+import pandas as pd
 import pytest
 import spatialdata as sd
 
@@ -88,3 +89,14 @@ def test_filter_method_uses_points_qv_key(sdata_new):
 def test_constructor_unknown_filter_kwargs(sdata_new):
     with pytest.raises(ValueError, match="Unknown key"):
         st.SegTraQ(sdata_new, images_key="image", filter_kwargs={"control_genes": ["X"], "inplace": False})
+
+
+def test_constructor_duplicate_cell_ids(sdata_new):
+    """Duplicate cell IDs would break the link between polygons and table rows; they raise a clear error."""
+    sdata = sd.deepcopy(sdata_new)
+    cells = sdata.shapes["cell_boundaries"]
+    # one cell stored twice; pd.concat keeps the transformation
+    sdata.shapes["cell_boundaries"] = sd.models.ShapesModel.parse(pd.concat([cells, cells.iloc[[0]]]))
+
+    with pytest.raises(ValueError, match="not unique"):
+        st.SegTraQ(sdata, images_key="image", filter_kwargs={"inplace": False})

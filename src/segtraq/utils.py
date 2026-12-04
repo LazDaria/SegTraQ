@@ -1859,6 +1859,25 @@ def validate_spatialdata(
             )
             shapes = sdata.shapes[shapes_key]
 
+            # cell IDs link the polygons to the table, so they must be unique (unlike nucleus IDs,
+            # where several nuclei can belong to one cell)
+            if shapes_cell_id_key is None or shapes_cell_id_key == shapes.index.name:
+                cell_ids = pd.Index(shapes.index)
+                where = "the index, as `shapes_cell_id_key=None`" if shapes_cell_id_key is None else "the index"
+            elif shapes_cell_id_key in shapes.columns:
+                cell_ids = pd.Index(shapes[shapes_cell_id_key])
+                where = f"column {shapes_cell_id_key!r}"
+            else:
+                cell_ids = None  # missing key: _ensure_index raises a clear KeyError below
+            if cell_ids is not None and cell_ids.has_duplicates:
+                counts = cell_ids.value_counts()
+                examples = ", ".join(f"{i!r} ({n}x)" for i, n in counts[counts > 1].head(3).items())
+                raise ValueError(
+                    f"Cell IDs in shapes {shapes_key!r} ({where}) are not unique, e.g. {examples}. Store one "
+                    "polygon per cell, e.g. merge the parts of each cell with `gdf.dissolve(by=...)` or keep one "
+                    "z plane."
+                )
+
             # this ensures that the index of the shapes df is always the cell ID
             shapes = _ensure_index(
                 shapes, shapes_key=shapes_key, id_key=shapes_cell_id_key, id_key_name="shapes_cell_id_key"
