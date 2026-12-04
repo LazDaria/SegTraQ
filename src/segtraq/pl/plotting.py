@@ -952,12 +952,10 @@ def feature_distribution_across_space(
     non_numeric = [f for f in features if not pd.api.types.is_numeric_dtype(adata.obs[f])]
 
     if non_numeric:
-        convertible = []
         non_convertible = []
         for f in non_numeric:
             try:
                 pd.to_numeric(adata.obs[f])
-                convertible.append(f)
             except (ValueError, TypeError):
                 non_convertible.append(f)
 
@@ -966,9 +964,9 @@ def feature_distribution_across_space(
                 f"Feature(s) {non_convertible} are not numeric and could not be converted. "
                 f"Please provide only numerical features."
             )
-        if convertible:
-            for f in convertible:
-                adata.obs[f] = pd.to_numeric(adata.obs[f])
+
+    # convert locally, so that `obs` of the user is not changed
+    values = {f: pd.to_numeric(adata.obs[f]).to_numpy(dtype=float) for f in features}
 
     # ── 2. Create subplot grid (n_features rows × n_axes cols) ───────────────
     n_feat = len(features)
@@ -985,25 +983,27 @@ def feature_distribution_across_space(
 
     # ── 3. Fill grid ─────────────────────────────────────────────────────────
     for row, feature in enumerate(features):
-        feature_vals = adata.obs[feature].to_numpy(dtype=float)
+        feature_vals = values[feature]
+        if np.isnan(feature_vals).all():
+            raise ValueError(f"Feature '{feature}' has no values (all NaN).")
 
         for col, axis in enumerate(axes):
             ax = ax_grid[row, col]
             coords = adata.obs[axis].to_numpy(dtype=float)
 
             # Drop NaN centroids
-            valid_mask = ~np.isnan(coords)
-            n_invalid = (~valid_mask).sum()
+            n_invalid = np.isnan(coords).sum()
             if n_invalid > 0:
                 warnings.warn(
                     f"{n_invalid}/{len(coords)} cells have NaN coordinates in "
                     f"'{axis}' and will be excluded from plotting.",
                     stacklevel=2,
                 )
-                coords = coords[valid_mask]
-                feature_vals_ax = feature_vals[valid_mask]
-            else:
-                feature_vals_ax = feature_vals
+            # Cells without a value of the feature (common for SegTraQ metrics) are left out; a single
+            # NaN would otherwise make the mean of its whole bin NaN.
+            valid_mask = ~np.isnan(coords) & ~np.isnan(feature_vals)
+            coords = coords[valid_mask]
+            feature_vals_ax = feature_vals[valid_mask]
 
             n_bins = int(coords.max() - coords.min()) + 1
             bin_edges = np.linspace(coords.min(), coords.max(), n_bins + 1)
