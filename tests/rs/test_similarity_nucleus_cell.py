@@ -68,3 +68,27 @@ def test_similarity_nucleus_cell_no_inplace(sdata_new):
 
     assert isinstance(df, pd.DataFrame)
     assert before_cols == after_cols
+
+
+def test_similarity_nucleus_cell_cells_missing_from_table(sdata_new):
+    """Cell boundaries without a table row (e.g. after SegTraQ.filter_cells) are skipped, not a KeyError."""
+    sdata = _filter_control_and_low_quality_transcripts(sdata_new, inplace=False)
+    table = sdata.tables["table"]
+    sdata.tables["table"] = st.filter_cells(table, col="cell_area", func=lambda x: x > x.median()).copy()
+    kept = set(sdata.tables["table"].obs["cell_id"])
+    assert len(kept) < len(sdata.shapes["cell_boundaries"])
+
+    df = st.rs.similarity_nucleus_cell(sdata, inplace=False)
+
+    assert set(df["cell_id"]) == kept
+
+
+def test_similarity_nucleus_cell_recomputes_matching_for_other_parameters(sdata_new):
+    """A nucleus matching stored with select_by='iou' is not reused for select_by='nucleus_fraction'."""
+    sdata = _filter_control_and_low_quality_transcripts(sdata_new, inplace=False)
+    expected = st.rs.match_nuclei_to_cells(sdata, select_by="nucleus_fraction", inplace=False).set_index("cell_id")
+    st.rs.match_nuclei_to_cells(sdata, select_by="iou", inplace=True)
+
+    df = st.rs.similarity_nucleus_cell(sdata, select_by="nucleus_fraction", inplace=False).set_index("cell_id")
+
+    assert df["nucleus_id"].astype(str).equals(expected.loc[df.index, "nucleus_id"].astype(str))

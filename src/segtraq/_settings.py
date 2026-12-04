@@ -8,7 +8,7 @@ class Settings:
     @property
     def n_jobs(self):
         """Number of CPU cores used if a function's `n_jobs` is None (default 1); -1 uses all cores."""
-        # note that for the clustering stability metrics,
+        # note that for the cluster separability metrics,
         # we use the n_jobs parameter to control the number of threads used by
         # numba, BLAS and OpenMP for PCA, neighbor graph construction and clustering.
         # Results are only reproducible for a fixed n_jobs.

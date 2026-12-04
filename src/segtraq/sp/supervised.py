@@ -21,6 +21,26 @@ from ..utils import (
 from .utils import _binary_detection_matrix
 
 
+def _ensure_spatial_neighbors(
+    adata: AnnData, neighbors_key: str, tables_centroid_x_key: str, tables_centroid_y_key: str
+):
+    """Compute a Delaunay neighbor graph from the cell centroids as `adata.obsp[neighbors_key]`, if missing."""
+    if neighbors_key in adata.obsp:
+        return
+    if not neighbors_key.endswith("_connectivities"):
+        raise KeyError(
+            f"neighbors_key={neighbors_key!r} not found in adata.obsp. Pass a precomputed neighbor graph, or a key "
+            "ending in '_connectivities' to compute a Delaunay graph under that name."
+        )
+    warnings.warn(
+        f"neighbors_key={neighbors_key!r} not found in adata.obsp; computing a Delaunay neighbor graph.",
+        RuntimeWarning,
+        stacklevel=3,
+    )
+    adata.obsm["spatial"] = adata.obs[[tables_centroid_x_key, tables_centroid_y_key]].to_numpy()
+    sq.gr.spatial_neighbors_delaunay(adata, key_added=neighbors_key.removesuffix("_connectivities"))
+
+
 def mutually_exclusive_coexpression_rate(
     sdata,
     adata_ref: AnnData,
@@ -117,11 +137,7 @@ def mutually_exclusive_coexpression_rate(
         ref_gene_key=ref_gene_key,
     )
 
-    X = _get_count_matrix(
-        adata,
-        layer=tables_raw_counts_layer,
-        layer_arg="tables_raw_counts_layer",
-    )
+    X = _get_count_matrix(adata, layer=tables_raw_counts_layer)
     X_ref = _get_count_matrix(
         adata_ref,
         layer=ref_raw_counts_layer,
@@ -343,8 +359,9 @@ def contamination_strength(
         If True, contamination is only counted when the relevant gene is
         expressed in at least one neighboring cell of the source type.
     neighbors_key : str, default='spatial_connectivities'
-        Key in `adata.obsp` containing a cell x cell adjacency / connectivity
-        matrix that defines the spatial neighborhood.
+        Key in `adata.obsp` of the cell x cell neighbor graph that defines the spatial neighborhood.
+        If it is missing and ends in '_connectivities', a Delaunay graph of the cell centroids is
+        computed and stored under this key.
     inplace : bool, default=True
         If True, store `contamination_strength` in `sdata.tables[tables_key].obs` and the matrices in
         `sdata.tables[tables_key].uns['contamination_strength_matrix']` and
@@ -395,14 +412,7 @@ def contamination_strength(
     total_counts = np.asarray(X_dense.sum(axis=1)).ravel()
 
     # compute neighborhood graph if missing
-    if neighbors_key not in adata.obsp:
-        warnings.warn(
-            f"neighbors_key={neighbors_key} missing; computing Delaunay neighbors.",
-            RuntimeWarning,
-            stacklevel=2,
-        )
-        adata.obsm["spatial"] = adata.obs[[tables_centroid_x_key, tables_centroid_y_key]].to_numpy()
-        sq.gr.spatial_neighbors_delaunay(adata)
+    _ensure_spatial_neighbors(adata, neighbors_key, tables_centroid_x_key, tables_centroid_y_key)
 
     # extract neighbor indices
     G = adata.obsp[neighbors_key]
@@ -622,8 +632,9 @@ def marker_balanced_accuracy(
         If True, contamination is only counted when the relevant gene is
         expressed in at least one neighboring cell of the source type.
     neighbors_key : str, default='spatial_connectivities'
-        Key in `adata.obsp` containing a cell x cell adjacency / connectivity
-        matrix that defines the spatial neighborhood.
+        Key in `adata.obsp` of the cell x cell neighbor graph that defines the spatial neighborhood.
+        If it is missing and ends in '_connectivities', a Delaunay graph of the cell centroids is
+        computed and stored under this key.
     inplace : bool, default=True
         If True, store the returned columns in `sdata.tables[tables_key].obs`.
 
@@ -656,15 +667,7 @@ def marker_balanced_accuracy(
     n_cells = X_dense.shape[0]
 
     # Compute spatial neighborhood graph if it is not already present.
-    if neighbors_key not in adata.obsp:
-        warnings.warn(
-            f"neighbors_key='{neighbors_key}' not found in adata.obsp. "
-            "A neighborhood graph based on Delaunay will be computed.",
-            RuntimeWarning,
-            stacklevel=2,
-        )
-        adata.obsm["spatial"] = adata.obs[[tables_centroid_x_key, tables_centroid_y_key]].to_numpy()
-        sq.gr.spatial_neighbors_delaunay(adata)
+    _ensure_spatial_neighbors(adata, neighbors_key, tables_centroid_x_key, tables_centroid_y_key)
 
     G = adata.obsp[neighbors_key]
     if sparse.issparse(G):
@@ -874,11 +877,7 @@ def rctd_contamination(
         )
 
     # Select raw counts using the existing count-validation helper.
-    X = _get_count_matrix(
-        adata,
-        layer=tables_raw_counts_layer,
-        layer_arg="tables_raw_counts_layer",
-    )
+    X = _get_count_matrix(adata, layer=tables_raw_counts_layer)
     X_ref = _get_count_matrix(
         adata_ref,
         layer=ref_raw_counts_layer,

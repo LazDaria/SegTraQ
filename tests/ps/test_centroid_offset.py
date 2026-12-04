@@ -1,5 +1,7 @@
 import numpy as np
 import pytest
+import spatialdata as sd
+from spatialdata.transformations import Translation, get_transformation, set_transformation
 
 import segtraq as st
 
@@ -20,10 +22,10 @@ def _pick_present_gene(sdata, points_key="transcripts", points_gene_key="feature
     return gene
 
 
-def test_distance_to_centroid_columns_and_nonnegative(sdata_new):
+def test_centroid_offset_columns_and_nonnegative(sdata_new):
     gene = _pick_present_gene(sdata_new)
 
-    out = st.ps.distance_to_centroid(
+    out = st.ps.centroid_offset(
         sdata_new,
         genes=gene,
         centroid_region="cell",
@@ -31,27 +33,27 @@ def test_distance_to_centroid_columns_and_nonnegative(sdata_new):
         inplace=False,
     )
 
-    assert f"distance_to_cell_centroid_norm_{gene}" in out.columns
+    assert f"centroid_offset_cell_norm_{gene}" in out.columns
 
     # distances are Euclidean => non-negative
-    assert np.all(out[f"distance_to_cell_centroid_norm_{gene}"].to_numpy() >= 0)
+    assert np.all(out[f"centroid_offset_cell_norm_{gene}"].to_numpy() >= 0)
 
 
-def test_distance_to_centroid_restrict_within_boundary_smaller_or_equal(sdata_new):
+def test_centroid_offset_restrict_within_boundary_smaller_or_equal(sdata_new):
     """
     When, restricting to within cell, distance to centroid should be equal or smaller.
     We check a weak, robust condition: median shouldn't increase substantially.
     """
     gene = _pick_present_gene(sdata_new)
 
-    out_all = st.ps.distance_to_centroid(
+    out_all = st.ps.centroid_offset(
         sdata_new,
         genes=gene,
         centroid_region="cell",
         restrict_to_within_boundary=False,
         inplace=False,
     )
-    out_in = st.ps.distance_to_centroid(
+    out_in = st.ps.centroid_offset(
         sdata_new,
         genes=gene,
         centroid_region="cell",
@@ -59,7 +61,7 @@ def test_distance_to_centroid_restrict_within_boundary_smaller_or_equal(sdata_ne
         inplace=False,
     )
 
-    col = f"distance_to_cell_centroid_norm_{gene}"
+    col = f"centroid_offset_cell_norm_{gene}"
 
     med_all = np.nanmedian(out_all[f"{col}"].to_numpy())
     med_in = np.nanmedian(out_in[f"{col}"].to_numpy())
@@ -67,6 +69,17 @@ def test_distance_to_centroid_restrict_within_boundary_smaller_or_equal(sdata_ne
     assert med_in <= med_all
 
 
-def test_distance_to_centroid_invalid_region_raises(sdata_new):
+def test_centroid_offset_invalid_region_raises(sdata_new):
     with pytest.raises(ValueError):
-        st.ps.distance_to_centroid(sdata_new, centroid_region="bad_region", inplace=False)
+        st.ps.centroid_offset(sdata_new, centroid_region="bad_region", inplace=False)
+
+
+def test_centroid_offset_misaligned_transcripts_raise(sdata_new):
+    """Transcripts shifted relative to the cell boundaries are detected instead of giving wrong offsets."""
+    sdata = sd.deepcopy(sdata_new)
+    points = sdata.points["transcripts"]
+    for cs in get_transformation(points, get_all=True):
+        set_transformation(points, Translation([5.0, 5.0], axes=("x", "y")), to_coordinate_system=cs)
+
+    with pytest.raises(AssertionError, match="not aligned"):
+        st.ps.centroid_offset(sdata, inplace=False)

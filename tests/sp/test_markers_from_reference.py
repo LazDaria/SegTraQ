@@ -1,6 +1,8 @@
 import pandas as pd
+import pytest
 
 import segtraq as st
+from segtraq.utils import _apply_overlap_filter
 
 st.settings.n_jobs = -1
 
@@ -25,7 +27,7 @@ def test_markers_from_reference_real_adata_structure_and_overlap(adata_ref, mark
     pos_counts = pd.Series(pos_all, dtype="object").value_counts()
 
     if len(pos_counts) > 0:
-        assert (pos_counts < (0.25 * n_types)).all(), (
+        assert (pos_counts < max(2, 0.25 * n_types)).all(), (
             "Positive overlap filter failed: some genes appear in too many types"
         )
 
@@ -65,7 +67,7 @@ def test_markers_from_reference_auc(sdata_labeled, adata_ref):
     pos_counts = pd.Series(pos_all, dtype="object").value_counts()
 
     if len(pos_counts) > 0:
-        assert (pos_counts < (0.5 * n_types)).all(), (
+        assert (pos_counts < max(2, 0.5 * n_types)).all(), (
             "Positive overlap filter failed: some genes appear in too many types"
         )
 
@@ -106,10 +108,10 @@ def test_overlap_filter_effect_without_internals(sdata_labeled, adata_ref):
 
     # Outputs must respect their own thresholds
     if not pos_counts_loose.empty:
-        assert (pos_counts_loose < (0.5 * n_types)).all(), "Loose markers violate t_pos=0.5 overlap contract"
+        assert (pos_counts_loose < max(2, 0.5 * n_types)).all(), "Loose markers violate t_pos=0.5 overlap contract"
 
     if not pos_counts_strict.empty:
-        assert (pos_counts_strict < (0.1 * n_types)).all(), "Strict markers violate t_pos=0.1 overlap contract"
+        assert (pos_counts_strict < max(2, 0.1 * n_types)).all(), "Strict markers violate t_pos=0.1 overlap contract"
 
     if not pos_counts_loose.empty and not pos_counts_strict.empty:
         assert pos_counts_strict.max() <= pos_counts_loose.max()
@@ -118,3 +120,43 @@ def test_overlap_filter_effect_without_internals(sdata_labeled, adata_ref):
         loose_set = set(markers_loose[ct]["positive"])
         strict_set = set(markers_strict[ct]["positive"])
         assert strict_set.issubset(loose_set), f"{ct}: strict not subset of loose"
+
+
+@pytest.mark.parametrize("n_types", [2, 3, 4, 5])
+def test_overlap_filter_keeps_genes_unique_to_one_cell_type(n_types):
+    """With t * n_types <= 1 (default t_pos=0.25, up to 4 cell types) unique markers were all dropped."""
+    marker_dict = {f"type{i}": [f"unique{i}", "shared"] for i in range(n_types)}
+    filtered = _apply_overlap_filter(marker_dict, t=0.25, n_ct=n_types)
+    for i in range(n_types):
+        assert filtered[f"type{i}"] == [f"unique{i}"]
+
+
+def test_overlap_filter_threshold_for_many_cell_types():
+    """With 12 cell types and t=0.25, genes in 3 or more lists are dropped, genes in 2 lists are kept."""
+    marker_dict = {f"type{i}": [] for i in range(12)}
+    for i in range(2):
+        marker_dict[f"type{i}"].append("in_two")
+    for i in range(3):
+        marker_dict[f"type{i}"].append("in_three")
+    filtered = _apply_overlap_filter(marker_dict, t=0.25, n_ct=12)
+    kept = {g for genes in filtered.values() for g in genes}
+    assert kept == {"in_two"}
+
+
+@pytest.mark.parametrize("n_types", [2, 3, 4])
+def test_markers_from_reference_few_cell_types(sdata_labeled, adata_ref, n_types):
+    """Every cell type gets positive markers, also with few cell types."""
+    keep = ["B", "T", "tumor", "stromal"][:n_types]
+    ref = adata_ref[adata_ref.obs["celltype"].isin(keep)].copy()
+    ref.obs["celltype"] = ref.obs["celltype"].astype(str).astype("category")
+
+    markers = st.markers_from_reference(
+        sdata=sdata_labeled,
+        adata_ref=ref,
+        ref_cell_type="celltype",
+        ref_raw_counts_layer="raw",
+    )
+
+    assert set(markers) == set(keep)
+    for ct in keep:
+        assert len(markers[ct]["positive"]) > 0, f"no positive markers for {ct} with {n_types} cell types"

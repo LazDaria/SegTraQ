@@ -1,4 +1,5 @@
 import pandas as pd
+import spatialdata as sd
 
 import segtraq as st
 
@@ -42,3 +43,19 @@ def test_marker_balanced_accuracy_realdata_inplace_writes_obs(sdata_labeled, mar
 
     for c in expected_cols:
         assert c in sdata_labeled.tables["table"].obs.columns
+
+
+def test_marker_balanced_accuracy_custom_neighbors_key(sdata_labeled, markers):
+    """A missing neighbor graph with a custom name is computed under that name."""
+    sdata = sd.deepcopy(sdata_labeled)
+    table = sdata.tables["table"]
+
+    st.sp.marker_balanced_accuracy(
+        sdata=sdata,
+        cell_type_key="transferred_cell_type",
+        markers=markers,
+        neighbors_key="delaunay_connectivities",
+        inplace=False,
+    )
+
+    assert "delaunay_connectivities" in table.obsp

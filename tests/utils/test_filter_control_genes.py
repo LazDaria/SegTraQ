@@ -1,4 +1,5 @@
 import numpy as np
+import spatialdata as sd
 
 from segtraq.utils import _filter_control_and_low_quality_transcripts
 
@@ -209,3 +210,34 @@ def test_default_control_prefixes_remove_deprecated_visium_probes(sdata_new):
 
     assert renamed not in set(filtered.points["transcripts"].compute()["feature_name"].astype(str))
     assert renamed not in set(filtered.tables["table"].var_names.astype(str))
+
+
+def test_filter_keeps_points_metadata(sdata_new):
+    """The filtered points keep their gene/cell ID metadata (feature_key, instance_key) and partitions."""
+    sdata = sd.deepcopy(sdata_new)
+    points = sdata.points["transcripts"]
+    sdata.points["transcripts"] = sd.models.PointsModel.parse(
+        points.repartition(npartitions=2),
+        feature_key="feature_name",
+        instance_key="cell_id",
+        transformations=sd.transformations.get_transformation(points, get_all=True),
+    )
+
+    _filter_control_and_low_quality_transcripts(sdata, inplace=True)
+
+    filtered = sdata.points["transcripts"]
+    assert filtered.attrs["spatialdata_attrs"] == {"feature_key": "feature_name", "instance_key": "cell_id"}
+    assert filtered.npartitions == 2
+
+
+def test_filter_extra_control_prefixes_added_to_defaults(sdata_new):
+    """extra_control_prefixes removes further genes, in addition to the default control prefixes."""
+    genes = sdata_new.tables["table"].var_names
+    extra = genes[0]
+
+    filtered = _filter_control_and_low_quality_transcripts(sdata_new, extra_control_prefixes=extra, inplace=False)
+
+    point_genes = filtered.points["transcripts"]["feature_name"].compute().astype(str)
+    assert not point_genes.str.startswith(extra).any()
+    assert not point_genes.str.startswith(CONTROL_PREFIXES).any()
+    assert not filtered.tables["table"].var_names.str.startswith(extra).any()

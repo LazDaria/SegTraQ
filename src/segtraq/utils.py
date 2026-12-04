@@ -1,5 +1,6 @@
 import collections
 import copy
+import json
 import math
 import warnings
 from collections.abc import Callable, Set
@@ -34,13 +35,32 @@ from spatialdata.transformations import (
 
 from ._settings import settings
 from .bl import baseline as bl
-from .constants import DEFAULT_CONTROL_PREFIXES, DEFAULT_EXCLUDE_GENE_PREFIXES, NORM_LOG_LAYER, SEGTRAQ_CELL_ID_KEY
+from .constants import (
+    DEFAULT_CONTROL_PREFIXES,
+    DEFAULT_EXCLUDE_GENE_PREFIXES,
+    NORM_LOG_LAYER,
+    NORM_LOG_PARAMS_KEY,
+    NUCLEUS_MATCHING_PARAMS_KEY,
+    SEGTRAQ_CELL_ID_KEY,
+)
 
 
-def xy_scale(T):  # TODO - extract Translation, Scale, Sequence
-    if hasattr(T, "scale"):
-        return np.asarray(T.scale)[:2]
-    return np.array([1.0, 1.0])
+def _params_string(**params) -> str:
+    """Encode the parameters of a stored result as a string (JSON), so that it can be stored in `uns`."""
+    return json.dumps(params, sort_keys=True, default=list)
+
+
+def _nucleus_matching_params(nucleus_shapes_key, select_by, min_intersection_area) -> str:
+    return _params_string(
+        nucleus_shapes_key=nucleus_shapes_key, select_by=select_by, min_intersection_area=float(min_intersection_area)
+    )
+
+
+def _has_current_nucleus_matching(adata, nucleus_shapes_key, select_by, min_intersection_area) -> bool:
+    """Whether `adata.obs` holds a nucleus matching computed with these parameters (and can be reused)."""
+    return "nucleus_id" in adata.obs.columns and adata.uns.get(NUCLEUS_MATCHING_PARAMS_KEY) == _nucleus_matching_params(
+        nucleus_shapes_key, select_by, min_intersection_area
+    )
 
 
 def _to_ndarray(x) -> np.ndarray:
@@ -62,7 +82,8 @@ def _looks_like_counts(x, n: int = 1000, tol: float = 1e-8) -> bool:
     if np.issubdtype(arr.dtype, np.integer):
         return True
 
-    samp = arr if arr.size <= n else np.random.choice(arr, n, replace=False)
+    # a local generator: deterministic, and the global random state of the user is not changed
+    samp = arr if arr.size <= n else np.random.default_rng(0).choice(arr, n, replace=False)
     return np.all(samp >= 0) and np.allclose(samp, np.round(samp), atol=tol)
 
 
@@ -110,12 +131,17 @@ def _compute_hvg_mask(
 
 
 def _apply_overlap_filter(marker_dict: dict[str, list[str]], t, n_ct) -> dict[str, list[str]]:
+    """Drop genes that appear in the lists of at least `t * n_ct` cell types, and of at least two.
+
+    A gene in the list of a single cell type is never dropped. Without this lower bound, every gene
+    would be dropped for `t * n_ct <= 1`, e.g. with the default `t_pos=0.25` and four or fewer cell
+    types.
+    """
     all_genes = [g for gl in marker_dict.values() for g in gl]
     if not all_genes:
         return {k: [] for k in marker_dict}
     counts = pd.Series(all_genes).value_counts()
-    # drop genes appearing in >= t * n_types lists
-    drop_genes = set(counts[counts >= (t * n_ct)].index)
+    drop_genes = set(counts[counts >= max(2, t * n_ct)].index)
 
     return {ct: [g for g in gl if g not in drop_genes] for ct, gl in marker_dict.items()}
 
@@ -241,7 +267,7 @@ def _assign_celltype_by_pearson(
     )
 
 
-def _get_count_matrix(adata, layer: str | None = None, layer_arg: str = "raw_layer"):
+def _get_count_matrix(adata, layer: str | None = None, layer_arg: str = "tables_raw_counts_layer"):
     """Return raw count matrix from `adata.layers[layer]` or `adata.X`.
 
     Parameters
@@ -250,8 +276,9 @@ def _get_count_matrix(adata, layer: str | None = None, layer_arg: str = "raw_lay
         AnnData object containing count data.
     layer : str or None, default=None
         Layer containing raw counts. If `None`, counts are expected in `adata.X`.
-    layer_arg : str, default='raw_layer'
-        Name of the parameter used to specify the layer (for error messages).
+    layer_arg : str, default='tables_raw_counts_layer'
+        Name of the user-facing parameter that sets the layer, for the error message:
+        'tables_raw_counts_layer' for the spatial table, 'ref_raw_counts_layer' for the reference.
 
     Returns
     -------
@@ -282,13 +309,13 @@ def _get_norm_log(
     adata: AnnData,
     layer: str | None = None,
     target_sum: float = 1e4,
-    layer_arg: str = "raw_layer",
+    layer_arg: str = "tables_raw_counts_layer",
 ) -> AnnData:
     """
     Ensure `adata.layers[NORM_LOG_LAYER]` exists and return its key.
 
-    If the layer already exists it is returned immediately (no recomputation).
-    Otherwise, raw counts are taken from `layer` (or `.X` if None),
+    If the layer already exists and was computed with the same `layer` and `target_sum` (stored in
+    `adata.uns[NORM_LOG_PARAMS_KEY]`), it is reused. Otherwise, raw counts are taken from `layer` (or `.X` if None),
     normalized with `sc.pp.normalize_total`, log-transformed with
     `sc.pp.log1p`, and stored in `adata.layers[NORM_LOG_LAYER]`.
 
@@ -299,21 +326,28 @@ def _get_norm_log(
         Source of raw counts. None → use `.X`.
     target_sum : float
         Passed to `sc.pp.normalize_total`.
-    layer_arg : str
-        Name of the parameter used to specify the layer (for error messages).
+    layer_arg : str, default='tables_raw_counts_layer'
+        Name of the user-facing parameter that sets the layer, for the error message (see
+        `_get_count_matrix`).
 
     Returns
     -------
     AnnData
         The AnnData object with `NORM_LOG_LAYER` added.
     """
-    if NORM_LOG_LAYER in adata.layers:
+    # reuse the layer only if it was computed from the same counts with the same target sum, e.g. not
+    # the layer of the cluster separability metrics (target_sum=None) for label transfer (1e4)
+    params = _params_string(layer=layer, target_sum=target_sum)
+    if NORM_LOG_LAYER in adata.layers and adata.uns.get(NORM_LOG_PARAMS_KEY) == params:
         return adata
 
     if adata.is_view:
         adata = adata.copy()
 
     raw = _get_count_matrix(adata, layer=layer, layer_arg=layer_arg)  # validates integer counts
+    # scanpy < 1.13 notes in uns['log1p'] that the object is log-transformed, also when only a layer is;
+    # X still holds counts, so the note of the user (if any) is restored after the transformation
+    log1p_note = adata.uns.pop("log1p", None)
 
     # Preserve raw counts and create the SegTraQ-normalized layer.
     adata.layers[NORM_LOG_LAYER] = raw.copy()
@@ -328,6 +362,10 @@ def _get_norm_log(
         adata,
         layer=NORM_LOG_LAYER,
     )
+    adata.uns.pop("log1p", None)
+    if log1p_note is not None:
+        adata.uns["log1p"] = log1p_note
+    adata.uns[NORM_LOG_PARAMS_KEY] = params
 
     return adata
 
@@ -574,7 +612,8 @@ def run_label_transfer(
         If `inplace=True`, None; the cell types (`cell_type_key`) and `pearson_score` are stored in
         `sdata.tables[tables_key].obs`. If `inplace=False`, one row per labelled cell with
         `tables_cell_id_key`, `cell_type_key` and `pearson_score`. If `transcript_count` or
-        `gene_count` are not in `obs`, they are computed and stored there in any case.
+        `gene_count` are not in `obs`, they are computed for the QC filter and, with `inplace=True`,
+        also stored there.
     """
 
     if ref_cell_type not in adata_ref.obs.columns:
@@ -584,29 +623,26 @@ def run_label_transfer(
 
     tbl = sdata.tables[tables_key]
 
-    need_tx = "transcript_count" not in tbl.obs.columns
-    need_gn = "gene_count" not in tbl.obs.columns
-
-    if need_tx:
-        bl.transcripts_per_cell(
+    # transcripts and genes per cell for the QC filter; computed if missing, and stored in obs only
+    # with inplace=True
+    qc_functions = {"transcript_count": bl.transcripts_per_cell, "gene_count": bl.genes_per_cell}
+    qc_values = {}
+    for key, function in qc_functions.items():
+        if key in tbl.obs.columns:
+            qc_values[key] = tbl.obs[key].to_numpy()
+            continue
+        kwargs = {"points_gene_key": points_gene_key} if key == "gene_count" else {}
+        counts = function(
             sdata,
             tables_cell_id_key=tables_cell_id_key,
             points_key=points_key,
             points_cell_id_key=points_cell_id_key,
             tables_key=tables_key,
-        )
-        tbl = sdata.tables[tables_key]
-    if need_gn:
-        bl.genes_per_cell(
-            sdata,
-            tables_cell_id_key=tables_cell_id_key,
-            points_key=points_key,
-            points_cell_id_key=points_cell_id_key,
-            points_gene_key=points_gene_key,
-            tables_key=tables_key,
-        )
-        # refetching the table after modification
-        tbl = sdata.tables[tables_key]
+            inplace=inplace,
+            **kwargs,
+        ).set_index(points_cell_id_key)[key]
+        tbl = sdata.tables[tables_key]  # refetch after a possible in-place change
+        qc_values[key] = tbl.obs[tables_cell_id_key].map(counts).fillna(0).to_numpy()
 
     qc_range = {
         "transcript_count": (tx_min, tx_max),
@@ -616,10 +652,7 @@ def run_label_transfer(
     mask = np.ones(tbl.n_obs, dtype=bool)
 
     for key, (low, high) in qc_range.items():
-        if key not in tbl.obs.columns:
-            raise KeyError(f"QC column '{key}' not found in table `.obs`.")
-
-        values = tbl.obs[key].to_numpy()
+        values = qc_values[key]
         mask &= (values >= low) & (values <= high)
 
     adata_q = tbl[mask].copy()
@@ -635,7 +668,7 @@ def run_label_transfer(
     # getting the normalized and log-transformed data into adata_ref and adata_q,
     # stored in a namespaced layer to avoid conflicts
     adata_ref = _get_norm_log(adata_ref, layer=ref_raw_counts_layer, layer_arg="ref_raw_counts_layer")
-    adata_q = _get_norm_log(adata_q, layer=tables_raw_counts_layer, layer_arg="tables_raw_counts_layer")
+    adata_q = _get_norm_log(adata_q, layer=tables_raw_counts_layer)
 
     genes = adata_ref.var_names
 
@@ -936,7 +969,11 @@ def _get_segtraq_markers(
     markers: dict[str, dict[str, list[str]]] | None,
     tables_gene_key: str | None = None,
 ) -> dict[str, dict[str, list[str]]]:
-    """Return provided markers or load stored SegTraQ markers from ``adata.uns``."""
+    """Return provided markers or load stored SegTraQ markers from ``adata.uns``.
+
+    Stored markers are gene names (in `tables_gene_key`). Marker genes that are no longer in the table
+    are left out with a warning.
+    """
     if markers is not None:
         return markers
 
@@ -951,16 +988,32 @@ def _get_segtraq_markers(
         adata=adata,
         gene_key=tables_gene_key,
     )
-
     stored = adata.uns["segtraq_markers"]
 
-    return {
-        cell_type: {
-            "positive": genes[np.asarray(marker_sets["positive"], dtype=int)].tolist(),
-            "negative": genes[np.asarray(marker_sets["negative"], dtype=int)].tolist(),
-        }
+    loaded = {
+        cell_type: {key: [str(g) for g in marker_sets[key]] for key in ("positive", "negative")}
         for cell_type, marker_sets in stored.items()
     }
+
+    all_markers = {g for marker_sets in loaded.values() for genes_ in marker_sets.values() for g in genes_}
+    missing = all_markers - set(genes)
+    if all_markers and missing == all_markers:
+        raise ValueError(
+            "None of the stored marker genes are in the table genes. The markers may have been stored "
+            "with another gene column; check `tables_gene_key` or compute the markers again."
+        )
+    if missing:
+        warnings.warn(
+            f"{len(missing)} stored marker genes are no longer in the table and are left out, e.g. "
+            f"{sorted(missing)[:5]}.",
+            UserWarning,
+            stacklevel=2,
+        )
+        loaded = {
+            cell_type: {key: [g for g in genes_ if g not in missing] for key, genes_ in marker_sets.items()}
+            for cell_type, marker_sets in loaded.items()
+        }
+    return loaded
 
 
 def _store_segtraq_markers(
@@ -969,7 +1022,7 @@ def _store_segtraq_markers(
     tables_key: str = "table",
     tables_gene_key: str | None = None,
 ) -> None:
-    """Store SegTraQ markers in `.uns` as gene indices."""
+    """Store SegTraQ markers in `.uns['segtraq_markers']` as gene names (in `tables_gene_key`)."""
 
     adata = sdata.tables[tables_key]
 
@@ -978,19 +1031,16 @@ def _store_segtraq_markers(
         gene_key=tables_gene_key,
     )
 
-    def _to_indices(marker_genes):
-        idx = genes.get_indexer(marker_genes)
-
-        if np.any(idx < 0):
-            missing = np.asarray(marker_genes)[idx < 0]
-            raise ValueError(f"Marker genes not found in table genes: {missing.tolist()}")
-
-        return idx.astype(np.int32)
+    def _to_names(marker_genes):
+        missing = sorted(set(marker_genes) - set(genes))
+        if missing:
+            raise ValueError(f"Marker genes not found in table genes: {missing}")
+        return np.asarray(list(marker_genes), dtype=object)
 
     stored_markers = {
         cell_type: {
-            "positive": _to_indices(marker_sets["positive"]),
-            "negative": _to_indices(marker_sets["negative"]),
+            "positive": _to_names(marker_sets["positive"]),
+            "negative": _to_names(marker_sets["negative"]),
         }
         for cell_type, marker_sets in markers.items()
     }
@@ -1039,8 +1089,8 @@ def markers_from_reference(
     - Negative markers of c are up in another cell type compared with c, detected in at most
       `max_neg_frac` of the cells of c and not up in c compared with any cell type.
 
-    Genes that are positive (negative) markers of at least `t_pos` (`t_neg`) of all cell types are
-    removed.
+    Genes that are positive (negative) markers of at least a fraction `t_pos` (`t_neg`) of all cell
+    types, and of at least two cell types, are removed.
 
     Parameters
     ----------
@@ -1096,9 +1146,11 @@ def markers_from_reference(
         (counts > 0) in the reference dataset to be considered a *negative*
         marker of c.
     t_pos : float, default=0.25
-        Overlap filter threshold for positive markers.
+        Overlap filter for positive markers: genes that are positive markers of at least this
+        fraction of all cell types, and of at least two, are removed.
     t_neg : float, default=1.0
-        Overlap filter threshold for negative markers.
+        Overlap filter for negative markers, as `t_pos`. The default removes only genes that are
+        negative markers of all cell types.
     min_cells_per_celltype : int, default=10
         Minimum number of cells required per cell type to be included in pairwise
         computations.
@@ -1451,7 +1503,8 @@ def bins_to_transcripts(
         Key containing bin/spot geometries. Centroids are computed from these
         shapes. Exactly one of `bins_shapes_key` or `bins_points_key` must be provided.
     coordinate_system : str or None, default=None
-        Coordinate system used when computing centroids from bin shapes.
+        Coordinate system used to check that the bin and cell shapes have the same transformation;
+        required when the centroids are computed from `bins_shapes_key`.
     bins_points_key : str or None, default=None
         Key containing precomputed bin/spot centroid points.
     tables_cell_id_key : str, default='cell_id'
@@ -1487,16 +1540,28 @@ def bins_to_transcripts(
     genes = _get_genes(bins_adata, bins_tables_gene_key)
     gene_names = np.asarray(genes)
 
-    # build centroid points for bins/spots
+    # build centroid points for bins/spots, in the coordinates of the bin shapes; the cells are
+    # compared in their own coordinates below, so bins and cells must share the same transformation
     if bins_points_key is None:
         if coordinate_system is None:
             raise ValueError("coordinate_system is required when computing centroids from shapes.")
+        bins = sdata.shapes[bins_shapes_key]
+        axes = ("x", "y")
+        bins_to_cs = get_transformation(bins, to_coordinate_system=coordinate_system).to_affine_matrix(axes, axes)
+        cells_to_cs = get_transformation(
+            sdata.shapes[cell_shapes_key], to_coordinate_system=coordinate_system
+        ).to_affine_matrix(axes, axes)
+        if not np.allclose(bins_to_cs, cells_to_cs):
+            raise ValueError(
+                f"The bin shapes {bins_shapes_key!r} and cell shapes {cell_shapes_key!r} must have the same "
+                f"transformation to the coordinate system {coordinate_system!r}."
+            )
 
-        centroids = sd.get_centroids(
-            sdata.shapes[bins_shapes_key],
-            coordinate_system=coordinate_system,
+        centres = bins.geometry.centroid
+        centroids = PointsModel.parse(
+            pd.DataFrame({"x": centres.x.to_numpy(), "y": centres.y.to_numpy()}, index=bins.index),
+            transformations=get_transformation(bins, get_all=True),
         )
-        centroids.attrs["transform"] = sdata.shapes[bins_shapes_key].attrs.get("transform", None)
 
         bins_points_key = f"{bins_shapes_key}_centroids"
         sdata.points[bins_points_key] = centroids
@@ -1842,6 +1907,25 @@ def validate_spatialdata(
             )
             shapes = sdata.shapes[shapes_key]
 
+            # cell IDs link the polygons to the table, so they must be unique (unlike nucleus IDs,
+            # where several nuclei can belong to one cell)
+            if shapes_cell_id_key is None or shapes_cell_id_key == shapes.index.name:
+                cell_ids = pd.Index(shapes.index)
+                where = "the index, as `shapes_cell_id_key=None`" if shapes_cell_id_key is None else "the index"
+            elif shapes_cell_id_key in shapes.columns:
+                cell_ids = pd.Index(shapes[shapes_cell_id_key])
+                where = f"column {shapes_cell_id_key!r}"
+            else:
+                cell_ids = None  # missing key: _ensure_index raises a clear KeyError below
+            if cell_ids is not None and cell_ids.has_duplicates:
+                counts = cell_ids.value_counts()
+                examples = ", ".join(f"{i!r} ({n}x)" for i, n in counts[counts > 1].head(3).items())
+                raise ValueError(
+                    f"Cell IDs in shapes {shapes_key!r} ({where}) are not unique, e.g. {examples}. Store one "
+                    "polygon per cell, e.g. merge the parts of each cell with `gdf.dissolve(by=...)` or keep one "
+                    "z plane."
+                )
+
             # this ensures that the index of the shapes df is always the cell ID
             shapes = _ensure_index(
                 shapes, shapes_key=shapes_key, id_key=shapes_cell_id_key, id_key_name="shapes_cell_id_key"
@@ -1984,9 +2068,7 @@ def validate_spatialdata(
                 f"If you want to use a different column, set the 'tables_cell_id_key' parameter."
             )
 
-            _check_if_raw = _get_count_matrix(
-                sdata.tables[tables_key], tables_raw_counts_layer, layer_arg="tables_raw_counts_layer"
-            )
+            _check_if_raw = _get_count_matrix(sdata.tables[tables_key], tables_raw_counts_layer)
 
             assert "spatialdata_attrs" in table.uns, "Could not find 'spatialdata_attrs' in table.uns. "
             "You can set them like this: \n"
@@ -2518,6 +2600,7 @@ def _filter_control_and_low_quality_transcripts(
     sdata,
     min_qv: float | None = 20.0,
     control_prefixes: tuple | list | None = DEFAULT_CONTROL_PREFIXES,
+    extra_control_prefixes: str | list | tuple | None = None,
     points_key: str = "transcripts",
     points_gene_key: str = "feature_name",
     points_cell_id_key: str = "cell_id",
@@ -2550,8 +2633,14 @@ def _filter_control_and_low_quality_transcripts(
         Minimum quality value (qv) threshold for transcripts to be retained.
         If None, no filtering is applied based on quality.
     control_prefixes : tuple, list or None, default=DEFAULT_CONTROL_PREFIXES
-        Gene-name prefixes identifying control probes to remove. The default covers the control
-        probes of Xenium, CosMx and MERSCOPE and the deprecated probes of Visium HD (``DEPRECATED_``).
+        Gene-name prefixes identifying control probes to remove; replaces the default list. The
+        default covers the control probes of Xenium, CosMx and MERSCOPE and the deprecated probes of
+        Visium HD: ``('NegControlProbe_', 'antisense_', 'NegControlCodeword', 'BLANK_', 'Blank-',
+        'NegPrb', 'DeprecatedCodeword_', 'UnassignedCodeword_', 'Intergenic_Region_', 'DEPRECATED_')``.
+        If None, no control probes are removed (except `extra_control_prefixes`).
+    extra_control_prefixes : str, list, tuple or None, default=None
+        Further gene-name prefixes of control probes, added to `control_prefixes`, e.g.
+        ``['SystemControl']``.
     points_key : str, default='transcripts'
         Key of the transcripts in `sdata.points`.
     points_gene_key : str, default='feature_name'
@@ -2579,6 +2668,10 @@ def _filter_control_and_low_quality_transcripts(
         SpatialData object with filtered transcript points and control genes
         removed from the expression table.
     """
+    if isinstance(extra_control_prefixes, str):
+        extra_control_prefixes = [extra_control_prefixes]
+    control_prefixes = (*(control_prefixes or ()), *(extra_control_prefixes or ()))
+
     if inplace:
         if control_prefixes or min_qv is not None:
             filtering = f"control probes matching prefixes {tuple(control_prefixes)}" if control_prefixes else ""
@@ -2602,6 +2695,13 @@ def _filter_control_and_low_quality_transcripts(
     # Materialize the points to perform filtering.
     pts_pd = pts.compute()
     points_transformation = pts.attrs["transform"]
+    # keep the partitioning and the SpatialData metadata (gene and cell ID columns) of the points
+    n_partitions = pts.npartitions
+    points_keys = {
+        key: column
+        for key, column in pts.attrs.get("spatialdata_attrs", {}).items()
+        if key in ("feature_key", "instance_key") and column in pts_pd.columns
+    }
 
     # Control probes: prefix filters.
     prefix_mask = (
@@ -2627,8 +2727,9 @@ def _filter_control_and_low_quality_transcripts(
 
     # Write filtered points back.
     sdata.points[points_key] = sd.models.PointsModel.parse(
-        dd.from_pandas(pts_pd, npartitions=1),
+        dd.from_pandas(pts_pd, npartitions=n_partitions),
         transformations=points_transformation,
+        **points_keys,
     )
 
     # Remove control genes from the expression table.

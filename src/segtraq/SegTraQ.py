@@ -129,14 +129,16 @@ class SegTraQ:
         filter_kwargs : dict or None, default=None
             If `filter_low_quality_transcripts` is True, these keyword arguments are forwarded
             to the filtering function.
-            Possible keys are `min_qv`, `control_prefixes` and `inplace`; see
-            :meth:`filter_control_and_low_quality_transcripts`.
+            Possible keys are `min_qv`, `control_prefixes`, `extra_control_prefixes` and `inplace`
+            (see :meth:`filter_control_and_low_quality_transcripts`); other keys raise an error. To
+            remove further control probes, add their prefixes, e.g.
+            ``filter_kwargs={'extra_control_prefixes': ['SystemControl']}``.
 
         Notes
         -----
         The functions of each module can be called from the object with its keys, e.g.
         `st.bl.num_cells()`. `run_baseline`, `run_region_similarity`, `run_volume`,
-        `run_clustering_stability`, `run_supervised` and `run_point_statistics` run all metrics of a
+        `run_cluster_separability`, `run_supervised` and `run_point_statistics` run all metrics of a
         module, and `run_all` runs all modules.
         """
 
@@ -166,6 +168,12 @@ class SegTraQ:
 
         # optionally filter out low-quality and control transcripts that would otherwise skew metrics
         if filter_low_quality_transcripts:
+            unknown = set(filter_kwargs or {}) - set(DEFAULT_FILTER_KWARGS)
+            if unknown:
+                raise ValueError(
+                    f"Unknown key(s) in filter_kwargs: {sorted(unknown)}. "
+                    f"Possible keys: {sorted(DEFAULT_FILTER_KWARGS)}."
+                )
             resolved_kwargs = {**DEFAULT_FILTER_KWARGS, **(filter_kwargs or {})}
             # by default, this modifies the input SpatialData object in-place and
             # issues a warning about this
@@ -173,6 +181,7 @@ class SegTraQ:
                 sdata,
                 min_qv=resolved_kwargs["min_qv"],
                 control_prefixes=resolved_kwargs["control_prefixes"],
+                extra_control_prefixes=resolved_kwargs["extra_control_prefixes"],
                 points_key=points_key,
                 points_gene_key=points_gene_key,
                 points_qv_key=points_qv_key,
@@ -203,6 +212,7 @@ class SegTraQ:
 
         self.points_key = points_key
         self.points_cell_id_key = points_cell_id_key
+        self.points_qv_key = points_qv_key
         self.points_background_id = points_background_id
         self.points_x_key = points_x_key
         self.points_y_key = points_y_key
@@ -674,7 +684,7 @@ class SegTraQ:
 
         return out
 
-    def run_clustering_stability(
+    def run_cluster_separability(
         self,
         key_prefix: str = "leiden",
         cell_type_key: str | None = None,
@@ -693,7 +703,7 @@ class SegTraQ:
         _leave: bool = True,
     ):
         """
-        Run clustering stability (cs) metrics.
+        Run cluster separability (cs) metrics.
 
         If `cell_type_key` is provided, it is used to compute connectedness and silhouette score
         based on existing cell-type annotations.
@@ -777,7 +787,7 @@ class SegTraQ:
             _require_reference(
                 adata_ref,
                 ref_cell_type,
-                condition="label transfer for clustering stability",
+                condition="label transfer for cluster separability",
             )
 
         label_transfer_kwargs = {} if label_transfer_kwargs is None else dict(label_transfer_kwargs)
@@ -805,7 +815,7 @@ class SegTraQ:
 
         with _StepProgress(
             total=2 + int(do_label_transfer),
-            desc="Clustering stability",
+            desc="Cluster separability",
             leave=_leave,
         ) as p:
             if do_label_transfer:
@@ -1097,7 +1107,7 @@ class SegTraQ:
         Applies shared transcript and cell filtering (by gene(s) and cell type) and runs, in order:
 
         1) percentage of transcripts in compartments (nucleus overlap, cytoplasm, outside)
-        2) distance to centroid (cell or nucleus)
+        2) centroid offset (cell or nucleus)
         3) distance to membrane (cell or nucleus)
         4) membrane-distance skewness
 
@@ -1118,7 +1128,7 @@ class SegTraQ:
             If True, store the results in `sdata.tables[tables_key].obs` (see the module functions)
             and return None. If False, return them in a dict.
         centroid_kwargs : dict or None, default=None
-            Extra keyword arguments for :func:`segtraq.ps.distance_to_centroid`.
+            Extra keyword arguments for :func:`segtraq.ps.centroid_offset`.
         membrane_kwargs : dict or None, default=None
             Extra keyword arguments for :func:`segtraq.ps.distance_to_membrane`.
         skew_kwargs : dict or None, default=None
@@ -1133,7 +1143,7 @@ class SegTraQ:
             If `inplace=False`, returns a dict with keys:
 
             - `'percentage_transcripts_in_compartments'` (`None` if skipped)
-            - `'distance_to_centroid'`
+            - `'centroid_offset'`
             - `'distance_to_membrane'`
             - `'membrane_distance_skewness'`
         """
@@ -1172,7 +1182,7 @@ class SegTraQ:
                     perc_cp_df = self.ps.percentage_transcripts_in_compartments(**common, **compartments_kwargs)
 
             with p.step("distance to centroid"):
-                cmd_df = self.ps.distance_to_centroid(**common, **centroid_kwargs)
+                cmd_df = self.ps.centroid_offset(**common, **centroid_kwargs)
 
             with p.step("distance to membrane"):
                 dtm_df = self.ps.distance_to_membrane(**common, **membrane_kwargs)
@@ -1185,7 +1195,7 @@ class SegTraQ:
 
         return {
             "percentage_transcripts_in_compartments": perc_cp_df,
-            "distance_to_centroid": cmd_df,
+            "centroid_offset": cmd_df,
             "distance_to_membrane": dtm_df,
             "membrane_distance_skewness": mb_skw,
         }
@@ -1205,7 +1215,7 @@ class SegTraQ:
         baseline_kwargs: dict[str, Any] | None = None,
         region_similarity_kwargs: dict[str, Any] | None = None,
         volume_kwargs: dict[str, Any] | None = None,
-        clustering_stability_kwargs: dict[str, Any] | None = None,
+        cluster_separability_kwargs: dict[str, Any] | None = None,
         supervised_kwargs: dict[str, Any] | None = None,
         point_statistics_kwargs: dict[str, Any] | None = None,
     ):
@@ -1213,7 +1223,7 @@ class SegTraQ:
         Run all SegTraQ metrics across all modules.
 
         Calls, in order, `run_baseline`, `run_region_similarity`, `run_volume`,
-        `run_clustering_stability`, `run_supervised` and `run_point_statistics`.
+        `run_cluster_separability`, `run_supervised` and `run_point_statistics`.
 
         If `cell_type_key` is `None` and both `adata_ref` and `ref_cell_type` are provided,
         label transfer is run once upfront via `self.run_label_transfer()`, and the resulting
@@ -1252,7 +1262,7 @@ class SegTraQ:
         cell_type_key : str or None, default=None
             Column in `sdata.tables[tables_key].obs` containing cell-type labels, reused by every
             module that accepts one (including cluster connectedness and silhouette score in
-            `run_clustering_stability`). If `None` and `adata_ref`/`ref_cell_type` are provided,
+            `run_cluster_separability`). If `None` and `adata_ref`/`ref_cell_type` are provided,
             label transfer is run once upfront and its result is used instead.
         markers : dict or None, default=None
             Marker genes forwarded to `run_supervised`, in the form
@@ -1271,8 +1281,8 @@ class SegTraQ:
             Extra keyword arguments for `run_region_similarity`.
         volume_kwargs : dict or None, default=None
             Extra keyword arguments for `run_volume`.
-        clustering_stability_kwargs : dict or None, default=None
-            Extra keyword arguments for `run_clustering_stability`.
+        cluster_separability_kwargs : dict or None, default=None
+            Extra keyword arguments for `run_cluster_separability`.
         supervised_kwargs : dict or None, default=None
             Extra keyword arguments for `run_supervised`.
         point_statistics_kwargs : dict or None, default=None
@@ -1283,7 +1293,7 @@ class SegTraQ:
         None or dict
             If `inplace=True`, returns None; the results are stored in the SpatialData object.
             If `inplace=False`, returns a dict with keys `'baseline'`, `'region_similarity'`,
-            `'volume'`, `'clustering_stability'`, `'supervised'`, and `'point_statistics'`
+            `'volume'`, `'cluster_separability'`, `'supervised'`, and `'point_statistics'`
             (each `None` for a module that was skipped), plus a `'skipped'` dict mapping the
             name of every skipped module to the reason it could not be computed.
         """
@@ -1291,7 +1301,7 @@ class SegTraQ:
         baseline_kwargs = {} if baseline_kwargs is None else dict(baseline_kwargs)
         region_similarity_kwargs = {} if region_similarity_kwargs is None else dict(region_similarity_kwargs)
         volume_kwargs = {} if volume_kwargs is None else dict(volume_kwargs)
-        clustering_stability_kwargs = {} if clustering_stability_kwargs is None else dict(clustering_stability_kwargs)
+        cluster_separability_kwargs = {} if cluster_separability_kwargs is None else dict(cluster_separability_kwargs)
         supervised_kwargs = {} if supervised_kwargs is None else dict(supervised_kwargs)
         point_statistics_kwargs = {} if point_statistics_kwargs is None else dict(point_statistics_kwargs)
 
@@ -1311,7 +1321,7 @@ class SegTraQ:
         _check_reserved_kwargs("baseline_kwargs", baseline_kwargs, {"inplace"})
         _check_reserved_kwargs("region_similarity_kwargs", region_similarity_kwargs, {"inplace"})
         _check_reserved_kwargs("volume_kwargs", volume_kwargs, reference_kwargs.keys() | {"cell_type_key", "inplace"})
-        _check_reserved_kwargs("clustering_stability_kwargs", clustering_stability_kwargs, {"cell_type_key", "inplace"})
+        _check_reserved_kwargs("cluster_separability_kwargs", cluster_separability_kwargs, {"cell_type_key", "inplace"})
         _check_reserved_kwargs(
             "supervised_kwargs", supervised_kwargs, reference_kwargs.keys() | {"cell_type_key", "markers", "inplace"}
         )
@@ -1334,11 +1344,11 @@ class SegTraQ:
                 **reference_kwargs,
                 **volume_kwargs,
             ),
-            "clustering_stability": lambda: self.run_clustering_stability(
+            "cluster_separability": lambda: self.run_cluster_separability(
                 cell_type_key=cell_type_key,
                 inplace=inplace,
                 _leave=False,
-                **clustering_stability_kwargs,
+                **cluster_separability_kwargs,
             ),
             "supervised": lambda: self.run_supervised(
                 cell_type_key=cell_type_key,
@@ -1432,8 +1442,8 @@ class SegTraQ:
         Parameters
         ----------
         inplace : bool, default=True
-            If True, store the markers in `sdata.tables[tables_key].uns['segtraq_markers']`, where the
-            supervised metrics find them.
+            If True, store the markers (gene names) in `sdata.tables[tables_key].uns['segtraq_markers']`,
+            where the supervised metrics find them.
 
         Returns
         -------
@@ -1544,7 +1554,8 @@ class SegTraQ:
             If `inplace=True`, None; the cell types (`cell_type_key`) and `pearson_score` are stored in
             `sdata.tables[tables_key].obs`. If `inplace=False`, one row per labelled cell with
             `tables_cell_id_key`, `cell_type_key` and `pearson_score`. If `transcript_count` or
-            `gene_count` are not in `obs`, they are computed and stored there in any case.
+            `gene_count` are not in `obs`, they are computed for the QC filter and, with `inplace=True`,
+            also stored there.
         """
 
         # Delegate to utility (aliased to avoid name confusion)
@@ -1634,6 +1645,7 @@ class SegTraQ:
         self,
         min_qv: float | None = 20.0,
         control_prefixes: tuple | list | None = DEFAULT_CONTROL_PREFIXES,
+        extra_control_prefixes: str | list | tuple | None = None,
         inplace: bool = True,
     ):
         """
@@ -1648,8 +1660,14 @@ class SegTraQ:
             Minimum quality value (QV) of the transcripts to keep. If None, transcripts are not
             filtered by quality.
         control_prefixes : tuple, list or None, default=DEFAULT_CONTROL_PREFIXES
-            Gene-name prefixes identifying control probes to remove. The default covers the control
-            probes of Xenium, CosMx and MERSCOPE and the deprecated probes of Visium HD (``DEPRECATED_``).
+            Gene-name prefixes identifying control probes to remove; replaces the default list. The
+            default covers the control probes of Xenium, CosMx and MERSCOPE and the deprecated probes of
+            Visium HD: ``('NegControlProbe_', 'antisense_', 'NegControlCodeword', 'BLANK_', 'Blank-',
+            'NegPrb', 'DeprecatedCodeword_', 'UnassignedCodeword_', 'Intergenic_Region_', 'DEPRECATED_')``.
+            If None, no control probes are removed (except `extra_control_prefixes`).
+        extra_control_prefixes : str, list, tuple or None, default=None
+            Further gene-name prefixes of control probes, added to `control_prefixes`, e.g.
+            ``['SystemControl']``.
         inplace : bool, default=True
             If True, filter the transcripts (`points`) and the cell x gene table of `self.sdata`. If
             False, return a filtered copy.
@@ -1664,9 +1682,11 @@ class SegTraQ:
             sdata=self.sdata,
             min_qv=min_qv,
             control_prefixes=control_prefixes,
+            extra_control_prefixes=extra_control_prefixes,
             points_key=self.points_key,
             points_gene_key=self.points_gene_key,
             points_cell_id_key=self.points_cell_id_key,
+            points_qv_key=self.points_qv_key,
             points_background_id=self.points_background_id,
             tables_key=self.tables_key,
             tables_cell_id_key=self.tables_cell_id_key,
@@ -1702,6 +1722,7 @@ class _BLFacade:
             points_key=self._p.points_key,
             points_gene_key=self._p.points_gene_key,
             tables_key=self._p.tables_key,
+            tables_gene_key=self._p.tables_gene_key,
             inplace=inplace,
         )
 
@@ -1765,6 +1786,7 @@ class _BLFacade:
             points_background_id=self._p.points_background_id,
             points_gene_key=self._p.points_gene_key,
             tables_key=self._p.tables_key,
+            tables_gene_key=self._p.tables_gene_key,
             inplace=inplace,
         )
 
@@ -2149,7 +2171,7 @@ class _PSFacade:
 
     percentage_transcripts_in_compartments.__doc__ = ps.percentage_transcripts_in_compartments.__doc__
 
-    def distance_to_centroid(
+    def centroid_offset(
         self,
         genes: str | list[str] = None,
         exclude_gene_prefixes: str | list[str] | tuple[str, ...] | None = DEFAULT_EXCLUDE_GENE_PREFIXES,
@@ -2163,7 +2185,7 @@ class _PSFacade:
         parallel_backend: str = "threading",
         inplace: bool = True,
     ):
-        return ps.distance_to_centroid(
+        return ps.centroid_offset(
             sdata=self._p.sdata,
             genes=genes,
             exclude_gene_prefixes=exclude_gene_prefixes,
@@ -2190,7 +2212,7 @@ class _PSFacade:
             inplace=inplace,
         )
 
-    distance_to_centroid.__doc__ = ps.distance_to_centroid.__doc__
+    centroid_offset.__doc__ = ps.centroid_offset.__doc__
 
     def distance_to_membrane(
         self,
@@ -2298,6 +2320,7 @@ class _CSFacade:
             sdata=self._p.sdata,
             tables_key=self._p.tables_key,
             tables_gene_key=self._p.tables_gene_key,
+            tables_raw_counts_layer=self._p.tables_raw_counts_layer,
             resolution=resolution,
             metric=metric,
             key_prefix=key_prefix,
@@ -2334,6 +2357,7 @@ class _CSFacade:
             sdata=self._p.sdata,
             tables_key=self._p.tables_key,
             tables_gene_key=self._p.tables_gene_key,
+            tables_raw_counts_layer=self._p.tables_raw_counts_layer,
             resolution=resolution,
             use_weights=use_weights,
             min_cluster_size=min_cluster_size,

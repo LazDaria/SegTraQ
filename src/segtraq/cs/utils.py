@@ -10,14 +10,23 @@ from anndata import AnnData
 
 from ..constants import (
     CONNECTIVITIES_KEY,
+    CS_PARAMS_KEY,
     DEFAULT_EXCLUDE_GENE_PREFIXES,
     DISTANCES_KEY,
     HVG_KEY,
     NEIGHBORS_KEY,
     NORM_LOG_LAYER,
+    NORM_LOG_PARAMS_KEY,
     PCA_KEY,
 )
-from ..utils import _compute_hvg_mask, _exclude_genes_by_prefix, _get_genes, _get_norm_log, _resolve_use_hvg
+from ..utils import (
+    _compute_hvg_mask,
+    _exclude_genes_by_prefix,
+    _get_genes,
+    _get_norm_log,
+    _params_string,
+    _resolve_use_hvg,
+)
 
 
 def _get_pca_and_neighbors(
@@ -70,6 +79,19 @@ def _get_pca_and_neighbors(
     AnnData
         The same object (modified in place), returned for convenience.
     """
+    # stored HVGs, PCA and neighbors are reused only if they were computed with the same parameters
+    params = _params_string(
+        raw_layer=raw_layer,
+        target_sum=target_sum,
+        gene_key=gene_key,
+        use_hvg=use_hvg,
+        exclude_gene_prefixes=exclude_gene_prefixes,
+        n_pcs=n_pcs,
+        n_neighbors=n_neighbors,
+    )
+    if adata.uns.get(CS_PARAMS_KEY) != params:
+        _drop_cs_results(adata)
+
     adata = _get_norm_log(
         adata,
         layer=raw_layer,
@@ -117,7 +139,44 @@ def _get_pca_and_neighbors(
             key_added=NEIGHBORS_KEY,
         )
 
+    adata.uns[CS_PARAMS_KEY] = params
     return adata
+
+
+def _drop_cs_results(adata: AnnData) -> None:
+    """Remove stored HVGs, PCA and neighbors (computed with other parameters)."""
+    adata.var.drop(columns=[HVG_KEY], errors="ignore", inplace=True)
+    adata.obsm.pop(PCA_KEY, None)
+    adata.varm.pop(PCA_KEY, None)
+    for key in (PCA_KEY, NEIGHBORS_KEY, CS_PARAMS_KEY):
+        adata.uns.pop(key, None)
+    for key in (CONNECTIVITIES_KEY, DISTANCES_KEY):
+        adata.obsp.pop(key, None)
+
+
+def _store_cs_results(table: AnnData, adata: AnnData, keep: np.ndarray) -> None:
+    """Store the results computed on the cells `keep` of `table` in `table` itself.
+
+    The normalized counts of the other cells (without counts) are 0, their PCA coordinates NaN, and
+    they have no edges in the neighbor graph. The metrics always use only the cells with counts.
+    """
+    idx = np.flatnonzero(keep)
+    expand = sp.csr_matrix((np.ones(len(idx)), (idx, np.arange(len(idx)))), shape=(table.n_obs, len(idx)))
+
+    layer = adata.layers[NORM_LOG_LAYER]
+    table.layers[NORM_LOG_LAYER] = (expand @ layer).tocsr() if sp.issparse(layer) else expand @ np.asarray(layer)
+    if HVG_KEY in adata.var:
+        table.var[HVG_KEY] = adata.var[HVG_KEY].to_numpy()
+    pca = np.full((table.n_obs, adata.obsm[PCA_KEY].shape[1]), np.nan)
+    pca[idx] = adata.obsm[PCA_KEY]
+    table.obsm[PCA_KEY] = pca
+    if PCA_KEY in adata.varm:
+        table.varm[PCA_KEY] = adata.varm[PCA_KEY]
+    for key in (CONNECTIVITIES_KEY, DISTANCES_KEY):
+        table.obsp[key] = (expand @ adata.obsp[key] @ expand.T).tocsr()
+    for key in (PCA_KEY, NEIGHBORS_KEY, CS_PARAMS_KEY, NORM_LOG_PARAMS_KEY):
+        if key in adata.uns:
+            table.uns[key] = adata.uns[key]
 
 
 def _prepare_cs_adata(
@@ -129,14 +188,21 @@ def _prepare_cs_adata(
     n_neighbors: int = 15,
     n_pcs: int = 50,
     target_sum: float | None = None,
+    tables_raw_counts_layer: str | None = None,
 ):
-    """Prepare non-zero-count cells while reusing stored PCA when possible."""
-    adata = _filter_zero_count_cells(sdata.tables[tables_key])
-    if adata.n_obs < 2:
-        raise ValueError("Fewer than two non-zero-count cells remain for clustering stability analysis.")
+    """Return the cells with counts, with normalized counts, PCA and neighbors (stored ones are reused when
+    computed with the same parameters). The results are also stored in the table."""
+    table = sdata.tables[tables_key]
+    counts = table.layers[tables_raw_counts_layer] if tables_raw_counts_layer is not None else table.X
+    keep = np.asarray(counts.sum(axis=1)).ravel() > 0
+    if keep.sum() < 2:
+        raise ValueError("Fewer than two non-zero-count cells remain for cluster separability analysis.")
+    # cells without counts cannot be normalized; compute on the others and store the results in the table
+    adata = table if keep.all() else table[keep].copy()
 
-    return _get_pca_and_neighbors(
+    adata = _get_pca_and_neighbors(
         adata,
+        raw_layer=tables_raw_counts_layer,
         gene_key=tables_gene_key,
         n_neighbors=n_neighbors,
         n_pcs=n_pcs,
@@ -144,6 +210,9 @@ def _prepare_cs_adata(
         use_hvg=use_hvg,
         exclude_gene_prefixes=exclude_gene_prefixes,
     )
+    if not keep.all():
+        _store_cs_results(table, adata, keep)
+    return adata
 
 
 def _validate_resolution(resolution: list[float] | tuple[float, ...] | float | int) -> list[float]:
@@ -155,30 +224,6 @@ def _validate_resolution(resolution: list[float] | tuple[float, ...] | float | i
         if res < 0:
             raise ValueError(f"Resolution {res} must be positive.")
     return resolution
-
-
-def _filter_zero_count_cells(adata: ad.AnnData) -> ad.AnnData:
-    """
-    Return an AnnData excluding cells with zero total counts.
-
-    If no zero-count cells are present, return the original object so existing
-    SegTraQ PCA/neighbors can be reused. If cells are removed, return a copy
-    and discard inherited HVG/PCA/neighbor state so it is recomputed on the
-    filtered cells.
-    """
-    total_counts = np.asarray(adata.X.sum(axis=1)).ravel()
-
-    mask = total_counts > 0
-    if mask.all():
-        return adata
-
-    adata_filtered = adata[mask, :].copy()
-    adata_filtered.var.drop(columns=[HVG_KEY], errors="ignore", inplace=True)
-    adata_filtered.obsm.pop(PCA_KEY, None)
-    adata_filtered.uns.pop(NEIGHBORS_KEY, None)
-    adata_filtered.obsp.pop(CONNECTIVITIES_KEY, None)
-    adata_filtered.obsp.pop(DISTANCES_KEY, None)
-    return adata_filtered
 
 
 def run_leiden_clustering_on_adata(
@@ -279,6 +324,7 @@ def run_leiden_clustering_on_random_subset(
     random_state: int = 42,
     n_neighbors: int = 15,
     leiden_kwargs: dict | None = None,
+    inplace: bool = True,
 ):
     adata_full = sdata.tables[tables_key]
 
@@ -302,7 +348,8 @@ def run_leiden_clustering_on_random_subset(
         leiden_kwargs=leiden_kwargs,
     )
 
-    adata_full.obs[key_added] = labels.reindex(adata_full.obs_names).astype("category")
+    if inplace:
+        adata_full.obs[key_added] = labels.reindex(adata_full.obs_names).astype("category")
 
     return key_added, labels.values
 

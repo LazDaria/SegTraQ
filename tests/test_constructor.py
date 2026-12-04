@@ -1,4 +1,5 @@
 import numpy as np
+import pandas as pd
 import pytest
 import spatialdata as sd
 
@@ -67,3 +68,35 @@ def test_constructor_pandas_string_cell_id_dtypes(sdata_new, cell_id_dtype):
         tables_centroid_y_key="y_centroid",
         images_key="image",
     )
+
+
+def test_filter_method_uses_points_qv_key(sdata_new):
+    """The filter method uses the quality column set at construction, not the default 'qv'."""
+    sdata = sd.deepcopy(sdata_new)
+    points = sdata.points["transcripts"]
+    sdata.points["transcripts"] = sd.models.PointsModel.parse(
+        points.rename(columns={"qv": "quality"}),
+        feature_key="feature_name",
+        transformations=sd.transformations.get_transformation(points, get_all=True),
+    )
+    obj = st.SegTraQ(sdata, images_key="image", points_qv_key="quality", filter_low_quality_transcripts=False)
+
+    filtered = obj.filter_control_and_low_quality_transcripts(min_qv=20, inplace=False)
+
+    assert (filtered.points["transcripts"]["quality"].compute() >= 20).all()
+
+
+def test_constructor_unknown_filter_kwargs(sdata_new):
+    with pytest.raises(ValueError, match="Unknown key"):
+        st.SegTraQ(sdata_new, images_key="image", filter_kwargs={"control_genes": ["X"], "inplace": False})
+
+
+def test_constructor_duplicate_cell_ids(sdata_new):
+    """Duplicate cell IDs would break the link between polygons and table rows; they raise a clear error."""
+    sdata = sd.deepcopy(sdata_new)
+    cells = sdata.shapes["cell_boundaries"]
+    # one cell stored twice; pd.concat keeps the transformation
+    sdata.shapes["cell_boundaries"] = sd.models.ShapesModel.parse(pd.concat([cells, cells.iloc[[0]]]))
+
+    with pytest.raises(ValueError, match="not unique"):
+        st.SegTraQ(sdata, images_key="image", filter_kwargs={"inplace": False})

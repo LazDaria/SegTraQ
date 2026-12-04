@@ -20,7 +20,7 @@ def _patch_runners(**overrides):
         "run_baseline",
         "run_region_similarity",
         "run_volume",
-        "run_clustering_stability",
+        "run_cluster_separability",
         "run_supervised",
         "run_point_statistics",
         "run_label_transfer",
@@ -49,7 +49,7 @@ def test_run_all_calls_every_module_runner():
         "run_baseline",
         "run_region_similarity",
         "run_volume",
-        "run_clustering_stability",
+        "run_cluster_separability",
         "run_supervised",
         "run_point_statistics",
     ):
@@ -67,7 +67,7 @@ def test_run_all_forwards_inplace_and_module_kwargs():
             inplace=False,
             baseline_kwargs={"morphological_kwargs": {"n_jobs": 2}},
             region_similarity_kwargs={"n_jobs": 4},
-            clustering_stability_kwargs={"key_prefix": "custom_prefix"},
+            cluster_separability_kwargs={"key_prefix": "custom_prefix"},
         )
     finally:
         _stop_all(patchers)
@@ -75,7 +75,7 @@ def test_run_all_forwards_inplace_and_module_kwargs():
     # `_leave=False` is added by `run_all` itself so nested progress bars are cleared on completion
     mocks["run_baseline"].assert_called_once_with(inplace=False, _leave=False, morphological_kwargs={"n_jobs": 2})
     mocks["run_region_similarity"].assert_called_once_with(inplace=False, _leave=False, n_jobs=4)
-    mocks["run_clustering_stability"].assert_called_once_with(
+    mocks["run_cluster_separability"].assert_called_once_with(
         inplace=False, _leave=False, cell_type_key=None, key_prefix="custom_prefix"
     )
 
@@ -97,7 +97,7 @@ def test_run_all_continues_and_records_skips_when_a_module_raises():
     assert result["volume"] is None
 
     # every other module still ran despite `run_volume` raising
-    for name in ("run_baseline", "run_region_similarity", "run_clustering_stability", "run_supervised"):
+    for name in ("run_baseline", "run_region_similarity", "run_cluster_separability", "run_supervised"):
         mocks[name].assert_called_once()
     assert result["skipped"].keys() == {"volume"}
 
@@ -148,7 +148,7 @@ def test_run_all_runs_label_transfer_once_and_reuses_it():
     _, ps_kwargs = mocks["run_point_statistics"].call_args
     assert ps_kwargs["cell_type_key"] == "transferred_cell_type"
 
-    _, cs_kwargs = mocks["run_clustering_stability"].call_args
+    _, cs_kwargs = mocks["run_cluster_separability"].call_args
     assert cs_kwargs["cell_type_key"] == "transferred_cell_type"
 
 
@@ -170,7 +170,7 @@ def test_run_all_skips_label_transfer_when_cell_type_key_given():
     _, kwargs = mocks["run_volume"].call_args
     assert kwargs["cell_type_key"] == "already_known_cell_type"
 
-    _, cs_kwargs = mocks["run_clustering_stability"].call_args
+    _, cs_kwargs = mocks["run_cluster_separability"].call_args
     assert cs_kwargs["cell_type_key"] == "already_known_cell_type"
 
 
@@ -192,7 +192,7 @@ def test_run_all_falls_back_gracefully_when_label_transfer_fails():
     _, kwargs = mocks["run_volume"].call_args
     assert kwargs["cell_type_key"] is None
 
-    _, cs_kwargs = mocks["run_clustering_stability"].call_args
+    _, cs_kwargs = mocks["run_cluster_separability"].call_args
     assert cs_kwargs["cell_type_key"] is None
 
 
@@ -208,7 +208,7 @@ def test_run_all_result_keys():
         "baseline",
         "region_similarity",
         "volume",
-        "clustering_stability",
+        "cluster_separability",
         "supervised",
         "point_statistics",
         "skipped",
@@ -225,9 +225,9 @@ def test_run_all_result_keys():
         ("run_volume", {"similarity_kwargs": {"inplace": False}}),
         ("run_volume", {"heterotypic_overlap_kwargs": {"cell_type_key": "x"}}),
         ("run_volume", {"vsi_kwargs": {"inplace": False}}),
-        ("run_clustering_stability", {"silhouette_kwargs": {"key_prefix": "x"}}),
-        ("run_clustering_stability", {"connectedness_kwargs": {"cell_type_key": "x"}}),
-        ("run_all", {"clustering_stability_kwargs": {"cell_type_key": "x"}}),
+        ("run_cluster_separability", {"silhouette_kwargs": {"key_prefix": "x"}}),
+        ("run_cluster_separability", {"connectedness_kwargs": {"cell_type_key": "x"}}),
+        ("run_all", {"cluster_separability_kwargs": {"cell_type_key": "x"}}),
         ("run_supervised", {"label_transfer_kwargs": {"adata_ref": None}}),
         ("run_supervised", {"markers_from_reference_kwargs": {"ref_gene_key": "x"}}),
         ("run_supervised", {"contamination_kwargs": {"markers": {}}}),

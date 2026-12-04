@@ -12,7 +12,7 @@ def _fill_celltype(s: pd.Series, missing_label: str = "None") -> pd.Series:
     Fill missing cell type labels in a Series. Required for spatialdata-plot to work.
     """
     # Categorical needs category added before fillna; otherwise cast to string then fill.
-    if pd.api.types.is_categorical_dtype(s):
+    if isinstance(s.dtype, pd.CategoricalDtype):
         if missing_label not in s.cat.categories:
             s = s.cat.add_categories([missing_label])
         return s.fillna(missing_label)

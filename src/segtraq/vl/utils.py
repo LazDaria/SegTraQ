@@ -1,9 +1,10 @@
-import os
 from typing import Any
 
 import numpy as np
 import ovrlpy
 import pandas as pd
+
+from .._threads import available_cores
 
 
 def _correct_z_drift(
@@ -107,7 +108,7 @@ def _run_ovrlpy(
     ovrlpy.Ovrlp
         Initialized and analysed `ovrlpy.Ovrlp` object.
     """
-    ovrl_n_jobs = os.cpu_count() if n_jobs == -1 else n_jobs
+    ovrl_n_jobs = available_cores() if n_jobs == -1 else n_jobs
 
     ovrlpy_init_kwargs = ovrlpy_init_kwargs or {}
     ovrlpy_analyse_kwargs = ovrlpy_analyse_kwargs or {}

@@ -75,6 +75,7 @@ def num_genes(
     points_key: str = "transcripts",
     points_gene_key: str = "feature_name",
     tables_key: str = "table",
+    tables_gene_key: str | None = None,
     inplace: bool = True,
 ) -> int:
     """
@@ -94,6 +95,8 @@ def num_genes(
         Column in `sdata.points[points_key]` with the gene name of each transcript.
     tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
+    tables_gene_key : str or None, default=None
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     inplace : bool, default=True
         If True, store the number in `sdata.tables[tables_key].uns['num_genes']`.
 
@@ -110,7 +113,7 @@ def num_genes(
     num_genes_points = int(points[points_gene_key].nunique())
 
     # === in the tables ===
-    genes_adata = _get_genes(sdata.tables[tables_key])
+    genes_adata = _get_genes(sdata.tables[tables_key], tables_gene_key)
     num_genes_adata = len(genes_adata)
 
     # check for consistency between layers
@@ -121,8 +124,8 @@ def num_genes(
         warnings.warn(
             f"The number of genes differs between points ({num_genes_points}) and tables ({num_genes_adata}). "
             f"Example genes that are missed: {genes_not_in_both[: min(5, len(genes_not_in_both))]}. "
-            f"If these are control probes, please make sure to include them in the SegTraQ constructor. "
-            "For example: SegTraQ(filter_kwargs={'control_prefixes': [...], 'control_genes': [...]}). "
+            f"If these are control probes, add their prefixes to the filter of the SegTraQ object. "
+            "For example: SegTraQ(filter_kwargs={'extra_control_prefixes': [...]}). "
             f"Storing the number of genes from the points layer.",
             stacklevel=2,
         )
@@ -191,6 +194,7 @@ def perc_unassigned_transcripts_per_gene(
     points_cell_id_key: str = "cell_id",
     points_background_id: str | int | None = "UNASSIGNED",
     tables_key: str = "table",
+    tables_gene_key: str | None = None,
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
@@ -213,6 +217,8 @@ def perc_unassigned_transcripts_per_gene(
         cell ID are unassigned.
     tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
+    tables_gene_key : str or None, default=None
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     inplace : bool, default=True
         If True, store `total`, `unassigned` and `perc_unassigned` in
         `sdata.tables[tables_key].var`.
@@ -242,9 +248,12 @@ def perc_unassigned_transcripts_per_gene(
     # Compute percentage
     result["perc_unassigned"] = result["unassigned"] / result["total"] * 100
 
-    # Store and return
+    # Store and return: `result` is indexed by gene name, `var` by `var_names`
     if inplace:
-        merge_into_var(sdata, tables_key, result)
+        genes = _get_genes(sdata.tables[tables_key], tables_gene_key)
+        to_var = result.reindex(genes.to_numpy())
+        to_var.index = sdata.tables[tables_key].var_names
+        merge_into_var(sdata, tables_key, to_var)
 
     return result
 
@@ -446,8 +455,7 @@ def transcript_density(
     """
     Compute the number of transcripts per unit cell area for each cell.
 
-    The transcripts per cell are computed first and stored in `obs['transcript_count']`, also with
-    `inplace=False`.
+    The transcripts per cell are computed first.
 
     Parameters
     ----------
@@ -475,22 +483,23 @@ def transcript_density(
     -------
     pd.DataFrame
         One row per cell with an area, with `tables_cell_id_key` and `transcript_density`.
-        If `inplace=True`, `transcript_density` is also stored in `sdata.tables[tables_key].obs`.
-        `transcript_count` is stored in `obs` in any case.
+        If `inplace=True`, `transcript_density` and the transcripts per cell (`transcript_count`) are
+        also stored in `sdata.tables[tables_key].obs`.
     """
-    # this adds the transcript counts inplace
-    # required to compute the density later on
-    _ = transcripts_per_cell(
+    # the transcript counts are needed for the density; they are stored in obs only with inplace=True
+    counts = transcripts_per_cell(
         sdata,
         points_key=points_key,
         tables_cell_id_key=tables_cell_id_key,
         points_background_id=points_background_id,
         points_cell_id_key=points_cell_id_key,
         tables_key=tables_key,
-    )
+        inplace=inplace,
+    ).set_index(points_cell_id_key)["transcript_count"]
 
     adata = sdata.tables[tables_key]
-    df = adata.obs[[tables_cell_id_key, tables_area_key, "transcript_count"]].copy()
+    df = adata.obs[[tables_cell_id_key, tables_area_key]].copy()
+    df["transcript_count"] = df[tables_cell_id_key].map(counts).fillna(0).astype(float)
     df["transcript_density"] = df["transcript_count"] / df[tables_area_key]
 
     if inplace:

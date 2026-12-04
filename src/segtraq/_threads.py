@@ -9,6 +9,16 @@ from threadpoolctl import threadpool_limits
 from ._settings import settings
 
 
+def available_cores() -> int:
+    """Return the number of CPU cores this process may use (e.g. those allocated by Slurm).
+
+    `os.sched_getaffinity` exists only on Linux; elsewhere all cores of the machine are counted.
+    """
+    if hasattr(os, "sched_getaffinity"):
+        return len(os.sched_getaffinity(0))
+    return os.cpu_count() or 1
+
+
 @contextmanager
 def pinned_threads(n_jobs: int | None = None):
     """Temporarily fix the numba, BLAS and OpenMP thread counts.
@@ -19,7 +29,7 @@ def pinned_threads(n_jobs: int | None = None):
     if n_jobs is None:
         n_jobs = settings.n_jobs
     if n_jobs == -1:
-        n_jobs = len(os.sched_getaffinity(0))
+        n_jobs = available_cores()
     if n_jobs < 1:
         raise ValueError(
             "n_jobs must be -1 or a positive integer. Set to None to use the default from segtraq.settings.n_jobs."

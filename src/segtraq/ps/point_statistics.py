@@ -9,7 +9,13 @@ from .._settings import settings
 from ..constants import DEFAULT_EXCLUDE_GENE_PREFIXES
 from ..rs.region_similarity import match_nuclei_to_cells
 from ..rs.utils import _get_filtered_points_df, _join_points_regions
-from ..utils import _exclude_genes_by_prefix, _get_genes, merge_into_obs, xy_scale
+from ..utils import (
+    _exclude_genes_by_prefix,
+    _get_genes,
+    _has_current_nucleus_matching,
+    _same_xy_transformations,
+    merge_into_obs,
+)
 from .utils import _fisher_pearson_sample_skew, _get_cell_geometry_lookup
 
 
@@ -107,9 +113,8 @@ def percentage_transcripts_in_compartments(
         `perc_outside_cell_<feature>`, `perc_nucleus_<feature>` and `perc_cytoplasm_<feature>`,
         where `<feature>` is `all_genes`, the gene name, or `<k>_genes` (see `genes`).
         If `inplace=True`, the columns except `num_total_<feature>` are also stored in
-        `sdata.tables[tables_key].obs`. If the nucleus match (`nucleus_id`, `iou`,
-        `nucleus_fraction`, `num_nuclei`) is not in `obs`, it is computed and stored there in any
-        case.
+        `sdata.tables[tables_key].obs`, together with the nucleus match (`nucleus_id`, `iou`,
+        `nucleus_fraction`, `num_nuclei`) if it is computed.
 
     Notes
     -----
@@ -124,8 +129,12 @@ def percentage_transcripts_in_compartments(
     T_transcripts = sdata.points[points_key].attrs["transform"]
     T_shapes = sdata.shapes[shapes_key].attrs["transform"]
 
-    assert np.array_equal(xy_scale(T_transcripts), xy_scale(T_shapes)), (
+    assert _same_xy_transformations(T_transcripts, T_shapes), (
         "Cell shapes and transcripts are not aligned. Please ensure they share the same transformation."
+    )
+    T_nuclei = sdata.shapes[nucleus_shapes_key].attrs["transform"]
+    assert _same_xy_transformations(T_transcripts, T_nuclei), (
+        "Nucleus shapes and transcripts are not aligned. Please ensure they share the same transformation."
     )
 
     use_all_genes = genes is None
@@ -168,8 +177,11 @@ def percentage_transcripts_in_compartments(
     n_in_cell = pts_cells.loc[inside_cell].groupby(points_cell_id_key, observed=True).size().rename("num_in_cell")
 
     # ensure we have cell -> best nucleus id mapping
-    if "nucleus_id" not in tbl.obs.columns:
-        _ = match_nuclei_to_cells(
+    if _has_current_nucleus_matching(tbl, nucleus_shapes_key, select_by, min_intersection_area):
+        cell_to_nuc = tbl.obs[[tables_cell_id_key, "nucleus_id"]].copy()
+    else:
+        # computed matching; stored in obs only with inplace=True
+        cell_to_nuc = match_nuclei_to_cells(
             sdata=sdata,
             tables_key=tables_key,
             tables_cell_id_key=tables_cell_id_key,
@@ -179,14 +191,14 @@ def percentage_transcripts_in_compartments(
             min_intersection_area=min_intersection_area,
             n_jobs=n_jobs,
             parallel_backend=parallel_backend,
-            inplace=True,
-        )
+            inplace=inplace,
+        ).rename(columns={sdata.shapes[shapes_key].index.name: tables_cell_id_key})[[tables_cell_id_key, "nucleus_id"]]
+        cell_to_nuc = cell_to_nuc[cell_to_nuc[tables_cell_id_key].isin(tbl.obs[tables_cell_id_key])]
 
-    # refetching the table after modification
+    # refetching the table after a possible in-place modification
     tbl = sdata.tables[tables_key]
 
     # map each cell_id to its best nucleus id
-    cell_to_nuc = tbl.obs[[tables_cell_id_key, "nucleus_id"]].copy()
     cell_to_nuc = cell_to_nuc.dropna(subset=["nucleus_id"])
 
     # spatial join points -> nuclei (we need per-point nucleus id)
@@ -302,7 +314,7 @@ def percentage_transcripts_in_compartments(
     return out
 
 
-def distance_to_centroid(
+def centroid_offset(
     sdata: sd.SpatialData,
     genes: str | list[str] | None = None,
     exclude_gene_prefixes: str | list[str] | tuple[str, ...] | None = DEFAULT_EXCLUDE_GENE_PREFIXES,
@@ -329,13 +341,13 @@ def distance_to_centroid(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Compute the distance between the mean position of each cell's transcripts and a centroid.
+    Compute the centroid offset: the distance between the mean position of a cell's transcripts and a centroid.
 
     The centroid is that of the cell or of its matched nucleus (`centroid_region`). Transcripts spread
-    evenly around the centroid give a small distance, even if they lie far from it; a large distance
-    means that the transcripts are concentrated in one part of the cell. The distance is divided by the
+    evenly around the centroid give a small offset, even if they lie far from it; a large offset
+    means that the transcripts are concentrated in one part of the cell. The offset is divided by the
     square root of the cell area, so that cells of different sizes can be compared; only this
-    normalized distance is stored in `obs`.
+    normalized offset is stored in `obs`.
 
     Parameters
     ----------
@@ -394,15 +406,15 @@ def distance_to_centroid(
     parallel_backend : str, default='threading'
         Backend used by joblib for parallelization.
     inplace : bool, default=True
-        If True, store the normalized distance in `sdata.tables[tables_key].obs`.
+        If True, store the normalized offset in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
         If `inplace=False`, one row per cell with the mean transcript position, the centroid, the
-        cell area, `distance_to_<centroid_region>_centroid_<feature>` and the normalized
-        `distance_to_<centroid_region>_centroid_norm_<feature>`. If `inplace=True`, only the cell ID
-        and the normalized distance, which is also stored in `sdata.tables[tables_key].obs`. `<feature>` is
+        cell area, `centroid_offset_<centroid_region>_<feature>` and the normalized
+        `centroid_offset_<centroid_region>_norm_<feature>`. If `inplace=True`, only the cell ID
+        and the normalized offset, which is also stored in `sdata.tables[tables_key].obs`. `<feature>` is
         `all_genes`, the gene name, or `<k>_genes` (see `genes`).
     """
     if n_jobs is None:
@@ -418,12 +430,12 @@ def distance_to_centroid(
     T_transcripts = sdata.points[points_key].attrs["transform"]
 
     T_shapes = sdata.shapes[shapes_key].attrs["transform"]
-    assert np.array_equal(xy_scale(T_transcripts), xy_scale(T_shapes)), (
+    assert _same_xy_transformations(T_transcripts, T_shapes), (
         "Cell shapes and transcripts are not aligned. Please ensure they share the same transformation."
     )
     if centroid_region == "nucleus":
         T_shapes = sdata.shapes[nucleus_shapes_key].attrs["transform"]
-        assert np.array_equal(xy_scale(T_transcripts), xy_scale(T_shapes)), (
+        assert _same_xy_transformations(T_transcripts, T_shapes), (
             "Nucleus shapes and transcripts are not aligned. Please ensure they share the same transformation."
         )
 
@@ -516,19 +528,19 @@ def distance_to_centroid(
         df_total[[f"{points_x_key}_centroid", f"{points_y_key}_centroid"]].to_numpy()
         - df_total[[points_x_key, points_y_key]].to_numpy()
     )
-    df_total[f"distance_to_{centroid_region}_centroid_{feature}"] = np.sqrt((dxy * dxy).sum(axis=1))
+    df_total[f"centroid_offset_{centroid_region}_{feature}"] = np.sqrt((dxy * dxy).sum(axis=1))
 
     # add cell area + normalize
     area_df = tbl.obs[[tables_cell_id_key, tables_area_key]].reset_index(drop=True)
     df_total = df_total.merge(area_df, left_on=points_cell_id_key, right_on=tables_cell_id_key, how="left")
 
-    df_total[f"distance_to_{centroid_region}_centroid_norm_{feature}"] = df_total[
-        f"distance_to_{centroid_region}_centroid_{feature}"
+    df_total[f"centroid_offset_{centroid_region}_norm_{feature}"] = df_total[
+        f"centroid_offset_{centroid_region}_{feature}"
     ] / np.sqrt(df_total[tables_area_key])  # length scale
     df_total = df_total.reset_index(drop=True)
 
     if inplace:
-        out = df_total[[tables_cell_id_key, f"distance_to_{centroid_region}_centroid_norm_{feature}"]].copy()
+        out = df_total[[tables_cell_id_key, f"centroid_offset_{centroid_region}_norm_{feature}"]].copy()
         merge_into_obs(
             sdata=sdata,
             tables_key=tables_key,
@@ -659,12 +671,12 @@ def distance_to_membrane(
     T_transcripts = sdata.points[points_key].attrs["transform"]
 
     T_shapes = sdata.shapes[shapes_key].attrs["transform"]
-    assert np.array_equal(xy_scale(T_transcripts), xy_scale(T_shapes)), (
+    assert _same_xy_transformations(T_transcripts, T_shapes), (
         "Cell shapes and transcripts are not aligned. Please ensure they share the same transformation."
     )
     if membrane_region == "nucleus":
         T_shapes = sdata.shapes[nucleus_shapes_key].attrs["transform"]
-        assert np.array_equal(xy_scale(T_transcripts), xy_scale(T_shapes)), (
+        assert _same_xy_transformations(T_transcripts, T_shapes), (
             "Nucleus shapes and transcripts are not aligned. Please ensure they share the same transformation."
         )
 

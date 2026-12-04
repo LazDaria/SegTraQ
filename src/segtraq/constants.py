@@ -13,6 +13,10 @@ PCA_KEY = "X_pca_segtraq"
 
 # ── Uns ───────────────────────────────────────────────────────────────────────
 NEIGHBORS_KEY = "neighbors_segtraq"
+# parameters with which stored results were computed; results are reused only for the same parameters
+NORM_LOG_PARAMS_KEY = "norm_log_segtraq_params"
+CS_PARAMS_KEY = "cluster_separability_segtraq_params"
+NUCLEUS_MATCHING_PARAMS_KEY = "nucleus_matching_segtraq_params"
 
 # ── Obsp ──────────────────────────────────────────────────────────────────────
 CONNECTIVITIES_KEY = f"{NEIGHBORS_KEY}_connectivities"
@@ -38,6 +42,7 @@ DEFAULT_CONTROL_PREFIXES = (
 DEFAULT_FILTER_KWARGS = {
     "min_qv": 20,
     "control_prefixes": DEFAULT_CONTROL_PREFIXES,
+    "extra_control_prefixes": None,
     "inplace": True,
 }
 

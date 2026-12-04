@@ -20,6 +20,7 @@ from .utils import (
 def connectedness(
     sdata: sd.SpatialData,
     tables_gene_key: str | None = None,
+    tables_raw_counts_layer: str | None = None,
     resolution: float | list[float] = 0.2,
     use_weights: bool = False,
     min_cluster_size: int = 10,
@@ -54,6 +55,8 @@ def connectedness(
         cell x gene table (`tables`).
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
+    tables_raw_counts_layer : str or None, default=None
+        Layer of `sdata.tables[tables_key]` with the raw counts. If None, `X` is used.
     resolution : float or list of float, default=0.2
         The resolution parameter(s) for Leiden clustering.
     use_weights : bool, default=False
@@ -102,10 +105,12 @@ def connectedness(
         fewer than two clusters have at least `min_cluster_size` cells.
         If `inplace=True`, also stored in
         `sdata.tables[tables_key].uns['connectedness_<cell_type_key>']`, or in
-        `uns['connectedness_leiden']` without `cell_type_key`. In any case, the normalized counts
-        (`layers['norm_log_segtraq']`), the PCA (`X_pca_segtraq`), the kNN graph
-        (`neighbors_segtraq`) and, without `cell_type_key`, the Leiden labels
-        (`obs['<key_prefix>_res<resolution>']`) are added to the table.
+        `uns['connectedness_leiden']` without `cell_type_key`, and the Leiden labels in
+        `obs['<key_prefix>_res<resolution>']`. Intermediate results are stored in the table also with
+        `inplace=False`, so that later calls with the same parameters can reuse them: the normalized
+        counts (`layers['norm_log_segtraq']`), the PCA (`X_pca_segtraq`) and the kNN graph
+        (`neighbors_segtraq`). Cells without counts have normalized counts of 0, NaN in the PCA and no
+        edges in the kNN graph.
     """
     adata = _prepare_cs_adata(
         sdata,
@@ -116,6 +121,7 @@ def connectedness(
         n_neighbors=n_neighbors,
         n_pcs=n_pcs,
         target_sum=target_sum,
+        tables_raw_counts_layer=tables_raw_counts_layer,
     )
     # transforming the resolutions into a list if it is not already one
     resolution = _validate_resolution(resolution)
@@ -157,6 +163,7 @@ def connectedness(
             key_prefix=key_prefix,
             n_neighbors=n_neighbors,
             leiden_kwargs=leiden_kwargs,
+            inplace=inplace,
         )
         valid_labels = labels[~pd.isna(labels)]
 
@@ -185,6 +192,7 @@ def connectedness(
 def silhouette_score(
     sdata: sd.SpatialData,
     tables_gene_key: str | None = None,
+    tables_raw_counts_layer: str | None = None,
     resolution: float | list[float] = 0.2,
     metric: str = "euclidean",
     tables_key: str = "table",
@@ -215,6 +223,8 @@ def silhouette_score(
         cell x gene table (`tables`).
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
+    tables_raw_counts_layer : str or None, default=None
+        Layer of `sdata.tables[tables_key]` with the raw counts. If None, `X` is used.
     resolution : float or list of float, default=0.2
         The resolution parameter(s) for Leiden clustering.
     metric : str, default='euclidean'
@@ -259,10 +269,12 @@ def silhouette_score(
         are fewer than two clusters.
         If `inplace=True`, also stored in
         `sdata.tables[tables_key].uns['silhouette_score_<cell_type_key>']`, or in
-        `uns['silhouette_score_leiden']` without `cell_type_key`. In any case, the normalized counts
-        (`layers['norm_log_segtraq']`), the PCA (`X_pca_segtraq`), the kNN graph
-        (`neighbors_segtraq`) and, without `cell_type_key`, the Leiden labels
-        (`obs['<key_prefix>_res<resolution>']`) are added to the table.
+        `uns['silhouette_score_leiden']` without `cell_type_key`, and the Leiden labels in
+        `obs['<key_prefix>_res<resolution>']`. Intermediate results are stored in the table also with
+        `inplace=False`, so that later calls with the same parameters can reuse them: the normalized
+        counts (`layers['norm_log_segtraq']`), the PCA (`X_pca_segtraq`) and the kNN graph
+        (`neighbors_segtraq`). Cells without counts have normalized counts of 0, NaN in the PCA and no
+        edges in the kNN graph.
     """
     adata = _prepare_cs_adata(
         sdata,
@@ -273,6 +285,7 @@ def silhouette_score(
         n_neighbors=n_neighbors,
         n_pcs=n_pcs,
         target_sum=target_sum,
+        tables_raw_counts_layer=tables_raw_counts_layer,
     )
     best_silhouette_score = np.nan
     # transforming the resolutions into a list if it is not already one
@@ -312,6 +325,7 @@ def silhouette_score(
                 key_prefix=key_prefix,
                 n_neighbors=n_neighbors,
                 leiden_kwargs=leiden_kwargs,
+                inplace=inplace,
             )
 
             if len(pd.unique(labels)) > 1:  # Ensure more than one cluster exists
