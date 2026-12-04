@@ -104,6 +104,9 @@ else
 docs: $(NOTEBOOK_OUTS)
 endif
 	uv run --extra docs sphinx-build -b html docs docs/_build/html
+	# text-only docs for AI agents (docs/_ext/llms_txt.py), served next to the HTML pages
+	uv run --extra docs sphinx-build -b text docs docs/_build/text
+	cp docs/_build/text/llms.txt docs/_build/text/llms-full.txt docs/_build/html/
 
 deploy-docs: docs
 	uv run ghp-import -n -p -f docs/_build/html

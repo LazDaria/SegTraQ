@@ -11,6 +11,7 @@ import sys
 DOCS_DIR = os.path.dirname(os.path.abspath(__file__))
 SRC_DIR = os.path.realpath(os.path.join(DOCS_DIR, "..", "src"))
 sys.path.insert(0, SRC_DIR)
+sys.path.insert(0, os.path.join(DOCS_DIR, "_ext"))  # local extensions
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
@@ -32,6 +33,39 @@ extensions = [
     "nbsphinx",
     "myst_parser",
     "IPython.sphinxext.ipython_console_highlighting",
+    "llms_txt",  # docs/_ext/llms_txt.py: llms.txt and llms-full.txt for AI agents (text builder)
+]
+
+# -- Text-only documentation for AI agents (llms.txt) ------------------------
+# Written by `sphinx-build -b text` (see `make docs`) and published next to the HTML pages.
+llms_txt_base_url = "https://lazdaria.github.io/SegTraQ"
+llms_txt_summary = (
+    "SegTraQ (Segmentation and Transcript Assignment Quality) is a Python toolkit for quantitative and "
+    "visual quality assessment of cell segmentation and transcript assignment in spatial omics data "
+    "(Xenium, CosMx, Proseg, Visium HD), working on SpatialData objects."
+)
+llms_txt_intro = """
+Typical use: `st = segtraq.SegTraQ(sdata, ...)` (keys default to Xenium names), then
+`st.run_all(adata_ref=..., ref_cell_type=...)`; per-cell metrics are stored in
+`st.sdata.tables["table"].obs`, sample-level metrics in `.uns`. The main applications are comparing
+segmentation methods on the same sample and identifying low-quality samples in a study.
+llms-full.txt contains all pages below as plain text, including the full API reference.
+"""
+llms_txt_descriptions = {  # by default, the first sentence of each page
+    "notebooks/quickstart": "Install SegTraQ and compute all metrics for a small Xenium example.",
+    "notebooks/io": "Load Xenium, CosMx, Proseg and Visium HD data into SpatialData and set the SegTraQ keys.",
+}
+llms_txt_extra_links = [
+    (
+        "Full text documentation",
+        "https://lazdaria.github.io/SegTraQ/llms-full.txt",
+        "all pages and the API reference as one plain-text file",
+    ),
+    (
+        "AGENTS.md",
+        "https://github.com/LazDaria/SegTraQ/blob/main/AGENTS.md",
+        "condensed guide for AI agents using or developing SegTraQ",
+    ),
 ]
 
 default_role = "literal"  # `text` in docstrings renders as inline code, not italic
@@ -41,7 +75,7 @@ nbsphinx_execute_arguments = [
     "--InlineBackend.print_figure_kwargs={'bbox_inches': 'tight', 'transparent': True}",
 ]
 
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "conf.py", "notebooks/*.py"]
+exclude_patterns = ["_build", "_ext", "Thumbs.db", ".DS_Store", "conf.py", "notebooks/*.py"]
 
 nbsphinx_custom_formats = {
     ".py": ["jupytext.reads", {"fmt": "py:percent"}],

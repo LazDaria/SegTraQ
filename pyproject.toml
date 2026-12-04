@@ -22,7 +22,6 @@ classifiers = [
 ]
 license = "MIT"
 dependencies = [
-  "typer",
   "scanpy>=1.12", 
   "spatialdata>=0.8.0",  # not strictly required
   "spatialdata-plot>=0.4.0",  # not strictly required
@@ -77,9 +76,6 @@ docs = [
 bugs = "https://github.com/LazDaria/segtraq/issues"
 changelog = "https://github.com/LazDaria/segtraq/blob/master/changelog.md"
 homepage = "https://github.com/LazDaria/segtraq"
-
-[project.scripts]
-segtraq = "segtraq.cli:app"
 
 [tool.ty]
 # All rules are enabled as "error" by default; no need to specify unless overriding.
