@@ -1,5 +1,6 @@
 import collections
 import copy
+import json
 import math
 import warnings
 from collections.abc import Callable, Set
@@ -34,7 +35,32 @@ from spatialdata.transformations import (
 
 from ._settings import settings
 from .bl import baseline as bl
-from .constants import DEFAULT_CONTROL_PREFIXES, DEFAULT_EXCLUDE_GENE_PREFIXES, NORM_LOG_LAYER, SEGTRAQ_CELL_ID_KEY
+from .constants import (
+    DEFAULT_CONTROL_PREFIXES,
+    DEFAULT_EXCLUDE_GENE_PREFIXES,
+    NORM_LOG_LAYER,
+    NORM_LOG_PARAMS_KEY,
+    NUCLEUS_MATCHING_PARAMS_KEY,
+    SEGTRAQ_CELL_ID_KEY,
+)
+
+
+def _params_string(**params) -> str:
+    """Encode the parameters of a stored result as a string (JSON), so that it can be stored in `uns`."""
+    return json.dumps(params, sort_keys=True, default=list)
+
+
+def _nucleus_matching_params(nucleus_shapes_key, select_by, min_intersection_area) -> str:
+    return _params_string(
+        nucleus_shapes_key=nucleus_shapes_key, select_by=select_by, min_intersection_area=float(min_intersection_area)
+    )
+
+
+def _has_current_nucleus_matching(adata, nucleus_shapes_key, select_by, min_intersection_area) -> bool:
+    """Whether `adata.obs` holds a nucleus matching computed with these parameters (and can be reused)."""
+    return "nucleus_id" in adata.obs.columns and adata.uns.get(NUCLEUS_MATCHING_PARAMS_KEY) == _nucleus_matching_params(
+        nucleus_shapes_key, select_by, min_intersection_area
+    )
 
 
 def _to_ndarray(x) -> np.ndarray:
@@ -288,8 +314,8 @@ def _get_norm_log(
     """
     Ensure `adata.layers[NORM_LOG_LAYER]` exists and return its key.
 
-    If the layer already exists it is returned immediately (no recomputation).
-    Otherwise, raw counts are taken from `layer` (or `.X` if None),
+    If the layer already exists and was computed with the same `layer` and `target_sum` (stored in
+    `adata.uns[NORM_LOG_PARAMS_KEY]`), it is reused. Otherwise, raw counts are taken from `layer` (or `.X` if None),
     normalized with `sc.pp.normalize_total`, log-transformed with
     `sc.pp.log1p`, and stored in `adata.layers[NORM_LOG_LAYER]`.
 
@@ -309,13 +335,17 @@ def _get_norm_log(
     AnnData
         The AnnData object with `NORM_LOG_LAYER` added.
     """
-    if NORM_LOG_LAYER in adata.layers:
+    # reuse the layer only if it was computed from the same counts with the same target sum, e.g. not
+    # the layer of the cluster separability metrics (target_sum=None) for label transfer (1e4)
+    params = _params_string(layer=layer, target_sum=target_sum)
+    if NORM_LOG_LAYER in adata.layers and adata.uns.get(NORM_LOG_PARAMS_KEY) == params:
         return adata
 
     if adata.is_view:
         adata = adata.copy()
 
     raw = _get_count_matrix(adata, layer=layer, layer_arg=layer_arg)  # validates integer counts
+    adata.uns.pop("log1p", None)  # set by sc.pp.log1p for the previous layer
 
     # Preserve raw counts and create the SegTraQ-normalized layer.
     adata.layers[NORM_LOG_LAYER] = raw.copy()
@@ -330,6 +360,7 @@ def _get_norm_log(
         adata,
         layer=NORM_LOG_LAYER,
     )
+    adata.uns[NORM_LOG_PARAMS_KEY] = params
 
     return adata
 

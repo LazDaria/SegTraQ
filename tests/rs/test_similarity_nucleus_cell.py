@@ -81,3 +81,14 @@ def test_similarity_nucleus_cell_cells_missing_from_table(sdata_new):
     df = st.rs.similarity_nucleus_cell(sdata, inplace=False)
 
     assert set(df["cell_id"]) == kept
+
+
+def test_similarity_nucleus_cell_recomputes_matching_for_other_parameters(sdata_new):
+    """A nucleus matching stored with select_by='iou' is not reused for select_by='nucleus_fraction'."""
+    sdata = _filter_control_and_low_quality_transcripts(sdata_new, inplace=False)
+    expected = st.rs.match_nuclei_to_cells(sdata, select_by="nucleus_fraction", inplace=False).set_index("cell_id")
+    st.rs.match_nuclei_to_cells(sdata, select_by="iou", inplace=True)
+
+    df = st.rs.similarity_nucleus_cell(sdata, select_by="nucleus_fraction", inplace=False).set_index("cell_id")
+
+    assert df["nucleus_id"].astype(str).equals(expected.loc[df.index, "nucleus_id"].astype(str))

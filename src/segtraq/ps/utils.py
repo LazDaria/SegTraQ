@@ -6,6 +6,7 @@ import pandas as pd
 import spatialdata as sd
 
 from ..rs.region_similarity import match_nuclei_to_cells
+from ..utils import _has_current_nucleus_matching
 
 
 def _get_cell_geometry_lookup(
@@ -46,7 +47,9 @@ def _get_cell_geometry_lookup(
 
     gdf_nuc = sdata.shapes[nucleus_shapes_key][["geometry"]]
 
-    if "nucleus_id" not in tbl.obs.columns:
+    if _has_current_nucleus_matching(tbl, nucleus_shapes_key, select_by, min_intersection_area):
+        match_df = tbl.obs[[tables_cell_id_key, "nucleus_id"]].copy()
+    else:
         match_df = match_nuclei_to_cells(
             sdata=sdata,
             tables_key=tables_key,
@@ -60,10 +63,9 @@ def _get_cell_geometry_lookup(
             inplace=inplace,
         )
 
-        # re-fetching the table after in-place modification
+        # use the matching just computed (also with inplace=False, when it is not stored in the table)
+        match_df = match_df.rename(columns={sdata.shapes[shapes_key].index.name: tables_cell_id_key})
         tbl = sdata.tables[tables_key]
-
-    match_df = tbl.obs[[tables_cell_id_key, "nucleus_id"]].copy()
 
     match_df = match_df[[tables_cell_id_key, "nucleus_id"]].dropna(subset=["nucleus_id"]).copy()
     match_df["nucleus_id"] = match_df["nucleus_id"].astype(gdf_nuc.index.dtype, copy=False)

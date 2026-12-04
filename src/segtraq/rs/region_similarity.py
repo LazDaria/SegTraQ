@@ -6,13 +6,16 @@ from pandas import DataFrame
 from scipy.sparse import csr_matrix
 
 from .._settings import settings
-from ..constants import DEFAULT_EXCLUDE_GENE_PREFIXES
+from ..constants import DEFAULT_EXCLUDE_GENE_PREFIXES, NUCLEUS_MATCHING_PARAMS_KEY
 from ..utils import (
     _exclude_genes_by_prefix,
     _get_genes,
+    _has_current_nucleus_matching,
+    _nucleus_matching_params,
     _Parallel,
     _same_xy_transformations,
     merge_into_obs,
+    merge_into_uns,
 )
 from .utils import (
     _border_admixture_permutation_metrics,
@@ -129,6 +132,15 @@ def match_nuclei_to_cells(
             df_to_merge=match_df,
             tables_cell_id_key=tables_cell_id_key,
             df_cell_id_key=cell_boundaries.index.name,
+        )
+        merge_into_uns(
+            sdata,
+            tables_key=tables_key,
+            updates={
+                NUCLEUS_MATCHING_PARAMS_KEY: _nucleus_matching_params(
+                    nucleus_shapes_key, select_by, min_intersection_area
+                )
+            },
         )
 
     return match_df
@@ -276,7 +288,9 @@ def similarity_nucleus_cell(
     cells_gdf = sdata.shapes[shapes_key]
     shapes_cell_id_key = cells_gdf.index.name
 
-    if "nucleus_id" not in sdata.tables[tables_key].obs.columns:
+    if not _has_current_nucleus_matching(
+        sdata.tables[tables_key], nucleus_shapes_key, select_by, min_intersection_area
+    ):
         match_df = match_nuclei_to_cells(
             sdata=sdata,
             tables_key=tables_key,
@@ -553,7 +567,9 @@ def similarity_nucleus_cytoplasm(
     cells_gdf = sdata.shapes[shapes_key]
     id_key = cells_gdf.index.name
 
-    if "nucleus_id" not in sdata.tables[tables_key].obs.columns:
+    if not _has_current_nucleus_matching(
+        sdata.tables[tables_key], nucleus_shapes_key, select_by, min_intersection_area
+    ):
         match_df = match_nuclei_to_cells(
             sdata=sdata,
             tables_key=tables_key,

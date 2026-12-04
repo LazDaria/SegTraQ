@@ -108,7 +108,9 @@ def connectedness(
         `uns['connectedness_leiden']` without `cell_type_key`. In any case, the normalized counts
         (`layers['norm_log_segtraq']`), the PCA (`X_pca_segtraq`), the kNN graph
         (`neighbors_segtraq`) and, without `cell_type_key`, the Leiden labels
-        (`obs['<key_prefix>_res<resolution>']`) are added to the table.
+        (`obs['<key_prefix>_res<resolution>']`) are added to the table. Cells without counts have
+        normalized counts of 0, NaN in the PCA and no edges in the kNN graph. The stored PCA and kNN
+        graph are reused by later calls with the same parameters.
     """
     adata = _prepare_cs_adata(
         sdata,
@@ -269,7 +271,9 @@ def silhouette_score(
         `uns['silhouette_score_leiden']` without `cell_type_key`. In any case, the normalized counts
         (`layers['norm_log_segtraq']`), the PCA (`X_pca_segtraq`), the kNN graph
         (`neighbors_segtraq`) and, without `cell_type_key`, the Leiden labels
-        (`obs['<key_prefix>_res<resolution>']`) are added to the table.
+        (`obs['<key_prefix>_res<resolution>']`) are added to the table. Cells without counts have
+        normalized counts of 0, NaN in the PCA and no edges in the kNN graph. The stored PCA and kNN
+        graph are reused by later calls with the same parameters.
     """
     adata = _prepare_cs_adata(
         sdata,

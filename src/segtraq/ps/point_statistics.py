@@ -9,7 +9,13 @@ from .._settings import settings
 from ..constants import DEFAULT_EXCLUDE_GENE_PREFIXES
 from ..rs.region_similarity import match_nuclei_to_cells
 from ..rs.utils import _get_filtered_points_df, _join_points_regions
-from ..utils import _exclude_genes_by_prefix, _get_genes, _same_xy_transformations, merge_into_obs
+from ..utils import (
+    _exclude_genes_by_prefix,
+    _get_genes,
+    _has_current_nucleus_matching,
+    _same_xy_transformations,
+    merge_into_obs,
+)
 from .utils import _fisher_pearson_sample_skew, _get_cell_geometry_lookup
 
 
@@ -172,7 +178,7 @@ def percentage_transcripts_in_compartments(
     n_in_cell = pts_cells.loc[inside_cell].groupby(points_cell_id_key, observed=True).size().rename("num_in_cell")
 
     # ensure we have cell -> best nucleus id mapping
-    if "nucleus_id" not in tbl.obs.columns:
+    if not _has_current_nucleus_matching(tbl, nucleus_shapes_key, select_by, min_intersection_area):
         _ = match_nuclei_to_cells(
             sdata=sdata,
             tables_key=tables_key,

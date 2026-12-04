@@ -156,3 +156,22 @@ def test_connectedness_raw_counts_layer(sdata_new):
     )
 
     assert cc_layer == pytest.approx(cc_x)
+
+
+def test_connectedness_stored_results_follow_parameters(sdata_new):
+    """Stored PCA/neighbors are kept for cells without counts (NaN/no edges) and reused only for the same parameters."""
+    table = sdata_new.tables["table"]
+
+    def fresh():
+        adata = AnnData(X=table.X.copy(), obs=table.obs[[]].copy(), var=table.var[[]].copy())
+        return sd.SpatialData(tables={"table": TableModel.parse(adata)})
+
+    sdata = fresh()
+    st.cs.connectedness(sdata, n_pcs=30, inplace=False)
+    stored = sdata.tables["table"]
+    no_counts = np.asarray(stored.X.sum(axis=1)).ravel() == 0
+    assert no_counts.any()
+    assert np.isnan(stored.obsm["X_pca_segtraq"][no_counts]).all()
+
+    second = st.cs.connectedness(sdata, n_pcs=5, inplace=False)
+    assert second == pytest.approx(st.cs.connectedness(fresh(), n_pcs=5, inplace=False))
