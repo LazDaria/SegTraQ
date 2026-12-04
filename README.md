@@ -17,14 +17,6 @@ SegTraQ (**Seg**mentation and **Tra**nscript Assignment **Q**uality Assessment) 
 ## Getting Started
 Please refer to the [documentation](https://lazdaria.github.io/SegTraQ) for details on the API and tutorials.
 
-## Using SegTraQ with AI agents
-
-[`AGENTS.md`](AGENTS.md) is a condensed guide for AI coding agents, covering the main workflows
-(comparing segmentation methods, identifying low-quality samples) and how to develop SegTraQ.
-A plain-text version of the documentation is available at
-[llms.txt](https://lazdaria.github.io/SegTraQ/llms.txt) (index) and
-[llms-full.txt](https://lazdaria.github.io/SegTraQ/llms-full.txt) (all pages and the API reference).
-
 ## Installation
 
 To install `SegTraQ`, first create a python environment and install the package using 
@@ -44,6 +36,15 @@ import segtraq as st
 
 st.settings.n_jobs -1  # Use all available CPU cores
 ```
+
+## Using SegTraQ with AI agents
+
+[`AGENTS.md`](AGENTS.md) is a condensed guide for AI coding agents, covering the main workflows
+(comparing segmentation methods, identifying low-quality samples) and how to develop SegTraQ.
+A plain-text version of the documentation is available at
+[llms.txt](https://lazdaria.github.io/SegTraQ/llms.txt) (index) and
+[llms-full.txt](https://lazdaria.github.io/SegTraQ/llms-full.txt) (all pages and the API reference).
+
 
 ## System Requirements
 ### Hardware Requirements
