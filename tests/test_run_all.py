@@ -10,6 +10,7 @@ from scipy import sparse
 from spatialdata import SpatialData
 
 import segtraq as st
+from segtraq.constants import CONNECTIVITIES_KEY, DISTANCES_KEY, PCA_KEY
 
 # forcing to 2 for reproducibility
 st.settings.n_jobs = 2
@@ -32,6 +33,17 @@ CLUSTERING_SCORES = (
     "silhouette_score_transferred_cell_type",
 )
 CLUSTERING_SCORE_ATOL = 0.02
+
+# the stored PCA of the cluster-separability metrics (ARPACK) converges only up to a tolerance, so its
+# coordinates, loadings and variances differ by up to ~2e-4 between CPUs and BLAS builds. values close
+# to 0 would then fail the relative tolerance, so these are compared with an absolute tolerance as well.
+PCA_ATOL = 1e-3
+
+# the stored kNN graph is built from that PCA: with near-equal distances, a cell can get another
+# neighbor on another CPU, which changes graph values by up to ~0.1. only the structure of the graph is
+# compared (shape and which cells have no neighbors, i.e. the cells without counts); the metrics
+# derived from it are compared above (CLUSTERING_SCORES).
+GRAPH_KEYS = (CONNECTIVITIES_KEY, DISTANCES_KEY)
 
 
 def _load_generator():
@@ -95,6 +107,32 @@ def _assert_equal(actual, expected, where):
         _assert_array_equal(actual, expected, where)
 
 
+def _assert_pca_equal(actual, expected, where):
+    """Compare stored PCA results (see PCA_ATOL)."""
+    if isinstance(expected, Mapping):  # uns[PCA_KEY]: params, variance, variance_ratio
+        assert set(actual.keys()) == set(expected.keys()), f"{where}: keys differ"
+        for key in expected:
+            _assert_pca_equal(actual[key], expected[key], f"{where}[{key!r}]")
+        return
+    actual, expected = np.asarray(actual), np.asarray(expected)
+    if not (np.issubdtype(actual.dtype, np.floating) and np.issubdtype(expected.dtype, np.floating)):
+        _assert_equal(actual, expected, where)  # e.g. the gene mask in the params
+        return
+    try:
+        np.testing.assert_allclose(actual, expected, rtol=RTOL, atol=PCA_ATOL, equal_nan=True)
+    except AssertionError as e:
+        raise AssertionError(f"{where}: {e}") from e
+
+
+def _assert_graph_structure_equal(actual, expected, where):
+    """Compare the structure of a stored kNN graph (see GRAPH_KEYS)."""
+    assert sparse.issparse(actual) and sparse.issparse(expected), f"{where}: expected sparse matrices"
+    assert actual.shape == expected.shape, f"{where}: shape {actual.shape} != {expected.shape}"
+    no_edges_actual = np.diff(sparse.csr_matrix(actual).indptr) == 0
+    no_edges_expected = np.diff(sparse.csr_matrix(expected).indptr) == 0
+    assert np.array_equal(no_edges_actual, no_edges_expected), f"{where}: cells without neighbors differ"
+
+
 def _assert_table_equal(actual, expected, where):
     assert actual.shape == expected.shape, f"{where}: shape {actual.shape} != {expected.shape}"
 
@@ -116,12 +154,22 @@ def _assert_table_equal(actual, expected, where):
     _assert_array_equal(actual.X, expected.X, f"{where}.X")
 
     actual_obsm, expected_obsm = dict(actual.obsm), dict(expected.obsm)
+    if PCA_KEY in expected_obsm and PCA_KEY in actual_obsm:
+        _assert_pca_equal(actual_obsm.pop(PCA_KEY), expected_obsm.pop(PCA_KEY), f"{where}.obsm[{PCA_KEY!r}]")
     _assert_equal(actual_obsm, expected_obsm, f"{where}.obsm")
 
     actual_obsp, expected_obsp = dict(actual.obsp), dict(expected.obsp)
+    for key in GRAPH_KEYS:
+        if key in expected_obsp and key in actual_obsp:
+            _assert_graph_structure_equal(actual_obsp.pop(key), expected_obsp.pop(key), f"{where}.obsp[{key!r}]")
     _assert_equal(actual_obsp, expected_obsp, f"{where}.obsp")
 
-    for attr in ("layers", "varm", "varp"):
+    actual_varm, expected_varm = dict(actual.varm), dict(expected.varm)
+    if PCA_KEY in expected_varm and PCA_KEY in actual_varm:
+        _assert_pca_equal(actual_varm.pop(PCA_KEY), expected_varm.pop(PCA_KEY), f"{where}.varm[{PCA_KEY!r}]")
+    _assert_equal(actual_varm, expected_varm, f"{where}.varm")
+
+    for attr in ("layers", "varp"):
         _assert_equal(dict(getattr(actual, attr)), dict(getattr(expected, attr)), f"{where}.{attr}")
 
     actual_uns, expected_uns = dict(actual.uns), dict(expected.uns)
@@ -135,6 +183,8 @@ def _assert_table_equal(actual, expected, where):
             assert abs(a - e) <= CLUSTERING_SCORE_ATOL, (
                 f"{where}.uns[{key!r}]: {a:.4f} differs from the reference {e:.4f} by more than {CLUSTERING_SCORE_ATOL}"
             )
+    if PCA_KEY in expected_uns and PCA_KEY in actual_uns:
+        _assert_pca_equal(actual_uns.pop(PCA_KEY), expected_uns.pop(PCA_KEY), f"{where}.uns[{PCA_KEY!r}]")
     _assert_equal(actual_uns, expected_uns, f"{where}.uns")
 
 
