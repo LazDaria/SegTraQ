@@ -1097,7 +1097,7 @@ class SegTraQ:
         Applies shared transcript and cell filtering (by gene(s) and cell type) and runs, in order:
 
         1) percentage of transcripts in compartments (nucleus overlap, cytoplasm, outside)
-        2) distance to centroid (cell or nucleus)
+        2) centroid offset (cell or nucleus)
         3) distance to membrane (cell or nucleus)
         4) membrane-distance skewness
 
@@ -1118,7 +1118,7 @@ class SegTraQ:
             If True, store the results in `sdata.tables[tables_key].obs` (see the module functions)
             and return None. If False, return them in a dict.
         centroid_kwargs : dict or None, default=None
-            Extra keyword arguments for :func:`segtraq.ps.distance_to_centroid`.
+            Extra keyword arguments for :func:`segtraq.ps.centroid_offset`.
         membrane_kwargs : dict or None, default=None
             Extra keyword arguments for :func:`segtraq.ps.distance_to_membrane`.
         skew_kwargs : dict or None, default=None
@@ -1133,7 +1133,7 @@ class SegTraQ:
             If `inplace=False`, returns a dict with keys:
 
             - `'percentage_transcripts_in_compartments'` (`None` if skipped)
-            - `'distance_to_centroid'`
+            - `'centroid_offset'`
             - `'distance_to_membrane'`
             - `'membrane_distance_skewness'`
         """
@@ -1172,7 +1172,7 @@ class SegTraQ:
                     perc_cp_df = self.ps.percentage_transcripts_in_compartments(**common, **compartments_kwargs)
 
             with p.step("distance to centroid"):
-                cmd_df = self.ps.distance_to_centroid(**common, **centroid_kwargs)
+                cmd_df = self.ps.centroid_offset(**common, **centroid_kwargs)
 
             with p.step("distance to membrane"):
                 dtm_df = self.ps.distance_to_membrane(**common, **membrane_kwargs)
@@ -1185,7 +1185,7 @@ class SegTraQ:
 
         return {
             "percentage_transcripts_in_compartments": perc_cp_df,
-            "distance_to_centroid": cmd_df,
+            "centroid_offset": cmd_df,
             "distance_to_membrane": dtm_df,
             "membrane_distance_skewness": mb_skw,
         }
@@ -2151,7 +2151,7 @@ class _PSFacade:
 
     percentage_transcripts_in_compartments.__doc__ = ps.percentage_transcripts_in_compartments.__doc__
 
-    def distance_to_centroid(
+    def centroid_offset(
         self,
         genes: str | list[str] = None,
         exclude_gene_prefixes: str | list[str] | tuple[str, ...] | None = DEFAULT_EXCLUDE_GENE_PREFIXES,
@@ -2165,7 +2165,7 @@ class _PSFacade:
         parallel_backend: str = "threading",
         inplace: bool = True,
     ):
-        return ps.distance_to_centroid(
+        return ps.centroid_offset(
             sdata=self._p.sdata,
             genes=genes,
             exclude_gene_prefixes=exclude_gene_prefixes,
@@ -2192,7 +2192,7 @@ class _PSFacade:
             inplace=inplace,
         )
 
-    distance_to_centroid.__doc__ = ps.distance_to_centroid.__doc__
+    centroid_offset.__doc__ = ps.centroid_offset.__doc__
 
     def distance_to_membrane(
         self,

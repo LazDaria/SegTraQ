@@ -302,7 +302,7 @@ def percentage_transcripts_in_compartments(
     return out
 
 
-def distance_to_centroid(
+def centroid_offset(
     sdata: sd.SpatialData,
     genes: str | list[str] | None = None,
     exclude_gene_prefixes: str | list[str] | tuple[str, ...] | None = DEFAULT_EXCLUDE_GENE_PREFIXES,
@@ -329,13 +329,13 @@ def distance_to_centroid(
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
-    Compute the distance between the mean position of each cell's transcripts and a centroid.
+    Compute the centroid offset: the distance between the mean position of a cell's transcripts and a centroid.
 
     The centroid is that of the cell or of its matched nucleus (`centroid_region`). Transcripts spread
-    evenly around the centroid give a small distance, even if they lie far from it; a large distance
-    means that the transcripts are concentrated in one part of the cell. The distance is divided by the
+    evenly around the centroid give a small offset, even if they lie far from it; a large offset
+    means that the transcripts are concentrated in one part of the cell. The offset is divided by the
     square root of the cell area, so that cells of different sizes can be compared; only this
-    normalized distance is stored in `obs`.
+    normalized offset is stored in `obs`.
 
     Parameters
     ----------
@@ -394,15 +394,15 @@ def distance_to_centroid(
     parallel_backend : str, default='threading'
         Backend used by joblib for parallelization.
     inplace : bool, default=True
-        If True, store the normalized distance in `sdata.tables[tables_key].obs`.
+        If True, store the normalized offset in `sdata.tables[tables_key].obs`.
 
     Returns
     -------
     pd.DataFrame
         If `inplace=False`, one row per cell with the mean transcript position, the centroid, the
-        cell area, `distance_to_<centroid_region>_centroid_<feature>` and the normalized
-        `distance_to_<centroid_region>_centroid_norm_<feature>`. If `inplace=True`, only the cell ID
-        and the normalized distance, which is also stored in `sdata.tables[tables_key].obs`. `<feature>` is
+        cell area, `centroid_offset_<centroid_region>_<feature>` and the normalized
+        `centroid_offset_<centroid_region>_norm_<feature>`. If `inplace=True`, only the cell ID
+        and the normalized offset, which is also stored in `sdata.tables[tables_key].obs`. `<feature>` is
         `all_genes`, the gene name, or `<k>_genes` (see `genes`).
     """
     if n_jobs is None:
@@ -516,19 +516,19 @@ def distance_to_centroid(
         df_total[[f"{points_x_key}_centroid", f"{points_y_key}_centroid"]].to_numpy()
         - df_total[[points_x_key, points_y_key]].to_numpy()
     )
-    df_total[f"distance_to_{centroid_region}_centroid_{feature}"] = np.sqrt((dxy * dxy).sum(axis=1))
+    df_total[f"centroid_offset_{centroid_region}_{feature}"] = np.sqrt((dxy * dxy).sum(axis=1))
 
     # add cell area + normalize
     area_df = tbl.obs[[tables_cell_id_key, tables_area_key]].reset_index(drop=True)
     df_total = df_total.merge(area_df, left_on=points_cell_id_key, right_on=tables_cell_id_key, how="left")
 
-    df_total[f"distance_to_{centroid_region}_centroid_norm_{feature}"] = df_total[
-        f"distance_to_{centroid_region}_centroid_{feature}"
+    df_total[f"centroid_offset_{centroid_region}_norm_{feature}"] = df_total[
+        f"centroid_offset_{centroid_region}_{feature}"
     ] / np.sqrt(df_total[tables_area_key])  # length scale
     df_total = df_total.reset_index(drop=True)
 
     if inplace:
-        out = df_total[[tables_cell_id_key, f"distance_to_{centroid_region}_centroid_norm_{feature}"]].copy()
+        out = df_total[[tables_cell_id_key, f"centroid_offset_{centroid_region}_norm_{feature}"]].copy()
         merge_into_obs(
             sdata=sdata,
             tables_key=tables_key,

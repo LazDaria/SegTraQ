@@ -45,7 +45,7 @@ jobs:
 
         curl -L --fail --retry 3 \
           -o test_data.tar.gz \
-          "https://zenodo.org/records/24759507/files/segtraq_test_data_v19.tar.gz?download=1"
+          "https://zenodo.org/records/24824922/files/segtraq_test_data_v20.tar.gz?download=1"
         tar -xzf test_data.tar.gz -C tests
     - name: Verify test data
       run: |

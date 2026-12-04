@@ -192,7 +192,7 @@ def test_run_all_skips_modules_missing_prerequisites(segtraq_obj):
     assert "connectedness_leiden" in result["clustering_stability"]
 
     assert result["point_statistics"] is not None
-    assert "distance_to_centroid" in result["point_statistics"]
+    assert "centroid_offset" in result["point_statistics"]
 
     for name in ("baseline", "region_similarity", "volume", "clustering_stability", "point_statistics"):
         assert name not in result["skipped"]

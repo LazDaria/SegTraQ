@@ -1,12 +1,12 @@
 from .point_statistics import (
-    distance_to_centroid,
+    centroid_offset,
     distance_to_membrane,
     membrane_distance_skewness,
     percentage_transcripts_in_compartments,
 )
 
 __all__ = [
-    "distance_to_centroid",
+    "centroid_offset",
     "distance_to_membrane",
     "membrane_distance_skewness",
     "percentage_transcripts_in_compartments",

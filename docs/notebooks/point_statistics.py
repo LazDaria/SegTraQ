@@ -80,18 +80,21 @@ for s in st.values():
 # Reference data is not required for this module. The metrics below can also be computed across all cells. 
 
 # %% [markdown]
-# ## Distance to the centroid
+# ## Centroid offset
 # 
-# `distance_to_centroid` measures how far the mean position of a cell's transcripts is from the
-# centroid of the cell (or of its nucleus, `centroid_region='nucleus'`). The distance is divided by
-# the square root of the cell area, so that cells of different size can be compared. 
+# `centroid_offset` measures how far the mean position of a cell's transcripts is from the
+# centroid of the cell (or of its nucleus, `centroid_region='nucleus'`). Transcripts spread evenly
+# over the cell give a small offset, even if they lie far from the centroid. A large offset means
+# that the transcripts are concentrated in one part of the cell, for example because transcripts of a
+# neighbouring cell were assigned to it on one side. The offset is divided by the square root of the
+# cell area, so that cells of different size can be compared. 
 # 
 # Proseg assigns transcripts that lie outside its cell boundaries. With
 # `restrict_to_within_boundary=True`, only transcripts inside the cell are used.
 
 # %%
 for restrict in [False, True]:
-    df = st["Proseg"].ps.distance_to_centroid(genes="ERBB2", restrict_to_within_boundary=restrict)
+    df = st["Proseg"].ps.centroid_offset(genes="ERBB2", restrict_to_within_boundary=restrict)
     print(f"restrict_to_within_boundary={restrict}:")
     print(df.describe().round(3).iloc[:, -1:], "\n")
 
