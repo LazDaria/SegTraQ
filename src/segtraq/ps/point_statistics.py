@@ -9,7 +9,7 @@ from .._settings import settings
 from ..constants import DEFAULT_EXCLUDE_GENE_PREFIXES
 from ..rs.region_similarity import match_nuclei_to_cells
 from ..rs.utils import _get_filtered_points_df, _join_points_regions
-from ..utils import _exclude_genes_by_prefix, _get_genes, merge_into_obs, xy_scale
+from ..utils import _exclude_genes_by_prefix, _get_genes, _same_xy_transformations, merge_into_obs
 from .utils import _fisher_pearson_sample_skew, _get_cell_geometry_lookup
 
 
@@ -124,8 +124,12 @@ def percentage_transcripts_in_compartments(
     T_transcripts = sdata.points[points_key].attrs["transform"]
     T_shapes = sdata.shapes[shapes_key].attrs["transform"]
 
-    assert np.array_equal(xy_scale(T_transcripts), xy_scale(T_shapes)), (
+    assert _same_xy_transformations(T_transcripts, T_shapes), (
         "Cell shapes and transcripts are not aligned. Please ensure they share the same transformation."
+    )
+    T_nuclei = sdata.shapes[nucleus_shapes_key].attrs["transform"]
+    assert _same_xy_transformations(T_transcripts, T_nuclei), (
+        "Nucleus shapes and transcripts are not aligned. Please ensure they share the same transformation."
     )
 
     use_all_genes = genes is None
@@ -418,12 +422,12 @@ def centroid_offset(
     T_transcripts = sdata.points[points_key].attrs["transform"]
 
     T_shapes = sdata.shapes[shapes_key].attrs["transform"]
-    assert np.array_equal(xy_scale(T_transcripts), xy_scale(T_shapes)), (
+    assert _same_xy_transformations(T_transcripts, T_shapes), (
         "Cell shapes and transcripts are not aligned. Please ensure they share the same transformation."
     )
     if centroid_region == "nucleus":
         T_shapes = sdata.shapes[nucleus_shapes_key].attrs["transform"]
-        assert np.array_equal(xy_scale(T_transcripts), xy_scale(T_shapes)), (
+        assert _same_xy_transformations(T_transcripts, T_shapes), (
             "Nucleus shapes and transcripts are not aligned. Please ensure they share the same transformation."
         )
 
@@ -659,12 +663,12 @@ def distance_to_membrane(
     T_transcripts = sdata.points[points_key].attrs["transform"]
 
     T_shapes = sdata.shapes[shapes_key].attrs["transform"]
-    assert np.array_equal(xy_scale(T_transcripts), xy_scale(T_shapes)), (
+    assert _same_xy_transformations(T_transcripts, T_shapes), (
         "Cell shapes and transcripts are not aligned. Please ensure they share the same transformation."
     )
     if membrane_region == "nucleus":
         T_shapes = sdata.shapes[nucleus_shapes_key].attrs["transform"]
-        assert np.array_equal(xy_scale(T_transcripts), xy_scale(T_shapes)), (
+        assert _same_xy_transformations(T_transcripts, T_shapes), (
             "Nucleus shapes and transcripts are not aligned. Please ensure they share the same transformation."
         )
 

@@ -1,5 +1,7 @@
 import numpy as np
 import pytest
+import spatialdata as sd
+from spatialdata.transformations import Translation, get_transformation, set_transformation
 
 import segtraq as st
 
@@ -70,3 +72,14 @@ def test_centroid_offset_restrict_within_boundary_smaller_or_equal(sdata_new):
 def test_centroid_offset_invalid_region_raises(sdata_new):
     with pytest.raises(ValueError):
         st.ps.centroid_offset(sdata_new, centroid_region="bad_region", inplace=False)
+
+
+def test_centroid_offset_misaligned_transcripts_raise(sdata_new):
+    """Transcripts shifted relative to the cell boundaries are detected instead of giving wrong offsets."""
+    sdata = sd.deepcopy(sdata_new)
+    points = sdata.points["transcripts"]
+    for cs in get_transformation(points, get_all=True):
+        set_transformation(points, Translation([5.0, 5.0], axes=("x", "y")), to_coordinate_system=cs)
+
+    with pytest.raises(AssertionError, match="not aligned"):
+        st.ps.centroid_offset(sdata, inplace=False)
