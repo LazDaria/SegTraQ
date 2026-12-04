@@ -1702,6 +1702,7 @@ class _BLFacade:
             points_key=self._p.points_key,
             points_gene_key=self._p.points_gene_key,
             tables_key=self._p.tables_key,
+            tables_gene_key=self._p.tables_gene_key,
             inplace=inplace,
         )
 
@@ -1765,6 +1766,7 @@ class _BLFacade:
             points_background_id=self._p.points_background_id,
             points_gene_key=self._p.points_gene_key,
             tables_key=self._p.tables_key,
+            tables_gene_key=self._p.tables_gene_key,
             inplace=inplace,
         )
 

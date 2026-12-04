@@ -75,6 +75,7 @@ def num_genes(
     points_key: str = "transcripts",
     points_gene_key: str = "feature_name",
     tables_key: str = "table",
+    tables_gene_key: str | None = None,
     inplace: bool = True,
 ) -> int:
     """
@@ -94,6 +95,8 @@ def num_genes(
         Column in `sdata.points[points_key]` with the gene name of each transcript.
     tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
+    tables_gene_key : str or None, default=None
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     inplace : bool, default=True
         If True, store the number in `sdata.tables[tables_key].uns['num_genes']`.
 
@@ -110,7 +113,7 @@ def num_genes(
     num_genes_points = int(points[points_gene_key].nunique())
 
     # === in the tables ===
-    genes_adata = _get_genes(sdata.tables[tables_key])
+    genes_adata = _get_genes(sdata.tables[tables_key], tables_gene_key)
     num_genes_adata = len(genes_adata)
 
     # check for consistency between layers
@@ -191,6 +194,7 @@ def perc_unassigned_transcripts_per_gene(
     points_cell_id_key: str = "cell_id",
     points_background_id: str | int | None = "UNASSIGNED",
     tables_key: str = "table",
+    tables_gene_key: str | None = None,
     inplace: bool = True,
 ) -> pd.DataFrame:
     """
@@ -213,6 +217,8 @@ def perc_unassigned_transcripts_per_gene(
         cell ID are unassigned.
     tables_key : str, default='table'
         Key of the cell x gene table in `sdata.tables`.
+    tables_gene_key : str or None, default=None
+        Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
     inplace : bool, default=True
         If True, store `total`, `unassigned` and `perc_unassigned` in
         `sdata.tables[tables_key].var`.
@@ -242,9 +248,12 @@ def perc_unassigned_transcripts_per_gene(
     # Compute percentage
     result["perc_unassigned"] = result["unassigned"] / result["total"] * 100
 
-    # Store and return
+    # Store and return: `result` is indexed by gene name, `var` by `var_names`
     if inplace:
-        merge_into_var(sdata, tables_key, result)
+        genes = _get_genes(sdata.tables[tables_key], tables_gene_key)
+        to_var = result.reindex(genes.to_numpy())
+        to_var.index = sdata.tables[tables_key].var_names
+        merge_into_var(sdata, tables_key, to_var)
 
     return result
 
