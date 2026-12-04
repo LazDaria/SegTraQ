@@ -617,43 +617,43 @@ wheels = [
 
 [package.optional-dependencies]
 cublas = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
+    { name = "nvidia-cublas", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
+    { name = "nvidia-cuda-nvrtc", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 cudart = [
-    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
+    { name = "nvidia-cuda-runtime", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 cufft = [
-    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
+    { name = "nvidia-cufft", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
+    { name = "nvidia-nvjitlink", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 cufile = [
-    { name = "nvidia-cufile", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux')" },
+    { name = "nvidia-cufile", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 cupti = [
-    { name = "nvidia-cuda-cupti", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
+    { name = "nvidia-cuda-cupti", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 curand = [
-    { name = "nvidia-curand", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
+    { name = "nvidia-curand", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 cusolver = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
-    { name = "nvidia-cusolver", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
+    { name = "nvidia-cublas", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
+    { name = "nvidia-cusolver", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
+    { name = "nvidia-cusparse", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
+    { name = "nvidia-nvjitlink", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 cusparse = [
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
+    { name = "nvidia-cusparse", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
+    { name = "nvidia-nvjitlink", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 nvjitlink = [
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
+    { name = "nvidia-nvjitlink", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 nvrtc = [
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
+    { name = "nvidia-cuda-nvrtc", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 nvtx = [
-    { name = "nvidia-nvtx", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32')" },
+    { name = "nvidia-nvtx", marker = "platform_machine == 'aarch64' or platform_machine == 'x86_64'" },
 ]
 
 [[package]]
@@ -3486,20 +3486,34 @@ version = "0.0.8"
 source = { editable = "." }
 dependencies = [
     { name = "anndata" },
+    { name = "dask" },
     { name = "geopandas" },
     { name = "ipywidgets" },
     { name = "joblib" },
+    { name = "matplotlib" },
+    { name = "numba" },
+    { name = "numpy" },
     { name = "ome-zarr" },
     { name = "ovrlpy" },
+    { name = "packaging" },
+    { name = "pandas" },
+    { name = "polars" },
     { name = "pooch" },
     { name = "rasterio" },
     { name = "rtree" },
     { name = "scanpy" },
+    { name = "scikit-learn" },
+    { name = "scipy" },
+    { name = "seaborn" },
+    { name = "shapely" },
     { name = "spatialdata" },
     { name = "spatialdata-plot" },
     { name = "squidpy" },
+    { name = "statsmodels" },
+    { name = "threadpoolctl" },
     { name = "tqdm" },
     { name = "typer" },
+    { name = "xarray" },
 ]
 
 [package.optional-dependencies]
@@ -3540,34 +3554,45 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "anndata", specifier = ">=0.12" },
-    { name = "black", extras = ["jupyter"], marker = "extra == 'test'" },
-    { name = "coverage", marker = "extra == 'test'" },
-    { name = "geopandas" },
-    { name = "igraph", marker = "extra == 'test'" },
-    { name = "ipdb", marker = "extra == 'test'" },
+    { name = "anndata", specifier = ">=0.12.2" },
+    { name = "black", extras = ["jupyter"], marker = "extra == 'test'", specifier = ">=24.1" },
+    { name = "coverage", marker = "extra == 'test'", specifier = ">=7.3" },
+    { name = "dask", specifier = ">=2026.3.0" },
+    { name = "geopandas", specifier = ">=1.0" },
+    { name = "igraph", marker = "extra == 'test'", specifier = ">=0.11.2" },
+    { name = "ipdb", marker = "extra == 'test'", specifier = ">=0.13" },
     { name = "ipykernel", marker = "extra == 'docs'" },
     { name = "ipython", marker = "extra == 'docs'" },
-    { name = "ipywidgets" },
-    { name = "joblib" },
+    { name = "ipywidgets", specifier = ">=8.0" },
+    { name = "joblib", specifier = ">=1.3" },
     { name = "jupytext", marker = "extra == 'docs'" },
-    { name = "leidenalg", marker = "extra == 'test'" },
+    { name = "leidenalg", marker = "extra == 'test'", specifier = ">=0.10.2" },
+    { name = "matplotlib", specifier = ">=3.9" },
     { name = "myst-parser", marker = "extra == 'docs'" },
     { name = "nbconvert", marker = "extra == 'docs'" },
     { name = "nbsphinx", marker = "extra == 'docs'" },
-    { name = "ome-zarr", specifier = ">=0.13.0" },
+    { name = "numba", specifier = ">=0.60" },
+    { name = "numpy", specifier = ">=2.0" },
+    { name = "ome-zarr", specifier = ">=0.16.0" },
     { name = "opencv-python", marker = "extra == 'docs'" },
     { name = "ovrlpy", specifier = ">=1.2.0" },
+    { name = "packaging", specifier = ">=25.0" },
+    { name = "pandas", specifier = ">=2.2.2" },
     { name = "pandoc", marker = "extra == 'docs'" },
-    { name = "pooch" },
+    { name = "polars", specifier = ">=1.25" },
+    { name = "pooch", specifier = ">=1.8.2" },
     { name = "pygments", marker = "extra == 'docs'" },
-    { name = "pytest", marker = "extra == 'test'" },
-    { name = "pytest-cov", marker = "extra == 'test'" },
-    { name = "rasterio" },
-    { name = "rctd-py", marker = "extra == 'rctd'" },
-    { name = "rtree" },
-    { name = "ruff", marker = "extra == 'test'" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=7.4" },
+    { name = "pytest-cov", marker = "extra == 'test'", specifier = ">=4.1" },
+    { name = "rasterio", specifier = ">=1.3.10" },
+    { name = "rctd-py", marker = "extra == 'rctd'", specifier = ">=0.3.0" },
+    { name = "rtree", specifier = ">=1.1" },
+    { name = "ruff", marker = "extra == 'test'", specifier = ">=0.4" },
     { name = "scanpy", specifier = ">=1.12" },
+    { name = "scikit-learn", specifier = ">=1.6" },
+    { name = "scipy", specifier = ">=1.13" },
+    { name = "seaborn", specifier = ">=0.13.2" },
+    { name = "shapely", specifier = ">=2.1" },
     { name = "spatialdata", specifier = ">=0.8.0" },
     { name = "spatialdata-plot", specifier = ">=0.4.0" },
     { name = "sphinx", marker = "extra == 'docs'" },
@@ -3575,9 +3600,12 @@ requires-dist = [
     { name = "sphinx-book-theme", marker = "extra == 'docs'" },
     { name = "sphinx-copybutton", marker = "extra == 'docs'" },
     { name = "squidpy", specifier = ">=1.8.3" },
-    { name = "tqdm" },
-    { name = "ty", marker = "extra == 'test'" },
-    { name = "typer" },
+    { name = "statsmodels", specifier = ">=0.14.5" },
+    { name = "threadpoolctl", specifier = ">=3.1" },
+    { name = "tqdm", specifier = ">=4.65" },
+    { name = "ty", marker = "extra == 'test'", specifier = ">=0.0.1a16" },
+    { name = "typer", specifier = ">=0.9" },
+    { name = "xarray", specifier = ">=2025.1.2" },
 ]
 provides-extras = ["test", "rctd", "docs"]
 

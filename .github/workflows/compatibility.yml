@@ -1,0 +1,163 @@
+name: Dependency compatibility
+
+# Weekly check that SegTraQ works with
+#   * the lowest versions allowed by the constraints in pyproject.toml ("lowest"), and
+#   * the newest versions currently available on PyPI ("latest").
+# If a variant fails, an issue is opened (or updated, if one is already open).
+# When the variant passes again, the issue is closed automatically.
+# Issues are only opened/closed for scheduled and manual runs on the default branch.
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"  # Mondays, 04:17 UTC
+  workflow_dispatch:
+  # also check pull requests that change the dependency constraints (no issues are opened for these)
+  pull_request:
+    paths:
+      - pyproject.toml
+      - .github/workflows/compatibility.yml
+
+permissions:
+  contents: read
+
+jobs:
+  compat:
+    name: ${{ matrix.variant }} (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # lowest-direct: every dependency declared in pyproject.toml is installed at its lower bound,
+          # transitive dependencies are resolved to the newest compatible version.
+          - variant: lowest
+            python-version: "3.12"
+            resolution: lowest-direct
+          - variant: latest
+            python-version: "3.13"
+            resolution: highest
+    env:
+      ISSUE_TITLE: "Dependency compatibility check failed: ${{ matrix.variant }} versions"
+      ISSUE_LABEL: dependency-compatibility
+      REPORT: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up uv and Python ${{ matrix.python-version }}
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: false
+
+      - name: Install SegTraQ (${{ matrix.resolution }} resolution)
+        id: install
+        run: |
+          uv venv
+          uv pip install --resolution ${{ matrix.resolution }} -e ".[test,rctd]" 2>&1 | tee install.log
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Record installed versions
+        if: always() && steps.install.outcome == 'success'
+        run: uv pip freeze --exclude-editable | tee installed-versions.txt
+
+      - name: Cache test data
+        id: cache-test-data
+        uses: actions/cache@v4
+        with:
+          path: tests/data/
+          key: test-data-${{ hashFiles('**/test_data_version.txt') }}
+
+      - name: Download test data
+        if: steps.cache-test-data.outputs.cache-hit != 'true'
+        run: |
+          rm -rf tests/data
+          mkdir -p tests/data
+          curl -L --fail --retry 3 \
+            -o test_data.tar.gz \
+            "https://zenodo.org/records/24835739/files/segtraq_test_data_v22.tar.gz?download=1"
+          tar -xzf test_data.tar.gz -C tests
+
+      - name: Run tests
+        id: tests
+        run: |
+          set -o pipefail
+          python -m pytest --import-mode=importlib -p no:cacheprovider -rfE 2>&1 | tee pytest.log
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compat-${{ matrix.variant }}
+          path: |
+            install.log
+            installed-versions.txt
+            pytest.log
+          if-no-files-found: ignore
+
+      - name: Open or update issue
+        # not for infrastructure problems (e.g. the test data download failing)
+        if: >-
+          failure() && env.REPORT == 'true' &&
+          (steps.install.outcome == 'failure' || steps.tests.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          FAILED_STEP: ${{ steps.install.outcome == 'failure' && 'installation' || 'tests' }}
+        run: |
+          gh label create "$ISSUE_LABEL" --color D93F0B \
+            --description "Reported by the weekly dependency compatibility workflow" 2>/dev/null || true
+
+          {
+            echo "The weekly dependency compatibility check failed for **${{ matrix.variant }}** versions"
+            echo "(\`--resolution ${{ matrix.resolution }}\`, Python ${{ matrix.python-version }}) during **$FAILED_STEP**."
+            echo
+            echo "Run: $RUN_URL"
+            echo
+            if [ "$FAILED_STEP" = "tests" ]; then
+              echo "<details><summary>Test summary</summary>"
+              echo
+              echo '```'
+              # short test summary info + final line of the pytest output
+              sed -n '/short test summary info/,$p' pytest.log | tail -n 80
+              echo '```'
+              echo "</details>"
+            else
+              echo "<details><summary>Installation log (tail)</summary>"
+              echo
+              echo '```'
+              tail -n 60 install.log
+              echo '```'
+              echo "</details>"
+            fi
+            if [ -s installed-versions.txt ]; then
+              echo
+              echo "<details><summary>Installed versions</summary>"
+              echo
+              echo '```'
+              cat installed-versions.txt
+              echo '```'
+              echo "</details>"
+            fi
+          } > issue.md
+
+          existing=$(gh issue list --state open --label "$ISSUE_LABEL" --limit 100 \
+            --json number,title --jq ".[] | select(.title == env.ISSUE_TITLE) | .number" | head -n 1)
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file issue.md
+          else
+            gh issue create --title "$ISSUE_TITLE" --label "$ISSUE_LABEL" --body-file issue.md
+          fi
+
+      - name: Close resolved issue
+        if: success() && env.REPORT == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          for n in $(gh issue list --state open --label "$ISSUE_LABEL" --limit 100 \
+              --json number,title --jq ".[] | select(.title == env.ISSUE_TITLE) | .number"); do
+            gh issue close "$n" --comment "The ${{ matrix.variant }} compatibility check passes again: $RUN_URL"
+          done
