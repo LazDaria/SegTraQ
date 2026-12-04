@@ -110,12 +110,17 @@ def _compute_hvg_mask(
 
 
 def _apply_overlap_filter(marker_dict: dict[str, list[str]], t, n_ct) -> dict[str, list[str]]:
+    """Drop genes that appear in the lists of at least `t * n_ct` cell types, and of at least two.
+
+    A gene in the list of a single cell type is never dropped. Without this lower bound, every gene
+    would be dropped for `t * n_ct <= 1`, e.g. with the default `t_pos=0.25` and four or fewer cell
+    types.
+    """
     all_genes = [g for gl in marker_dict.values() for g in gl]
     if not all_genes:
         return {k: [] for k in marker_dict}
     counts = pd.Series(all_genes).value_counts()
-    # drop genes appearing in >= t * n_types lists
-    drop_genes = set(counts[counts >= (t * n_ct)].index)
+    drop_genes = set(counts[counts >= max(2, t * n_ct)].index)
 
     return {ct: [g for g in gl if g not in drop_genes] for ct, gl in marker_dict.items()}
 
@@ -1039,8 +1044,8 @@ def markers_from_reference(
     - Negative markers of c are up in another cell type compared with c, detected in at most
       `max_neg_frac` of the cells of c and not up in c compared with any cell type.
 
-    Genes that are positive (negative) markers of at least `t_pos` (`t_neg`) of all cell types are
-    removed.
+    Genes that are positive (negative) markers of at least a fraction `t_pos` (`t_neg`) of all cell
+    types, and of at least two cell types, are removed.
 
     Parameters
     ----------
@@ -1096,9 +1101,11 @@ def markers_from_reference(
         (counts > 0) in the reference dataset to be considered a *negative*
         marker of c.
     t_pos : float, default=0.25
-        Overlap filter threshold for positive markers.
+        Overlap filter for positive markers: genes that are positive markers of at least this
+        fraction of all cell types, and of at least two, are removed.
     t_neg : float, default=1.0
-        Overlap filter threshold for negative markers.
+        Overlap filter for negative markers, as `t_pos`. The default removes only genes that are
+        negative markers of all cell types.
     min_cells_per_celltype : int, default=10
         Minimum number of cells required per cell type to be included in pairwise
         computations.
