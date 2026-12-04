@@ -105,12 +105,12 @@ def connectedness(
         fewer than two clusters have at least `min_cluster_size` cells.
         If `inplace=True`, also stored in
         `sdata.tables[tables_key].uns['connectedness_<cell_type_key>']`, or in
-        `uns['connectedness_leiden']` without `cell_type_key`. In any case, the normalized counts
-        (`layers['norm_log_segtraq']`), the PCA (`X_pca_segtraq`), the kNN graph
-        (`neighbors_segtraq`) and, without `cell_type_key`, the Leiden labels
-        (`obs['<key_prefix>_res<resolution>']`) are added to the table. Cells without counts have
-        normalized counts of 0, NaN in the PCA and no edges in the kNN graph. The stored PCA and kNN
-        graph are reused by later calls with the same parameters.
+        `uns['connectedness_leiden']` without `cell_type_key`, and the Leiden labels in
+        `obs['<key_prefix>_res<resolution>']`. Intermediate results are stored in the table also with
+        `inplace=False`, so that later calls with the same parameters can reuse them: the normalized
+        counts (`layers['norm_log_segtraq']`), the PCA (`X_pca_segtraq`) and the kNN graph
+        (`neighbors_segtraq`). Cells without counts have normalized counts of 0, NaN in the PCA and no
+        edges in the kNN graph.
     """
     adata = _prepare_cs_adata(
         sdata,
@@ -163,6 +163,7 @@ def connectedness(
             key_prefix=key_prefix,
             n_neighbors=n_neighbors,
             leiden_kwargs=leiden_kwargs,
+            inplace=inplace,
         )
         valid_labels = labels[~pd.isna(labels)]
 
@@ -268,12 +269,12 @@ def silhouette_score(
         are fewer than two clusters.
         If `inplace=True`, also stored in
         `sdata.tables[tables_key].uns['silhouette_score_<cell_type_key>']`, or in
-        `uns['silhouette_score_leiden']` without `cell_type_key`. In any case, the normalized counts
-        (`layers['norm_log_segtraq']`), the PCA (`X_pca_segtraq`), the kNN graph
-        (`neighbors_segtraq`) and, without `cell_type_key`, the Leiden labels
-        (`obs['<key_prefix>_res<resolution>']`) are added to the table. Cells without counts have
-        normalized counts of 0, NaN in the PCA and no edges in the kNN graph. The stored PCA and kNN
-        graph are reused by later calls with the same parameters.
+        `uns['silhouette_score_leiden']` without `cell_type_key`, and the Leiden labels in
+        `obs['<key_prefix>_res<resolution>']`. Intermediate results are stored in the table also with
+        `inplace=False`, so that later calls with the same parameters can reuse them: the normalized
+        counts (`layers['norm_log_segtraq']`), the PCA (`X_pca_segtraq`) and the kNN graph
+        (`neighbors_segtraq`). Cells without counts have normalized counts of 0, NaN in the PCA and no
+        edges in the kNN graph.
     """
     adata = _prepare_cs_adata(
         sdata,
@@ -324,6 +325,7 @@ def silhouette_score(
                 key_prefix=key_prefix,
                 n_neighbors=n_neighbors,
                 leiden_kwargs=leiden_kwargs,
+                inplace=inplace,
             )
 
             if len(pd.unique(labels)) > 1:  # Ensure more than one cluster exists

@@ -324,6 +324,7 @@ def run_leiden_clustering_on_random_subset(
     random_state: int = 42,
     n_neighbors: int = 15,
     leiden_kwargs: dict | None = None,
+    inplace: bool = True,
 ):
     adata_full = sdata.tables[tables_key]
 
@@ -347,7 +348,8 @@ def run_leiden_clustering_on_random_subset(
         leiden_kwargs=leiden_kwargs,
     )
 
-    adata_full.obs[key_added] = labels.reindex(adata_full.obs_names).astype("category")
+    if inplace:
+        adata_full.obs[key_added] = labels.reindex(adata_full.obs_names).astype("category")
 
     return key_added, labels.values
 

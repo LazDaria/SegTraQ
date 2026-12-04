@@ -612,7 +612,8 @@ def run_label_transfer(
         If `inplace=True`, None; the cell types (`cell_type_key`) and `pearson_score` are stored in
         `sdata.tables[tables_key].obs`. If `inplace=False`, one row per labelled cell with
         `tables_cell_id_key`, `cell_type_key` and `pearson_score`. If `transcript_count` or
-        `gene_count` are not in `obs`, they are computed and stored there in any case.
+        `gene_count` are not in `obs`, they are computed for the QC filter and, with `inplace=True`,
+        also stored there.
     """
 
     if ref_cell_type not in adata_ref.obs.columns:
@@ -622,29 +623,26 @@ def run_label_transfer(
 
     tbl = sdata.tables[tables_key]
 
-    need_tx = "transcript_count" not in tbl.obs.columns
-    need_gn = "gene_count" not in tbl.obs.columns
-
-    if need_tx:
-        bl.transcripts_per_cell(
+    # transcripts and genes per cell for the QC filter; computed if missing, and stored in obs only
+    # with inplace=True
+    qc_functions = {"transcript_count": bl.transcripts_per_cell, "gene_count": bl.genes_per_cell}
+    qc_values = {}
+    for key, function in qc_functions.items():
+        if key in tbl.obs.columns:
+            qc_values[key] = tbl.obs[key].to_numpy()
+            continue
+        kwargs = {"points_gene_key": points_gene_key} if key == "gene_count" else {}
+        counts = function(
             sdata,
             tables_cell_id_key=tables_cell_id_key,
             points_key=points_key,
             points_cell_id_key=points_cell_id_key,
             tables_key=tables_key,
-        )
-        tbl = sdata.tables[tables_key]
-    if need_gn:
-        bl.genes_per_cell(
-            sdata,
-            tables_cell_id_key=tables_cell_id_key,
-            points_key=points_key,
-            points_cell_id_key=points_cell_id_key,
-            points_gene_key=points_gene_key,
-            tables_key=tables_key,
-        )
-        # refetching the table after modification
-        tbl = sdata.tables[tables_key]
+            inplace=inplace,
+            **kwargs,
+        ).set_index(points_cell_id_key)[key]
+        tbl = sdata.tables[tables_key]  # refetch after a possible in-place change
+        qc_values[key] = tbl.obs[tables_cell_id_key].map(counts).fillna(0).to_numpy()
 
     qc_range = {
         "transcript_count": (tx_min, tx_max),
@@ -654,10 +652,7 @@ def run_label_transfer(
     mask = np.ones(tbl.n_obs, dtype=bool)
 
     for key, (low, high) in qc_range.items():
-        if key not in tbl.obs.columns:
-            raise KeyError(f"QC column '{key}' not found in table `.obs`.")
-
-        values = tbl.obs[key].to_numpy()
+        values = qc_values[key]
         mask &= (values >= low) & (values <= high)
 
     adata_q = tbl[mask].copy()

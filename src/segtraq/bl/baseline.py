@@ -455,8 +455,7 @@ def transcript_density(
     """
     Compute the number of transcripts per unit cell area for each cell.
 
-    The transcripts per cell are computed first and stored in `obs['transcript_count']`, also with
-    `inplace=False`.
+    The transcripts per cell are computed first.
 
     Parameters
     ----------
@@ -484,22 +483,23 @@ def transcript_density(
     -------
     pd.DataFrame
         One row per cell with an area, with `tables_cell_id_key` and `transcript_density`.
-        If `inplace=True`, `transcript_density` is also stored in `sdata.tables[tables_key].obs`.
-        `transcript_count` is stored in `obs` in any case.
+        If `inplace=True`, `transcript_density` and the transcripts per cell (`transcript_count`) are
+        also stored in `sdata.tables[tables_key].obs`.
     """
-    # this adds the transcript counts inplace
-    # required to compute the density later on
-    _ = transcripts_per_cell(
+    # the transcript counts are needed for the density; they are stored in obs only with inplace=True
+    counts = transcripts_per_cell(
         sdata,
         points_key=points_key,
         tables_cell_id_key=tables_cell_id_key,
         points_background_id=points_background_id,
         points_cell_id_key=points_cell_id_key,
         tables_key=tables_key,
-    )
+        inplace=inplace,
+    ).set_index(points_cell_id_key)["transcript_count"]
 
     adata = sdata.tables[tables_key]
-    df = adata.obs[[tables_cell_id_key, tables_area_key, "transcript_count"]].copy()
+    df = adata.obs[[tables_cell_id_key, tables_area_key]].copy()
+    df["transcript_count"] = df[tables_cell_id_key].map(counts).fillna(0).astype(float)
     df["transcript_density"] = df["transcript_count"] / df[tables_area_key]
 
     if inplace:

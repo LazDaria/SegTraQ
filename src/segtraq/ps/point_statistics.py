@@ -113,9 +113,8 @@ def percentage_transcripts_in_compartments(
         `perc_outside_cell_<feature>`, `perc_nucleus_<feature>` and `perc_cytoplasm_<feature>`,
         where `<feature>` is `all_genes`, the gene name, or `<k>_genes` (see `genes`).
         If `inplace=True`, the columns except `num_total_<feature>` are also stored in
-        `sdata.tables[tables_key].obs`. If the nucleus match (`nucleus_id`, `iou`,
-        `nucleus_fraction`, `num_nuclei`) is not in `obs`, it is computed and stored there in any
-        case.
+        `sdata.tables[tables_key].obs`, together with the nucleus match (`nucleus_id`, `iou`,
+        `nucleus_fraction`, `num_nuclei`) if it is computed.
 
     Notes
     -----
@@ -178,8 +177,11 @@ def percentage_transcripts_in_compartments(
     n_in_cell = pts_cells.loc[inside_cell].groupby(points_cell_id_key, observed=True).size().rename("num_in_cell")
 
     # ensure we have cell -> best nucleus id mapping
-    if not _has_current_nucleus_matching(tbl, nucleus_shapes_key, select_by, min_intersection_area):
-        _ = match_nuclei_to_cells(
+    if _has_current_nucleus_matching(tbl, nucleus_shapes_key, select_by, min_intersection_area):
+        cell_to_nuc = tbl.obs[[tables_cell_id_key, "nucleus_id"]].copy()
+    else:
+        # computed matching; stored in obs only with inplace=True
+        cell_to_nuc = match_nuclei_to_cells(
             sdata=sdata,
             tables_key=tables_key,
             tables_cell_id_key=tables_cell_id_key,
@@ -189,14 +191,14 @@ def percentage_transcripts_in_compartments(
             min_intersection_area=min_intersection_area,
             n_jobs=n_jobs,
             parallel_backend=parallel_backend,
-            inplace=True,
-        )
+            inplace=inplace,
+        ).rename(columns={sdata.shapes[shapes_key].index.name: tables_cell_id_key})[[tables_cell_id_key, "nucleus_id"]]
+        cell_to_nuc = cell_to_nuc[cell_to_nuc[tables_cell_id_key].isin(tbl.obs[tables_cell_id_key])]
 
-    # refetching the table after modification
+    # refetching the table after a possible in-place modification
     tbl = sdata.tables[tables_key]
 
     # map each cell_id to its best nucleus id
-    cell_to_nuc = tbl.obs[[tables_cell_id_key, "nucleus_id"]].copy()
     cell_to_nuc = cell_to_nuc.dropna(subset=["nucleus_id"])
 
     # spatial join points -> nuclei (we need per-point nucleus id)

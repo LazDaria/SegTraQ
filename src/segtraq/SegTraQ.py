@@ -1554,7 +1554,8 @@ class SegTraQ:
             If `inplace=True`, None; the cell types (`cell_type_key`) and `pearson_score` are stored in
             `sdata.tables[tables_key].obs`. If `inplace=False`, one row per labelled cell with
             `tables_cell_id_key`, `cell_type_key` and `pearson_score`. If `transcript_count` or
-            `gene_count` are not in `obs`, they are computed and stored there in any case.
+            `gene_count` are not in `obs`, they are computed for the QC filter and, with `inplace=True`,
+            also stored there.
         """
 
         # Delegate to utility (aliased to avoid name confusion)
