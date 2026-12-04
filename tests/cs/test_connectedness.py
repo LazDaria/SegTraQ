@@ -1,7 +1,11 @@
 import numpy as np
 import pandas as pd
 import pytest
+import scanpy as sc
 import scipy.sparse as sp
+import spatialdata as sd
+from anndata import AnnData
+from spatialdata.models import TableModel
 
 import segtraq as st
 from segtraq.cs.utils import _connectedness
@@ -133,3 +137,22 @@ def test_connectedness_min_cluster_size_passed_through(sdata_new):
     with pytest.warns(UserWarning, match="Fewer than two clusters"):
         cc = st.cs.connectedness(sdata_new, cell_type_key="mostly_one_type", min_cluster_size=10, inplace=False)
     assert np.isnan(cc)
+
+
+def test_connectedness_raw_counts_layer(sdata_new):
+    """Counts in a layer with a normalized X give the same result as counts in X."""
+    table = sdata_new.tables["table"]
+    counts = AnnData(X=table.X.copy(), obs=table.obs[[]].copy(), var=table.var[[]].copy())
+    in_layer = counts.copy()
+    in_layer.layers["counts"] = in_layer.X.copy()
+    sc.pp.normalize_total(in_layer)
+    sc.pp.log1p(in_layer)
+
+    cc_x = st.cs.connectedness(sd.SpatialData(tables={"table": TableModel.parse(counts)}), inplace=False)
+    cc_layer = st.cs.connectedness(
+        sd.SpatialData(tables={"table": TableModel.parse(in_layer)}),
+        tables_raw_counts_layer="counts",
+        inplace=False,
+    )
+
+    assert cc_layer == pytest.approx(cc_x)

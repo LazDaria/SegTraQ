@@ -20,6 +20,7 @@ from .utils import (
 def connectedness(
     sdata: sd.SpatialData,
     tables_gene_key: str | None = None,
+    tables_raw_counts_layer: str | None = None,
     resolution: float | list[float] = 0.2,
     use_weights: bool = False,
     min_cluster_size: int = 10,
@@ -54,6 +55,8 @@ def connectedness(
         cell x gene table (`tables`).
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
+    tables_raw_counts_layer : str or None, default=None
+        Layer of `sdata.tables[tables_key]` with the raw counts. If None, `X` is used.
     resolution : float or list of float, default=0.2
         The resolution parameter(s) for Leiden clustering.
     use_weights : bool, default=False
@@ -116,6 +119,7 @@ def connectedness(
         n_neighbors=n_neighbors,
         n_pcs=n_pcs,
         target_sum=target_sum,
+        tables_raw_counts_layer=tables_raw_counts_layer,
     )
     # transforming the resolutions into a list if it is not already one
     resolution = _validate_resolution(resolution)
@@ -185,6 +189,7 @@ def connectedness(
 def silhouette_score(
     sdata: sd.SpatialData,
     tables_gene_key: str | None = None,
+    tables_raw_counts_layer: str | None = None,
     resolution: float | list[float] = 0.2,
     metric: str = "euclidean",
     tables_key: str = "table",
@@ -215,6 +220,8 @@ def silhouette_score(
         cell x gene table (`tables`).
     tables_gene_key : str or None, default=None
         Column in `sdata.tables[tables_key].var` with the gene names. If None, `var_names` are used.
+    tables_raw_counts_layer : str or None, default=None
+        Layer of `sdata.tables[tables_key]` with the raw counts. If None, `X` is used.
     resolution : float or list of float, default=0.2
         The resolution parameter(s) for Leiden clustering.
     metric : str, default='euclidean'
@@ -273,6 +280,7 @@ def silhouette_score(
         n_neighbors=n_neighbors,
         n_pcs=n_pcs,
         target_sum=target_sum,
+        tables_raw_counts_layer=tables_raw_counts_layer,
     )
     best_silhouette_score = np.nan
     # transforming the resolutions into a list if it is not already one

@@ -74,6 +74,7 @@ def _get_pca_and_neighbors(
         adata,
         layer=raw_layer,
         target_sum=target_sum,
+        layer_arg="tables_raw_counts_layer",
     )
 
     genes = _get_genes(adata, gene_key)
@@ -129,14 +130,16 @@ def _prepare_cs_adata(
     n_neighbors: int = 15,
     n_pcs: int = 50,
     target_sum: float | None = None,
+    tables_raw_counts_layer: str | None = None,
 ):
     """Prepare non-zero-count cells while reusing stored PCA when possible."""
-    adata = _filter_zero_count_cells(sdata.tables[tables_key])
+    adata = _filter_zero_count_cells(sdata.tables[tables_key], layer=tables_raw_counts_layer)
     if adata.n_obs < 2:
         raise ValueError("Fewer than two non-zero-count cells remain for clustering stability analysis.")
 
     return _get_pca_and_neighbors(
         adata,
+        raw_layer=tables_raw_counts_layer,
         gene_key=tables_gene_key,
         n_neighbors=n_neighbors,
         n_pcs=n_pcs,
@@ -157,16 +160,17 @@ def _validate_resolution(resolution: list[float] | tuple[float, ...] | float | i
     return resolution
 
 
-def _filter_zero_count_cells(adata: ad.AnnData) -> ad.AnnData:
+def _filter_zero_count_cells(adata: ad.AnnData, layer: str | None = None) -> ad.AnnData:
     """
-    Return an AnnData excluding cells with zero total counts.
+    Return an AnnData excluding cells with zero total counts (counts in `layer`, or `X` if None).
 
     If no zero-count cells are present, return the original object so existing
     SegTraQ PCA/neighbors can be reused. If cells are removed, return a copy
     and discard inherited HVG/PCA/neighbor state so it is recomputed on the
     filtered cells.
     """
-    total_counts = np.asarray(adata.X.sum(axis=1)).ravel()
+    counts = adata.layers[layer] if layer is not None else adata.X
+    total_counts = np.asarray(counts.sum(axis=1)).ravel()
 
     mask = total_counts > 0
     if mask.all():
