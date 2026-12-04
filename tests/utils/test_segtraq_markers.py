@@ -24,16 +24,6 @@ def test_stored_markers_survive_removed_genes():
     assert _get_segtraq_markers(sdata.tables["table"], None) == markers
 
 
-def test_markers_stored_as_positions_are_still_read():
-    """Objects saved by older SegTraQ versions store the markers as positions in the gene list."""
-    sdata = _sdata([f"g{i}" for i in range(10)])
-    sdata.tables["table"].uns["segtraq_markers"] = {
-        "A": {"positive": np.array([5, 6], dtype=np.int32), "negative": np.array([8], dtype=np.int32)}
-    }
-
-    assert _get_segtraq_markers(sdata.tables["table"], None) == {"A": {"positive": ["g5", "g6"], "negative": ["g8"]}}
-
-
 def test_normalized_layer_keeps_log1p_note_of_the_user():
     """Only a layer is log-transformed, so SegTraQ must not mark X as log-transformed (scanpy < 1.13)."""
     counts = ad.AnnData(np.random.default_rng(0).poisson(3, size=(20, 5)).astype(float))

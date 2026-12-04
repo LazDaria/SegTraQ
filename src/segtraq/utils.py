@@ -977,8 +977,7 @@ def _get_segtraq_markers(
     """Return provided markers or load stored SegTraQ markers from ``adata.uns``.
 
     Stored markers are gene names (in `tables_gene_key`). Marker genes that are no longer in the table
-    are left out with a warning. Markers stored by older SegTraQ versions as positions in the gene list
-    are still read.
+    are left out with a warning.
     """
     if markers is not None:
         return markers
@@ -996,14 +995,8 @@ def _get_segtraq_markers(
     )
     stored = adata.uns["segtraq_markers"]
 
-    def _to_names(values) -> list[str]:
-        values = np.asarray(values)
-        if np.issubdtype(values.dtype, np.integer):  # positions, as stored by older SegTraQ versions
-            return genes[values.astype(int)].tolist()
-        return [str(v) for v in values]
-
     loaded = {
-        cell_type: {key: _to_names(marker_sets[key]) for key in ("positive", "negative")}
+        cell_type: {key: [str(g) for g in marker_sets[key]] for key in ("positive", "negative")}
         for cell_type, marker_sets in stored.items()
     }
 
