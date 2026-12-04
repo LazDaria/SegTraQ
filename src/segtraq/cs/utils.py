@@ -74,7 +74,6 @@ def _get_pca_and_neighbors(
         adata,
         layer=raw_layer,
         target_sum=target_sum,
-        layer_arg="tables_raw_counts_layer",
     )
 
     genes = _get_genes(adata, gene_key)

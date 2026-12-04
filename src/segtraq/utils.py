@@ -246,7 +246,7 @@ def _assign_celltype_by_pearson(
     )
 
 
-def _get_count_matrix(adata, layer: str | None = None, layer_arg: str = "raw_layer"):
+def _get_count_matrix(adata, layer: str | None = None, layer_arg: str = "tables_raw_counts_layer"):
     """Return raw count matrix from `adata.layers[layer]` or `adata.X`.
 
     Parameters
@@ -255,8 +255,9 @@ def _get_count_matrix(adata, layer: str | None = None, layer_arg: str = "raw_lay
         AnnData object containing count data.
     layer : str or None, default=None
         Layer containing raw counts. If `None`, counts are expected in `adata.X`.
-    layer_arg : str, default='raw_layer'
-        Name of the parameter used to specify the layer (for error messages).
+    layer_arg : str, default='tables_raw_counts_layer'
+        Name of the user-facing parameter that sets the layer, for the error message:
+        'tables_raw_counts_layer' for the spatial table, 'ref_raw_counts_layer' for the reference.
 
     Returns
     -------
@@ -287,7 +288,7 @@ def _get_norm_log(
     adata: AnnData,
     layer: str | None = None,
     target_sum: float = 1e4,
-    layer_arg: str = "raw_layer",
+    layer_arg: str = "tables_raw_counts_layer",
 ) -> AnnData:
     """
     Ensure `adata.layers[NORM_LOG_LAYER]` exists and return its key.
@@ -304,8 +305,9 @@ def _get_norm_log(
         Source of raw counts. None → use `.X`.
     target_sum : float
         Passed to `sc.pp.normalize_total`.
-    layer_arg : str
-        Name of the parameter used to specify the layer (for error messages).
+    layer_arg : str, default='tables_raw_counts_layer'
+        Name of the user-facing parameter that sets the layer, for the error message (see
+        `_get_count_matrix`).
 
     Returns
     -------
@@ -640,7 +642,7 @@ def run_label_transfer(
     # getting the normalized and log-transformed data into adata_ref and adata_q,
     # stored in a namespaced layer to avoid conflicts
     adata_ref = _get_norm_log(adata_ref, layer=ref_raw_counts_layer, layer_arg="ref_raw_counts_layer")
-    adata_q = _get_norm_log(adata_q, layer=tables_raw_counts_layer, layer_arg="tables_raw_counts_layer")
+    adata_q = _get_norm_log(adata_q, layer=tables_raw_counts_layer)
 
     genes = adata_ref.var_names
 
@@ -1991,9 +1993,7 @@ def validate_spatialdata(
                 f"If you want to use a different column, set the 'tables_cell_id_key' parameter."
             )
 
-            _check_if_raw = _get_count_matrix(
-                sdata.tables[tables_key], tables_raw_counts_layer, layer_arg="tables_raw_counts_layer"
-            )
+            _check_if_raw = _get_count_matrix(sdata.tables[tables_key], tables_raw_counts_layer)
 
             assert "spatialdata_attrs" in table.uns, "Could not find 'spatialdata_attrs' in table.uns. "
             "You can set them like this: \n"

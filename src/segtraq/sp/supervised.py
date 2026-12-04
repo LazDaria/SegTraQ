@@ -117,11 +117,7 @@ def mutually_exclusive_coexpression_rate(
         ref_gene_key=ref_gene_key,
     )
 
-    X = _get_count_matrix(
-        adata,
-        layer=tables_raw_counts_layer,
-        layer_arg="tables_raw_counts_layer",
-    )
+    X = _get_count_matrix(adata, layer=tables_raw_counts_layer)
     X_ref = _get_count_matrix(
         adata_ref,
         layer=ref_raw_counts_layer,
@@ -874,11 +870,7 @@ def rctd_contamination(
         )
 
     # Select raw counts using the existing count-validation helper.
-    X = _get_count_matrix(
-        adata,
-        layer=tables_raw_counts_layer,
-        layer_arg="tables_raw_counts_layer",
-    )
+    X = _get_count_matrix(adata, layer=tables_raw_counts_layer)
     X_ref = _get_count_matrix(
         adata_ref,
         layer=ref_raw_counts_layer,
