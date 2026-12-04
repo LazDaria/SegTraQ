@@ -10,7 +10,7 @@ from scipy import sparse
 from spatialdata import SpatialData
 
 import segtraq as st
-from segtraq.constants import CONNECTIVITIES_KEY, DISTANCES_KEY, PCA_KEY
+from segtraq.constants import CONNECTIVITIES_KEY, DISTANCES_KEY, NEIGHBORS_KEY, PCA_KEY
 
 # forcing to 2 for reproducibility
 st.settings.n_jobs = 2
@@ -44,6 +44,11 @@ PCA_ATOL = 1e-3
 # compared (shape and which cells have no neighbors, i.e. the cells without counts); the metrics
 # derived from it are compared above (CLUSTERING_SCORES).
 GRAPH_KEYS = (CONNECTIVITIES_KEY, DISTANCES_KEY)
+
+# scanpy stores its parameters with the PCA and the kNN graph (`uns[...]['params']`); which entries it
+# writes changes between scanpy versions (e.g. newer versions no longer write `use_highly_variable`).
+# only the entries present in both the result and the reference are compared.
+SCANPY_PARAMS = (PCA_KEY, NEIGHBORS_KEY)
 
 
 def _load_generator():
@@ -105,6 +110,16 @@ def _assert_equal(actual, expected, where):
         assert actual == expected, f"{where}: {actual!r} != {expected!r}"
     else:
         _assert_array_equal(actual, expected, where)
+
+
+def _drop_version_dependent_params(actual_uns, expected_uns):
+    """Keep only the scanpy parameters present in both (see SCANPY_PARAMS)."""
+    for key in SCANPY_PARAMS:
+        a, e = actual_uns.get(key), expected_uns.get(key)
+        if isinstance(a, Mapping) and isinstance(e, Mapping) and "params" in a and "params" in e:
+            shared = set(a["params"]) & set(e["params"])
+            actual_uns[key] = {**a, "params": {k: v for k, v in a["params"].items() if k in shared}}
+            expected_uns[key] = {**e, "params": {k: v for k, v in e["params"].items() if k in shared}}
 
 
 def _assert_pca_equal(actual, expected, where):
@@ -183,6 +198,7 @@ def _assert_table_equal(actual, expected, where):
             assert abs(a - e) <= CLUSTERING_SCORE_ATOL, (
                 f"{where}.uns[{key!r}]: {a:.4f} differs from the reference {e:.4f} by more than {CLUSTERING_SCORE_ATOL}"
             )
+    _drop_version_dependent_params(actual_uns, expected_uns)
     if PCA_KEY in expected_uns and PCA_KEY in actual_uns:
         _assert_pca_equal(actual_uns.pop(PCA_KEY), expected_uns.pop(PCA_KEY), f"{where}.uns[{PCA_KEY!r}]")
     _assert_equal(actual_uns, expected_uns, f"{where}.uns")
