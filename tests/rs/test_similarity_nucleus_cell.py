@@ -68,3 +68,16 @@ def test_similarity_nucleus_cell_no_inplace(sdata_new):
 
     assert isinstance(df, pd.DataFrame)
     assert before_cols == after_cols
+
+
+def test_similarity_nucleus_cell_cells_missing_from_table(sdata_new):
+    """Cell boundaries without a table row (e.g. after SegTraQ.filter_cells) are skipped, not a KeyError."""
+    sdata = _filter_control_and_low_quality_transcripts(sdata_new, inplace=False)
+    table = sdata.tables["table"]
+    sdata.tables["table"] = st.filter_cells(table, col="cell_area", func=lambda x: x > x.median()).copy()
+    kept = set(sdata.tables["table"].obs["cell_id"])
+    assert len(kept) < len(sdata.shapes["cell_boundaries"])
+
+    df = st.rs.similarity_nucleus_cell(sdata, inplace=False)
+
+    assert set(df["cell_id"]) == kept

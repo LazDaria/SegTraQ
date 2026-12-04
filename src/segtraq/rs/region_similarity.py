@@ -289,6 +289,9 @@ def similarity_nucleus_cell(
             parallel_backend=parallel_backend,
             inplace=inplace,
         )
+        # The matching covers all cell boundaries; keep only the cells of the table (boundaries can
+        # contain cells that are not in the table, e.g. after `SegTraQ.filter_cells`).
+        match_df = match_df[match_df[shapes_cell_id_key].isin(adata.obs[tables_cell_id_key])]
     else:
         match_df = sdata.tables[tables_key].obs[[tables_cell_id_key, "nucleus_id", "iou", "nucleus_fraction"]].copy()
         # need to rename the column to the id_key used in shapes for the join later
