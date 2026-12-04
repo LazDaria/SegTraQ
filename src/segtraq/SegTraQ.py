@@ -203,6 +203,7 @@ class SegTraQ:
 
         self.points_key = points_key
         self.points_cell_id_key = points_cell_id_key
+        self.points_qv_key = points_qv_key
         self.points_background_id = points_background_id
         self.points_x_key = points_x_key
         self.points_y_key = points_y_key
@@ -1667,6 +1668,7 @@ class SegTraQ:
             points_key=self.points_key,
             points_gene_key=self.points_gene_key,
             points_cell_id_key=self.points_cell_id_key,
+            points_qv_key=self.points_qv_key,
             points_background_id=self.points_background_id,
             tables_key=self.tables_key,
             tables_cell_id_key=self.tables_cell_id_key,
