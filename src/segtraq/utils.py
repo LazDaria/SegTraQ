@@ -1460,7 +1460,8 @@ def bins_to_transcripts(
         Key containing bin/spot geometries. Centroids are computed from these
         shapes. Exactly one of `bins_shapes_key` or `bins_points_key` must be provided.
     coordinate_system : str or None, default=None
-        Coordinate system used when computing centroids from bin shapes.
+        Coordinate system used to check that the bin and cell shapes have the same transformation;
+        required when the centroids are computed from `bins_shapes_key`.
     bins_points_key : str or None, default=None
         Key containing precomputed bin/spot centroid points.
     tables_cell_id_key : str, default='cell_id'
@@ -1496,16 +1497,28 @@ def bins_to_transcripts(
     genes = _get_genes(bins_adata, bins_tables_gene_key)
     gene_names = np.asarray(genes)
 
-    # build centroid points for bins/spots
+    # build centroid points for bins/spots, in the coordinates of the bin shapes; the cells are
+    # compared in their own coordinates below, so bins and cells must share the same transformation
     if bins_points_key is None:
         if coordinate_system is None:
             raise ValueError("coordinate_system is required when computing centroids from shapes.")
+        bins = sdata.shapes[bins_shapes_key]
+        axes = ("x", "y")
+        bins_to_cs = get_transformation(bins, to_coordinate_system=coordinate_system).to_affine_matrix(axes, axes)
+        cells_to_cs = get_transformation(
+            sdata.shapes[cell_shapes_key], to_coordinate_system=coordinate_system
+        ).to_affine_matrix(axes, axes)
+        if not np.allclose(bins_to_cs, cells_to_cs):
+            raise ValueError(
+                f"The bin shapes {bins_shapes_key!r} and cell shapes {cell_shapes_key!r} must have the same "
+                f"transformation to the coordinate system {coordinate_system!r}."
+            )
 
-        centroids = sd.get_centroids(
-            sdata.shapes[bins_shapes_key],
-            coordinate_system=coordinate_system,
+        centres = bins.geometry.centroid
+        centroids = PointsModel.parse(
+            pd.DataFrame({"x": centres.x.to_numpy(), "y": centres.y.to_numpy()}, index=bins.index),
+            transformations=get_transformation(bins, get_all=True),
         )
-        centroids.attrs["transform"] = sdata.shapes[bins_shapes_key].attrs.get("transform", None)
 
         bins_points_key = f"{bins_shapes_key}_centroids"
         sdata.points[bins_points_key] = centroids
