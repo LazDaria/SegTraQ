@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=311e2482" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d98887e" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -180,7 +180,7 @@
 <li class="toctree-l1"><a class="reference internal" href="baseline.html">Module: baseline</a></li>
 <li class="toctree-l1"><a class="reference internal" href="region_similarity.html">Module: region similarity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="supervised.html">Module: supervised</a></li>
-<li class="toctree-l1"><a class="reference internal" href="clustering_stability.html">Module: clustering stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cluster_separability.html">Module: cluster separability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="volume.html">Module: volume</a></li>
 <li class="toctree-l1"><a class="reference internal" href="point_statistics.html">Module: point statistics</a></li>
 </ul>
@@ -199,7 +199,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.bl.morphological_features.html">morphological_features</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/clustering_stability.html">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modules/cluster_separability.html">The cluster separability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.cs.silhouette_score.html">silhouette_score</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.cs.connectedness.html">connectedness</a></li>
 </ul>
@@ -219,7 +219,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../modules/point_statistics.html">The point statistics (<code class="code docutils literal notranslate"><span class="pre">ps</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.ps.distance_to_centroid.html">distance_to_centroid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.ps.centroid_offset.html">centroid_offset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.ps.distance_to_membrane.html">distance_to_membrane</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.ps.membrane_distance_skewness.html">membrane_distance_skewness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../modules/generated/segtraq.ps.percentage_transcripts_in_compartments.html">percentage_transcripts_in_compartments</a></li>
@@ -663,7 +663,7 @@ with coordinate systems:
 </table>
 </div></div>
 </div>
-<p>Proseg uses its own column names: cell IDs are in <code class="docutils literal notranslate"><span class="pre">assignment</span></code> and genes in <code class="docutils literal notranslate"><span class="pre">gene</span></code>. Transcripts outside cells have a missing cell ID. The object has no nucleus boundaries, so the nucleus-based metrics would be skipped. The <a class="reference internal" href="clustering_stability.html"><span class="doc">clustering stability module</span></a> runs SegTraQ on this object and shows which names to pass.</p>
+<p>Proseg uses its own column names: cell IDs are in <code class="docutils literal notranslate"><span class="pre">assignment</span></code> and genes in <code class="docutils literal notranslate"><span class="pre">gene</span></code>. Transcripts outside cells have a missing cell ID. The object has no nucleus boundaries, so the nucleus-based metrics would be skipped. The <a class="reference internal" href="cluster_separability.html"><span class="doc">cluster separability module</span></a> runs SegTraQ on this object and shows which names to pass.</p>
 <section id="Cell-boundaries-per-z-layer">
 <h3>Cell boundaries per z layer<a class="headerlink" href="#Cell-boundaries-per-z-layer" title="Link to this heading">#</a></h3>
 <p>Proseg segments cells in several z layers. It writes the boundaries per layer to a separate file when it is run with <code class="docutils literal notranslate"><span class="pre">--output-cell-polygon-layers</span></code>. Only one SegTraQ metric uses them: the heterotypic overlap of the <a class="reference internal" href="volume.html"><span class="doc">volume module</span></a>, which measures how much a cell overlaps with cells of another type in other z layers.</p>
@@ -679,7 +679,9 @@ with coordinate systems:
 <span class="kn">from</span><span class="w"> </span><span class="nn">spatialdata.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShapesModel</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">spatialdata.transformations</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_transformation</span><span class="p">,</span> <span class="n">set_transformation</span>
 
-<span class="k">with</span> <span class="n">gzip</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">segtraq</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">proseg_breast_cell_layers</span><span class="p">(),</span> <span class="s2">&quot;rt&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>  <span class="c1"># replace with your path/to/cell-polygons-layers.geojson.gz</span>
+<span class="k">with</span> <span class="n">gzip</span><span class="o">.</span><span class="n">open</span><span class="p">(</span>
+    <span class="n">segtraq</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">proseg_breast_cell_layers</span><span class="p">(),</span> <span class="s2">&quot;rt&quot;</span>
+<span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>  <span class="c1"># replace with your path/to/cell-polygons-layers.geojson.gz</span>
     <span class="n">layers</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="o">.</span><span class="n">from_features</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)[</span><span class="s2">&quot;features&quot;</span><span class="p">])</span>
 
 <span class="k">for</span> <span class="n">layer</span><span class="p">,</span> <span class="n">polygons</span> <span class="ow">in</span> <span class="n">layers</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;layer&quot;</span><span class="p">):</span>
@@ -712,9 +714,9 @@ with coordinate systems:
         transcripts (Points), cell_boundaries (Shapes), cell_boundaries_z0 (Shapes), cell_boundaries_z1 (Shapes), cell_boundaries_z2 (Shapes), cell_boundaries_z3 (Shapes)
 with the following elements not in the Zarr store:
     ▸ cell_boundaries_z0 (Shapes)
-    ▸ cell_boundaries_z2 (Shapes)
     ▸ cell_boundaries_z1 (Shapes)
     ▸ cell_boundaries_z3 (Shapes)
+    ▸ cell_boundaries_z2 (Shapes)
 </pre></div></div>
 </div>
 </section>

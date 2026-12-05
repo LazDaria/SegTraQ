@@ -1,0 +1,51 @@
+# SegTraQ
+
+> SegTraQ (Segmentation and Transcript Assignment Quality) is a Python toolkit for quantitative and visual quality assessment of cell segmentation and transcript assignment in spatial omics data (Xenium, CosMx, Proseg, Visium HD), working on SpatialData objects.
+
+Typical use: `st = segtraq.SegTraQ(sdata, ...)` (keys default to Xenium names), then
+`st.run_all(adata_ref=..., ref_cell_type=...)`; per-cell metrics are stored in
+`st.sdata.tables["table"].obs`, sample-level metrics in `.uns`. The main applications are comparing
+segmentation methods on the same sample and identifying low-quality samples in a study.
+llms-full.txt contains all pages below as plain text, including the full API reference.
+
+## Getting started
+
+- [Quickstart](https://lazdaria.github.io/SegTraQ/notebooks/quickstart.html): Install SegTraQ and compute all metrics for a small Xenium example.
+- [Loading data](https://lazdaria.github.io/SegTraQ/notebooks/io.html): Load Xenium, CosMx, Proseg and Visium HD data into SpatialData and set the SegTraQ keys.
+
+## Applications
+
+- [Comparing segmentation methods on Xenium data](https://lazdaria.github.io/SegTraQ/notebooks/segmentation_comparison.html): Different segmentation methods assign the same transcripts to cells in different ways.
+- [Identifying low-quality samples in a CosMx TMA](https://lazdaria.github.io/SegTraQ/notebooks/multi_sample.html): Large studies contain many samples, and some of them can be of poor segmentation quality.
+- [Applying SegTraQ to sequencing based data (Visium HD)](https://lazdaria.github.io/SegTraQ/notebooks/visium_hd.html): SegTraQ was primarily built for imaging-based data, where every transcript has its own position.
+
+## Modules
+
+- [Module: baseline](https://lazdaria.github.io/SegTraQ/notebooks/baseline.html): The baseline module (bl) gives a first overview of a segmentation: the number of cells, transcripts and genes, how many transcripts are assigned to cells, and the size and shape of the cells.
+- [Module: region similarity](https://lazdaria.github.io/SegTraQ/notebooks/region_similarity.html): If transcripts are spread evenly within a cell, different parts of the cell should have a similar gene expression.
+- [Module: supervised](https://lazdaria.github.io/SegTraQ/notebooks/supervised.html): how well each cell matches the markers of its cell type,
+- [Module: cluster separability](https://lazdaria.github.io/SegTraQ/notebooks/cluster_separability.html): Cells are usually clustered into cell types by their expression.
+- [Module: volume](https://lazdaria.github.io/SegTraQ/notebooks/volume.html): Tissue sections are about 5 to 10 µm thick, so cells can lie on top of each other.
+- [Module: point statistics](https://lazdaria.github.io/SegTraQ/notebooks/point_statistics.html): Transcripts that spill over from a neighbouring cell lie near the cell border.
+
+## API reference
+
+- [The baseline (bl) accessor](https://lazdaria.github.io/SegTraQ/modules/baseline.html): The baseline accessor provides basic quality metrics such as the number of cells, the number of genes, and the number of detected genes per cell.
+- [The cluster separability (cs) accessor](https://lazdaria.github.io/SegTraQ/modules/cluster_separability.html): The cluster separability accessor provides metrics that measure how well cell types, or Leiden clusters, are separated in expression space.
+- [The region similarity (rs) accessor](https://lazdaria.github.io/SegTraQ/modules/region_similarity.html): The region similarity accessor provides metrics to evaluate how well intracellular regions align.
+- [The supervised (sp) accessor](https://lazdaria.github.io/SegTraQ/modules/supervised.html): The supervised metrics accessor provides metrics to compare the spatial single cell expression profiles to those from a single-cell RNA sequencing dataset.
+- [The point statistics (ps) accessor](https://lazdaria.github.io/SegTraQ/modules/point_statistics.html): The point statistics metrics accessor provides metrics to compare the mean spatial distribution of transcripts in relation to the centroid and the segmented outline of the cell.
+- [The volume (vl) accessor](https://lazdaria.github.io/SegTraQ/modules/volume.html): The volume accessor provides metrics about the 3D spatial distribution of transcripts.
+- [The plotting (pl) accessor](https://lazdaria.github.io/SegTraQ/modules/plotting.html): The plotting accessor provides functions for visualizing segmentation results, such as cell type proportions and UMAP embeddings.
+- [The SegTraQ (SegTraQ) class](https://lazdaria.github.io/SegTraQ/modules/segtraq_class.html): The SegTraQ (SegTraQ) class represents the core interface for computing SegTraQ metrics.
+- [Utility functions](https://lazdaria.github.io/SegTraQ/modules/utils.html): The utility functions prepare data for SegTraQ (converting Visium HD bins to transcripts, validating a SpatialData object, segmenting nuclei, filtering cells) and provide helpers for the supervised metrics (label transfer and marker genes from a reference).
+- [Datasets](https://lazdaria.github.io/SegTraQ/modules/datasets.html): Example data used in the tutorials: crops of the datasets analysed in the SegTraQ manuscript and subsampled single-cell RNA-seq references.
+
+## Appendix
+
+- [Appendix: making segmentation methods comparable](https://lazdaria.github.io/SegTraQ/notebooks/harmonising_methods.html): Each spatial transcriptomics platform, and each segmentation method applied to its output, stores its results in its own way.
+
+## Optional
+
+- [Full text documentation](https://lazdaria.github.io/SegTraQ/llms-full.txt): all pages and the API reference as one plain-text file
+- [AGENTS.md](https://github.com/LazDaria/SegTraQ/blob/main/AGENTS.md): condensed guide for AI agents using or developing SegTraQ

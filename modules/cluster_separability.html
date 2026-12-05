@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>The clustering stability (cs) accessor &#8212; SegTraQ</title>
+    <title>The cluster separability (cs) accessor &#8212; SegTraQ</title>
   
   
   
@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=311e2482" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d98887e" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -46,7 +46,7 @@
     <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'modules/clustering_stability';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'modules/cluster_separability';</script>
     <link rel="icon" href="../_static/icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -177,7 +177,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../notebooks/baseline.html">Module: baseline</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../notebooks/region_similarity.html">Module: region similarity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../notebooks/supervised.html">Module: supervised</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../notebooks/clustering_stability.html">Module: clustering stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../notebooks/cluster_separability.html">Module: cluster separability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../notebooks/volume.html">Module: volume</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../notebooks/point_statistics.html">Module: point statistics</a></li>
 </ul>
@@ -196,7 +196,7 @@
 <li class="toctree-l2"><a class="reference internal" href="generated/segtraq.bl.morphological_features.html">morphological_features</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">The cluster separability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="generated/segtraq.cs.silhouette_score.html">silhouette_score</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/segtraq.cs.connectedness.html">connectedness</a></li>
 </ul>
@@ -216,7 +216,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="point_statistics.html">The point statistics (<code class="code docutils literal notranslate"><span class="pre">ps</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.ps.distance_to_centroid.html">distance_to_centroid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/segtraq.ps.centroid_offset.html">centroid_offset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/segtraq.ps.distance_to_membrane.html">distance_to_membrane</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/segtraq.ps.membrane_distance_skewness.html">membrane_distance_skewness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="generated/segtraq.ps.percentage_transcripts_in_compartments.html">percentage_transcripts_in_compartments</a></li>
@@ -320,7 +320,7 @@
       
       
       
-      <li><a href="../_sources/modules/clustering_stability.rst" target="_blank"
+      <li><a href="../_sources/modules/cluster_separability.rst" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="Download source file"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -402,7 +402,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>The clustering stability (cs) accessor</h1>
+    <h1>The cluster separability (cs) accessor</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -416,9 +416,9 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="the-clustering-stability-cs-accessor">
-<h1>The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor<a class="headerlink" href="#the-clustering-stability-cs-accessor" title="Link to this heading">#</a></h1>
-<p>The clustering stability accessor provides metrics for assessing the quality of clustering results, either based on Leiden clustering or on existing cell-type annotations.</p>
+  <section id="the-cluster-separability-cs-accessor">
+<h1>The cluster separability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor<a class="headerlink" href="#the-cluster-separability-cs-accessor" title="Link to this heading">#</a></h1>
+<p>The cluster separability accessor provides metrics that measure how well cell types, or Leiden clusters, are separated in expression space.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table autosummary">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/segtraq.cs.silhouette_score.html#segtraq.cs.silhouette_score" title="segtraq.cs.silhouette_score"><code class="xref py py-obj docutils literal notranslate"><span class="pre">silhouette_score</span></code></a></p></td>

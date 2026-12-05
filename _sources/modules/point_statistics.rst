@@ -12,7 +12,7 @@ The point statistics metrics accessor provides metrics to compare the mean spati
    :toctree: generated
    :nosignatures:
 
-   distance_to_centroid
+   centroid_offset
    distance_to_membrane
    membrane_distance_skewness
    percentage_transcripts_in_compartments

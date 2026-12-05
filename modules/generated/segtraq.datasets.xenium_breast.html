@@ -31,7 +31,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=311e2482" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=7d98887e" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -177,7 +177,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../notebooks/baseline.html">Module: baseline</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../notebooks/region_similarity.html">Module: region similarity</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../notebooks/supervised.html">Module: supervised</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../notebooks/clustering_stability.html">Module: clustering stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../notebooks/cluster_separability.html">Module: cluster separability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../notebooks/volume.html">Module: volume</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../notebooks/point_statistics.html">Module: point statistics</a></li>
 </ul>
@@ -196,7 +196,7 @@
 <li class="toctree-l2"><a class="reference internal" href="segtraq.bl.morphological_features.html">morphological_features</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../clustering_stability.html">The clustering stability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../cluster_separability.html">The cluster separability (<code class="code docutils literal notranslate"><span class="pre">cs</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="segtraq.cs.silhouette_score.html">silhouette_score</a></li>
 <li class="toctree-l2"><a class="reference internal" href="segtraq.cs.connectedness.html">connectedness</a></li>
 </ul>
@@ -216,7 +216,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../point_statistics.html">The point statistics (<code class="code docutils literal notranslate"><span class="pre">ps</span></code>) accessor</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="segtraq.ps.distance_to_centroid.html">distance_to_centroid</a></li>
+<li class="toctree-l2"><a class="reference internal" href="segtraq.ps.centroid_offset.html">centroid_offset</a></li>
 <li class="toctree-l2"><a class="reference internal" href="segtraq.ps.distance_to_membrane.html">distance_to_membrane</a></li>
 <li class="toctree-l2"><a class="reference internal" href="segtraq.ps.membrane_distance_skewness.html">membrane_distance_skewness</a></li>
 <li class="toctree-l2"><a class="reference internal" href="segtraq.ps.percentage_transcripts_in_compartments.html">percentage_transcripts_in_compartments</a></li>
@@ -430,7 +430,7 @@ document.write(`
 <h1>xenium_breast<a class="headerlink" href="#xenium-breast" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="segtraq.datasets.xenium_breast">
-<span class="sig-prename descclassname"><span class="pre">segtraq.datasets.</span></span><span class="sig-name descname"><span class="pre">xenium_breast</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/LazDaria/SegTraQ/blob/22a5e3deaca01e58a819a9d31f522a3f1da0cefb/src/segtraq/datasets.py#L130-L147"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#segtraq.datasets.xenium_breast" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">segtraq.datasets.</span></span><span class="sig-name descname"><span class="pre">xenium_breast</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/LazDaria/SegTraQ/blob/cd70cbf8ee4ad69bdefe9b61a8cd15501953b98a/src/segtraq/datasets.py#L130-L147"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#segtraq.datasets.xenium_breast" title="Link to this definition">#</a></dt>
 <dd><p>Xenium human breast cancer, Xenium segmentation, 450 µm crop (2,016 cells).</p>
 <p>Contains the DAPI image (<code class="docutils literal notranslate"><span class="pre">morphology_focus</span></code>), transcripts with quality values and z positions,
 cell and nucleus boundaries and the cell x gene table (280 genes). Source: sample B2 of Bilous
