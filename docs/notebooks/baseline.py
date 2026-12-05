@@ -131,5 +131,3 @@ per_gene.sort_values("perc_unassigned", ascending=False).head()
 st = segtraq.SegTraQ(segtraq.datasets.xenium_breast())
 st.run_baseline()
 st.sdata.tables["table"].obs.iloc[:, -12:].head()
-
-# %%
