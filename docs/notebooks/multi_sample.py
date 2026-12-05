@@ -112,7 +112,7 @@ for k in ["num_cells", "num_transcripts", "perc_unassigned_transcripts", "connec
 # %% [markdown]
 # ## 2. Compare all FOVs
 #
-# We now download all 36 FOVs with the SegTraQ metrics already computed (about 670 MB).
+# We now download all 36 FOVs with the SegTraQ metrics already computed (about 710 MB).
 
 # %%
 fovs = segtraq.datasets.cosmx_lung_tma()

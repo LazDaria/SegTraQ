@@ -6,9 +6,7 @@
 SegTraQ
 =======
 
-SegTraQ (Segmentation and Transcript Assignment Quality Control) is a Python toolkit for quantitative and visual quality assessment of segmentation and transcript assignment in spatial omics data.
-
-⚠️ Note: SegTraQ is under active development. Features, interfaces, and functionality may change in upcoming releases.
+SegTraQ (Segmentation and Transcript Assignment Quality Assessment) is a Python toolkit for quantitative and visual quality assessment of segmentation and transcript assignment in spatial omics data.
 
 .. image:: _static/img/segtraq.png
    :width: 100%
