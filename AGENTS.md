@@ -256,7 +256,7 @@ FOVs with precomputed metrics, ~710 MB) and `reference("breast" | "lung" | "ovar
 uv venv && source .venv/bin/activate
 uv pip install -e ".[test]"
 mkdir -p tests/data
-curl -L --fail --retry 3 -o test_data.tar.gz "https://zenodo.org/records/24835739/files/segtraq_test_data_v22.tar.gz?download=1"
+curl -L --fail --retry 3 -o test_data.tar.gz "https://zenodo.org/records/24873190/files/segtraq_test_data_v23.tar.gz?download=1"
 tar -xzf test_data.tar.gz -C tests
 ```
 

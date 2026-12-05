@@ -114,3 +114,35 @@ def test_percentage_transcripts_in_compartments_cell_type_filter_runs(sdata_labe
 
     assert isinstance(out, pd.DataFrame)
     assert out.shape[0] >= 1
+
+
+def test_percentage_transcripts_in_compartments_all_outside(sdata_new):
+    """A cell whose transcripts all lie outside its boundary has 100 % outside, not 0 %."""
+    import spatialdata as sd
+    from spatialdata.models import PointsModel
+    from spatialdata.transformations import get_transformation
+
+    gene = _pick_present_gene(sdata_new)
+    points = sdata_new.points["transcripts"]
+    df = points.compute()
+    cell = df.loc[(df["feature_name"] == gene) & (df["cell_id"] != "UNASSIGNED"), "cell_id"].iloc[0]
+    moved = (df["feature_name"] == gene) & (df["cell_id"] == cell)
+    df.loc[moved, ["x", "y"]] = [df["x"].max() + 1000, df["y"].max() + 1000]  # outside every cell
+    sdata = sd.SpatialData(
+        points={
+            "transcripts": PointsModel.parse(
+                df,
+                coordinates={"x": "x", "y": "y", "z": "z"},
+                feature_key="feature_name",
+                instance_key="cell_id",
+                transformations=get_transformation(points, get_all=True),
+            )
+        },
+        shapes=dict(sdata_new.shapes),
+        tables=dict(sdata_new.tables),
+    )
+
+    out = st.ps.percentage_transcripts_in_compartments(sdata, genes=gene, inplace=False)
+
+    assert out.loc[cell, f"num_outside_cell_{gene}"] == moved.sum()
+    assert out.loc[cell, f"perc_outside_cell_{gene}"] == 100.0
