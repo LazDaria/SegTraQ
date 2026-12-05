@@ -253,7 +253,7 @@ def percentage_transcripts_in_compartments(
     n_in_cyto = pts.loc[in_cytoplasm].groupby(points_cell_id_key, observed=True).size().rename("num_in_cytoplasm")
 
     # outside cell: assigned to cell but not inside assigned cell polygon
-    n_outside = (total - n_in_cell).rename("num_outside_cell")
+    n_outside = total.sub(n_in_cell, fill_value=0).rename("num_outside_cell")  # no transcripts inside: all outside
 
     # assemble output
     out = pd.concat([total, n_in_cell, n_outside, n_in_nucleus, n_in_cyto], axis=1).fillna(0)
