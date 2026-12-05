@@ -15,7 +15,9 @@
 # %% [markdown]
 # # Identifying low-quality samples in a CosMx TMA
 #
-# Large studies contain many samples, and some of them can be of poor segmentation quality. SegTraQ provides several quality metrics to identify low quality samples. 
+# Large studies contain many samples, and some of them can be of
+# poor segmentation quality.
+# SegTraQ provides several quality metrics to identify low quality samples.
 #
 # We use a CosMx tissue microarray of lung adenocarcinoma (GEO GSM9046088): 18 cores imaged as
 # 36 fields of view (FOVs). Each FOV is one SpatialData object.
@@ -174,20 +176,24 @@ print("removed FOVs:", low_coverage)
 # ### Step 2: find contaminated FOVs with the expression purity metrics
 #
 # In the remaining FOVs, we look for cells that contain transcripts of other cells. For this we
-# only use the expression purity metrics: border admixture (region similarity), top-bottom similarity (volume), 
-# RCTD contamination, contamination strength and marker balanced accuracy (supervised), and the clustering metrics (silhouette score and connectedness). 
+# only use the expression purity metrics: border admixture (region similarity), top-bottom similarity (volume),
+# RCTD contamination, contamination strength and marker balanced accuracy (supervised),
+# and the clustering metrics (silhouette score and connectedness).
 #
 # `segtraq.pl.sample_anomaly_scores` compares each FOV with the median of all FOVs:
 #
 # - Each metric becomes a robust z-score. It is multiplied by the direction of the metric, so that
 #   positive values are always 'better' than the median.
-# - To avoid flagging positive outliers, we set all positive values to 0, so that only deviations towards poor quality contributed
-# - An isolation forest scores how isolated each FOV is from the others. A high score means that
-#   the FOV is unusual.
+# - To avoid flagging positive outliers, we set all positive values to 0,
+# so that only deviations towards poor quality contributed
+# - An isolation forest scores how isolated each FOV is from the others.
+# A high score means that the FOV is unusual.
 #
-# The isolation forest assumes that most samples are typical, so it needs many samples (here 27).
+# The isolation forest assumes that most samples are typical,
+# so it needs many samples (here 27).
 #
-# For each metric we define its direction: +1 if higher is better, -1 if lower is better.
+# For each metric we define its direction: +1 if higher is better,
+# -1 if lower is better.
 
 # %%
 DIRECTIONS = {
@@ -201,8 +207,10 @@ DIRECTIONS = {
 }
 
 # %% [markdown]
-# The function `sample_anomaly_scores` returns the z-scores, the anomaly scores and a figure: a heatmap of the z-scores of
-# each FOV (columns), sorted by the anomaly score (bars). Pink means worse than the median, green
+# The function `sample_anomaly_scores` returns the z-scores,
+# the anomaly scores and a figure: a heatmap of the z-scores of
+# each FOV (columns), sorted by the anomaly score (bars).
+# Pink means worse than the median, green
 # better.
 
 # %%

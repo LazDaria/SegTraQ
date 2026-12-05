@@ -1,30 +1,38 @@
-/* SegTraQ colors, taken from the logo (indigo text, green check mark) */
+/* SegTraQ colors, taken from the logo (navy text, blue dots) */
 html[data-theme="light"] {
-    --segtraq-accent: #383c9c;
-    --segtraq-accent-bg: #eef0fa;
-    --segtraq-green: #12a67d;
-    --pst-color-primary: var(--segtraq-accent);
+    --segtraq-navy: #243248;
+    --segtraq-blue: #5899d1;        /* logo blue, for bars and accents */
+    --segtraq-link: #2b6cb0;        /* logo blue, darkened so link text is readable on white */
+    --segtraq-link-hover: #1a4b80;  /* darker blue on hover */
+    --segtraq-accent: var(--segtraq-navy);
+    --segtraq-accent-bg: #edf2f8;
+
+    --pst-color-primary: var(--segtraq-navy);
     --pst-color-primary-bg: var(--segtraq-accent-bg);
-    --pst-color-secondary: #0d8a67;
-    --pst-color-link: var(--segtraq-accent);
-    --pst-color-link-hover: #0d8a67;
+    --pst-color-secondary: var(--segtraq-link);
+    --pst-color-link: var(--segtraq-link);
+    --pst-color-link-hover: var(--segtraq-link-hover);
 }
 
 html[data-theme="dark"] {
-    --segtraq-accent: #a9adf5;
-    --segtraq-accent-bg: #23264a;
-    --segtraq-green: #3cc99f;
-    --pst-color-primary: var(--segtraq-accent);
+    --segtraq-navy: #243248;
+    --segtraq-blue: #5899d1;
+    --segtraq-link: #6fa8dc;        /* logo blue, lightened for dark backgrounds */
+    --segtraq-link-hover: #a3c8ec;  /* lighter blue on hover */
+    --segtraq-accent: var(--segtraq-link);
+    --segtraq-accent-bg: var(--segtraq-navy);
+
+    --pst-color-primary: var(--segtraq-link);
     --pst-color-primary-bg: var(--segtraq-accent-bg);
-    --pst-color-secondary: var(--segtraq-green);
-    --pst-color-link: var(--segtraq-accent);
-    --pst-color-link-hover: var(--segtraq-green);
+    --pst-color-secondary: var(--segtraq-link-hover);
+    --pst-color-link: var(--segtraq-link);
+    --pst-color-link-hover: var(--segtraq-link-hover);
 }
 
-/* Function and class signatures: tinted box with a green bar on the left */
+/* Function and class signatures: tinted box with a blue bar on the left */
 dl.py:not(.attribute) > dt.sig {
     background-color: var(--segtraq-accent-bg);
-    border-left: 4px solid var(--segtraq-green);
+    border-left: 4px solid var(--segtraq-blue);
     border-radius: 4px;
     padding: 0.5rem 0.8rem;
     margin-bottom: 0.6rem;

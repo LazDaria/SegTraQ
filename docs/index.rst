@@ -15,6 +15,11 @@ SegTraQ (Segmentation and Transcript Assignment Quality Control) is a Python too
    :align: center
    :alt: SegTraQ provides quality metrics for segmentation of spatial transcriptomics data.
 
+For AI agents: a plain-text version of this documentation is available as
+`llms.txt <llms.txt>`_ (index) and `llms-full.txt <llms-full.txt>`_ (all pages, including the API
+reference), and the repository contains a condensed guide in
+`AGENTS.md <https://github.com/LazDaria/SegTraQ/blob/main/AGENTS.md>`_.
+
 .. toctree::
    :maxdepth: 1
    :caption: Getting started

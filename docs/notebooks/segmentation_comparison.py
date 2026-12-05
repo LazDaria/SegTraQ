@@ -14,14 +14,14 @@
 
 # %% [markdown]
 # # Comparing segmentation methods on Xenium data
-# 
-# Different segmentation methods assign the same transcripts to cells in different ways. 
-# SegTraQ can be used to compare the segmentation quality of different methods. 
-# 
+#
+# Different segmentation methods assign the same transcripts to cells in different ways.
+# SegTraQ can be used to compare the segmentation quality of different methods.
+#
 # We compare two segmentations of a Xenium human breast cancer sample (GEO GSM9509160): the
 # default Xenium segmentation (nucleus expansion) and Proseg. We use a 450 µm crop, about 2,000
 # cells.
-# 
+#
 # We use the Proseg object as Proseg writes it (see [Loading data](io.ipynb)). Proseg removes
 # low-quality transcripts and control probes, so its object contains fewer transcripts than the
 # Xenium object. Metrics that depend on the transcript total, such as the percentage of unassigned
@@ -52,7 +52,8 @@ for name, sdata in {"Xenium": xenium, "Proseg": proseg}.items():
     print(f"{name}: {len(sdata.points['transcripts']):,} transcripts")
 
 # %% [markdown]
-# Proseg writes no nucleus boundaries. To be able to compute nucleus-based metrics, we copy it from the Xenium object (same sample, stored in µm
+# Proseg writes no nucleus boundaries. To be able to compute nucleus-based metrics,
+# we copy it from the Xenium object (same sample, stored in µm
 # like the Proseg coordinates) and give it the transformation of the Proseg cells.
 
 # %%
@@ -64,7 +65,7 @@ proseg
 
 # %% [markdown]
 # ## Run SegTraQ
-# 
+#
 # The Xenium object uses the SegTraQ defaults. Proseg names cells and genes differently, so we pass
 # the keys. Proseg also assigns every transcript a cell ID column, with missing values for
 # transcripts outside cells (`points_background_id=None`). Proseg stores the positions to which it
@@ -106,14 +107,16 @@ for method, s in st.items():
 
 # %% [markdown]
 # ## Cells coloured by cell type
-# 
+#
 # SegTraQ transfers cell types from the reference to the cells (`transferred_cell_type`). Cells with
-# fewer than 10 transcripts or 5 genes are not labelled (grey). 
+# fewer than 10 transcripts or 5 genes are not labelled (grey).
 
 # %%
 for method, s in st.items():
     (
-        s.sdata.pl.render_shapes("cell_boundaries", color="transferred_cell_type", outline_color="black", outline_width=0.5)
+        s.sdata.pl.render_shapes(
+            "cell_boundaries", color="transferred_cell_type", outline_color="black", outline_width=0.5
+        )
         .pl.render_shapes("nucleus_boundaries", fill_alpha=0.0, outline_color="black", outline_width=0.5)
         .pl.show(title=str(method))
     )
@@ -132,14 +135,14 @@ _ = segtraq.pl.celltype_proportions(
 # %% [markdown]
 # Proseg segmentation is transcript-informed and not limited to a fixed distance around the nucleus.
 # Cells are therefore more varied in shape.
-# 
+#
 # ## Compare cells with the same number of transcripts
-# 
+#
 # Many metrics depend on the number of transcripts per cell: with more transcripts, more
 # transcripts of a neighbouring cell can be mixed in. A method that makes larger cells can look
 # worse only because its cells contain more transcripts. We therefore compare cells with similar
 # numbers of transcripts.
-# 
+#
 # `segtraq.pl.metric_by_depth` pools the cells of both methods and splits them into bins with the
 # same number of cells (by default eight bins, the octiles of transcripts per cell; set with
 # `n_bins`). Within each bin it shows the mean of each metric per method. The size of each dot shows
@@ -155,14 +158,19 @@ _ = segtraq.pl.metric_by_depth(
         "border_admixture_score": "Border admixture",
         "similarity_top_bottom": "Top-bottom similarity",
     },
-    directions={"marker_balanced_accuracy": +1, "contamination_strength": -1, "border_admixture_score": -1, "similarity_top_bottom": +1},
+    directions={
+        "marker_balanced_accuracy": +1,
+        "contamination_strength": -1,
+        "border_admixture_score": -1,
+        "similarity_top_bottom": +1,
+    },
 )
 
 # %% [markdown]
 # ↑ higher is better, ↓ lower is better. Bands show 95 % confidence intervals.
-# 
+#
 # ## Summary table
-# 
+#
 # Finally, we summarise each method with one value per metric: the mean over cells for per-cell
 # metrics, and the stored value for sample-level metrics. The better value of each metric is shown
 # in bold.
@@ -211,7 +219,7 @@ summary.style.apply(bold_best, axis=1).format("{:.3g}")
 
 # %% [markdown]
 # In this crop:
-# 
+#
 # - Xenium assigns almost all transcripts to cells; Proseg leaves about 6 % of its transcripts
 #   outside cells. This percentage is computed from fewer transcripts for Proseg, which left out
 #   low-quality transcripts (see above). Xenium has more transcripts and gene per cell.
@@ -220,11 +228,9 @@ summary.style.apply(bold_best, axis=1).format("{:.3g}")
 # - Proseg cells are purer: higher marker balanced accuracy, higher top-bottom similarity, higher
 #   connectedness and silhouette score, lower contamination strength and lower
 #   border admixture, also at the same number of transcripts per cell.
-# 
+#
 # Which method is preferable depends on the downstream analysis. For example, cell typing needs pure
 # cells, while some analyses benefit from higher transcript coverage.
 
 # %% [markdown]
-# 
-
-
+#

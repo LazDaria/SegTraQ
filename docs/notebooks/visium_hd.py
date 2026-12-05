@@ -14,12 +14,12 @@
 
 # %% [markdown]
 # # Applying SegTraQ to sequencing based data (Visium HD)
-# 
+#
 # SegTraQ was primarily built for imaging-based data, where every transcript has its own position. Visium HD
 # measures counts in 2 µm bins instead. `segtraq.bins_to_transcripts` turns each count into one
 # transcript at the centre of its bin and assigns it to the cell that contains the bin. After that,
 # SegTraQ works as for imaging-based data.
-# 
+#
 # We use a 500 µm crop of a Visium HD human ovarian cancer sample (10x Genomics) with the cell
 # segmentation of Space Ranger. The conversion with `bins_to_transcripts` is shown in the
 # [data loading tutorial](io.ipynb); here we start from the converted object.
@@ -40,7 +40,7 @@ sdata
 
 # %% [markdown]
 # ## Create the SegTraQ object
-# 
+#
 # Element names in Visium HD objects start with the dataset name. There are no quality values and no
 # z positions. We remove the probes that 10x marks as deprecated (gene names starting with
 # `DEPRECATED_`); Space Ranger also leaves them out of its count matrices.
@@ -63,7 +63,7 @@ st = segtraq.SegTraQ(
 
 # %% [markdown]
 # ## Baseline metrics
-# 
+#
 # The baseline module counts cells, transcripts and genes and describes the cell shapes.
 
 # %%
@@ -99,6 +99,4 @@ plt.show()
 # Cells contain a few thousand transcripts, many more than in imaging-based data, because Visium HD
 # measures the whole transcriptome. Other modules work the same way as for imaging-based data,
 # for example `st.run_all(...)` with `segtraq.datasets.reference('ovarian')`; see the module
-# tutorials. 
-
-
+# tutorials.
