@@ -75,7 +75,7 @@ nbsphinx_execute_arguments = [
     "--InlineBackend.print_figure_kwargs={'bbox_inches': 'tight', 'transparent': True}",
 ]
 
-exclude_patterns = ["_build", "_ext", "Thumbs.db", ".DS_Store", "conf.py", "notebooks/*.py"]
+exclude_patterns = ["_build", "_ext", "Thumbs.db", ".DS_Store", "conf.py", "notebooks/*.py", "tutorial_data"]
 
 nbsphinx_custom_formats = {
     ".py": ["jupytext.reads", {"fmt": "py:percent"}],

@@ -34,6 +34,7 @@
 # We use a crop of a Xenium human breast cancer sample. Most metrics need nucleus boundaries.
 
 # %%
+import logging
 import warnings
 
 import matplotlib as mpl
@@ -44,6 +45,7 @@ import spatialdata_plot  # noqa: F401  (adds the .pl accessor to SpatialData)
 import segtraq
 
 warnings.filterwarnings("ignore")
+logging.getLogger("spatialdata_plot._logging").setLevel(logging.ERROR)  # grey cells are explained below
 segtraq.settings.n_jobs = 1  # number of CPU cores
 
 sdata = segtraq.datasets.xenium_breast()

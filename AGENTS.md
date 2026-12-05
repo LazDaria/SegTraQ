@@ -221,7 +221,7 @@ samples, inspect the z-scores directly.
 
 `segtraq.datasets` downloads small, cached crops: `xenium_breast()`, `proseg_breast(raw=...)`,
 `proseg_breast_cell_layers()`, `visium_hd_ovarian(raw=...)`, `cosmx_lung_fov()`, `cosmx_lung_tma()` (36
-FOVs with precomputed metrics, ~670 MB) and `reference("breast" | "lung" | "ovarian")`.
+FOVs with precomputed metrics, ~710 MB) and `reference("breast" | "lung" | "ovarian")`.
 
 ### Pitfalls
 
