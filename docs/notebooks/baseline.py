@@ -14,15 +14,15 @@
 
 # %% [markdown]
 # # Module: baseline
-# 
+#
 # The baseline module (`bl`) gives a first overview of a segmentation: the number of cells,
 # transcripts and genes, how many transcripts are assigned to cells, and the size and shape of the
 # cells.
-# 
+#
 # <center>
 #  <img src='../_static/img/docs/baseline.png' width='90%' />
 # </center>
-# 
+#
 # We use a crop of a Xenium human breast cancer sample. Each metric
 # stores them in the table of the SpatialData object.
 
@@ -41,7 +41,7 @@ st = segtraq.SegTraQ(sdata)
 
 # %% [markdown]
 # ## Sample-level metrics
-# 
+#
 # These metrics give one number per sample. They are stored in `table.uns`.
 
 # %%
@@ -58,10 +58,10 @@ print("unassigned transcripts (%):", round(st.bl.perc_unassigned_transcripts(), 
 st.sdata.points["transcripts"]["qv"].min().compute()
 
 # %% [markdown]
-# 
-# 
+#
+#
 # ## Cell-level metrics
-# 
+#
 # These metrics give one value per cell. They are stored in `table.obs`.
 
 # %%
@@ -71,7 +71,7 @@ transcripts_per_cell.head()
 # %%
 genes_per_cell = st.bl.genes_per_cell()
 transcript_density = st.bl.transcript_density()  # transcripts / cell area
-mean_per_gene = st.bl.mean_transcripts_per_gene_per_cell() 
+mean_per_gene = st.bl.mean_transcripts_per_gene_per_cell()
 genes_per_cell.head()
 
 # %% [markdown]
@@ -109,11 +109,11 @@ plt.show()
 
 # %% [markdown]
 # Dashed lines show the medians.
-# 
+#
 # ## Gene-level metrics
-# 
+#
 # `perc_unassigned_transcripts_per_gene` gives the percentage of transcripts of each gene that are
-# not assigned to a cell. It is stored in `table.var`. 
+# not assigned to a cell. It is stored in `table.var`.
 
 # %%
 per_gene = st.bl.perc_unassigned_transcripts_per_gene()
@@ -124,7 +124,7 @@ per_gene.sort_values("perc_unassigned", ascending=False).head()
 
 # %% [markdown]
 # ## Run the whole module
-# 
+#
 # `run_baseline` computes all of the above in one call.
 
 # %%

@@ -134,6 +134,26 @@ and upload it to [Zenodo](https://zenodo.org/records/24835739).
 Finally, update the download path in the contributing guide, in the GitHub workflows, 
 and in test_data_version.txt.
 
+## Dependency Compatibility
+
+The `Dependency compatibility` workflow (`.github/workflows/compatibility.yml`) runs every Monday,
+on manual dispatch, and on pull requests that change `pyproject.toml`. It runs the test suite twice:
+
+- **lowest**: every dependency listed in `pyproject.toml` at its lower bound (Python 3.12),
+- **latest**: the newest versions available on PyPI (Python 3.13).
+
+If a scheduled run fails, an issue labelled `dependency-compatibility` is opened (or updated),
+and it is closed automatically once the check passes again.
+
+Please give every new dependency a lower bound, and add packages that SegTraQ imports directly
+to `dependencies` even if another dependency already pulls them in. To reproduce the lowest check locally:
+
+```bash
+uv venv -p 3.12 /tmp/segtraq-lowest
+VIRTUAL_ENV=/tmp/segtraq-lowest uv pip install --resolution lowest-direct -e ".[test,rctd]"
+/tmp/segtraq-lowest/bin/python -m pytest --import-mode=importlib
+```
+
 ## Code of Conduct
 
 Please note that this project is released with a [Contributor Code of Conduct](CODE_OF_CONDUCT.md). By participating in this project you agree to abide by its terms.

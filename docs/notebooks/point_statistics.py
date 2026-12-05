@@ -14,16 +14,16 @@
 
 # %% [markdown]
 # # Module: point statistics
-# 
+#
 # Transcripts that spill over from a neighbouring cell lie near the cell border. The point
 # statistics module (`ps`) describes where the transcripts of a cell lie relative to its centre, its
 # membrane and its nucleus. This can be done for all transcripts or for selected genes and cell
 # types.
-# 
+#
 # <center>
 #  <img src='../_static/img/docs/point_statistics.png' width='90%' />
 # </center>
-# 
+#
 # We compare two segmentations of the same crop of a Xenium human breast cancer sample: the default
 # Xenium segmentation and Proseg. As an example gene we use ERBB2, a marker of DCIS2 tumour cells.
 
@@ -77,18 +77,18 @@ for s in st.values():
     s.run_label_transfer(adata_ref, ref_cell_type="celltype_major")
 
 # %% [markdown]
-# Reference data is not required for this module. The metrics below can also be computed across all cells. 
+# Reference data is not required for this module. The metrics below can also be computed across all cells.
 
 # %% [markdown]
 # ## Centroid offset
-# 
+#
 # `centroid_offset` measures how far the mean position of a cell's transcripts is from the
 # centroid of the cell (or of its nucleus, `centroid_region='nucleus'`). Transcripts spread evenly
 # over the cell give a small offset, even if they lie far from the centroid. A large offset means
 # that the transcripts are concentrated in one part of the cell, for example because transcripts of a
 # neighbouring cell were assigned to it on one side. The offset is divided by the square root of the
-# cell area, so that cells of different size can be compared. 
-# 
+# cell area, so that cells of different size can be compared.
+#
 # Proseg assigns transcripts that lie outside its cell boundaries. With
 # `restrict_to_within_boundary=True`, only transcripts inside the cell are used.
 
@@ -100,7 +100,7 @@ for restrict in [False, True]:
 
 # %% [markdown]
 # ## Distance to the membrane
-# 
+#
 # `distance_to_membrane` gives the mean distance of a cell's transcripts to its boundary (or to its
 # nucleus boundary, `membrane_region='nucleus'`). Distances are signed: positive inside the cell,
 # negative outside.
@@ -111,11 +111,20 @@ df.head()
 
 # %% [markdown]
 # ## Transcripts in compartments
-# 
+#
 # `percentage_transcripts_in_compartments` gives, per cell, the percentage and count of transcripts in the
-# nucleus, in the cytoplasm and outside the cell. It needs nucleus boundaries. 
-# 
-# A transcript can be assigned to a cell and still lie outside its boundary. Xenium assigns transcripts using its segmentation masks (raster images, stored as `labels` in SpatialData), and the boundary polygons (stored as `shapes`) are only simplified versions of these masks. Proseg moves transcripts towards the cell it assigns them to, so it can assign transcripts whose measured position lies outside the cell boundary, for example because they leaked out of the cell. Because we pass the measured positions (`observed_x`, `observed_y`) to SegTraQ, these transcripts are counted as outside the cell.
+# nucleus, in the cytoplasm and outside the cell. It needs nucleus boundaries.
+#
+# A transcript can be assigned to a cell and still lie outside its boundary.
+# Xenium assigns transcripts using its segmentation masks
+# (raster images, stored as `labels` in SpatialData),
+# and the boundary polygons (stored as `shapes`) are only simplified
+# versions of these masks. Proseg moves transcripts towards the cell
+# it assigns them to, so it can assign transcripts whose measured position
+# lies outside the cell boundary, for example because they leaked out
+# of the cell. Because we pass the measured positions
+# (`observed_x`, `observed_y`) to SegTraQ, these transcripts are
+# counted as outside the cell.
 
 # %%
 for method, s in st.items():
@@ -125,7 +134,7 @@ for method, s in st.items():
 
 # %% [markdown]
 # ## Membrane distance skewness
-# 
+#
 # `membrane_distance_skewness` measures the asymmetry of the distances of a cell's transcripts to its
 # boundary, using transcripts inside the cell. Positive values mean that transcripts accumulate near
 # the membrane, negative values that they accumulate in the interior. Cells with fewer than
@@ -141,12 +150,10 @@ _ = segtraq.pl.boxplot(st, celltype_col="transferred_cell_type", value_key=df.co
 
 # %% [markdown]
 # ## Run the whole module
-# 
+#
 # `run_point_statistics` computes all metrics in one call, for all genes and cell types by default.
 
 # %%
 st_xenium = segtraq.SegTraQ(segtraq.datasets.xenium_breast())
 st_xenium.run_point_statistics()
 st_xenium.sdata.tables["table"].obs.iloc[:, -6:].head()
-
-

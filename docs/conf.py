@@ -239,7 +239,7 @@ def _link_inline_code(app, doctree, fromdocname):
 
     for node in list(doctree.findall(nodes.literal)):
         if (
-            isinstance(node.parent, (nodes.reference, nodes.literal_block))
+            isinstance(node.parent, nodes.reference | nodes.literal_block)
             or node.get("classes")
             and "xref" in node["classes"]
         ):

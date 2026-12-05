@@ -14,15 +14,17 @@
 
 # %% [markdown]
 # # Module: cluster separability
-# 
-# Cells are usually clustered into cell types by their expression. Segmentation errors mix the expression of neighbouring cells and make clusters less distinct. With a good segmentation, the
+#
+# Cells are usually clustered into cell types by their expression.
+# Segmentation errors mix the expression of neighbouring cells and
+# make clusters less distinct. With a good segmentation, the
 # clusters should be more clearly separated.
 # The cluster separability module (`cs`) measures this.
-# 
+#
 # <center>
 #  <img src='../_static/img/docs/cluster_separability.png' width='90%' />
 # </center>
-# 
+#
 # We compare two segmentations of the same crop of a Xenium human breast cancer sample: the default
 # Xenium segmentation and Proseg.
 
@@ -61,9 +63,9 @@ st = {
 # All metrics normalise and log-transform the counts, compute a PCA and a neighbour graph, and cluster
 # the cells with Leiden (resolution 0.2 by default, set with `resolution`). They store their results
 # in `table.uns`.
-# 
+#
 # ## Cluster connectedness
-# 
+#
 # `connectedness` measures how well the cells of each cluster are connected in the expression graph.
 # For every cell, it computes the fraction of its neighbours that are in the same cluster. These
 # fractions are averaged within each cluster and then across clusters, so that every cluster counts
@@ -78,7 +80,7 @@ for method, s in st.items():
 
 # %% [markdown]
 # ## Silhouette score
-# 
+#
 # `silhouette_score` compares how close each cell is to its own cluster and to the nearest other
 # cluster in expression space. It ranges from -1 to 1; higher is better.
 
@@ -88,7 +90,7 @@ for method, s in st.items():
 
 # %% [markdown]
 # ## Using cell types instead of clusters
-# 
+#
 # Connectedness and silhouette score can also use existing labels, for example cell types transferred
 # from a reference, with `cell_type_key`. They then measure how well the cell types are separated.
 
@@ -121,8 +123,8 @@ _ = segtraq.pl.umap(st, color="transferred_cell_type", legend=True, cols=2)
 
 # %% [markdown]
 # ## Run the whole module
-# 
-# `run_cluster_separability` computes all metrics in one call. 
+#
+# `run_cluster_separability` computes all metrics in one call.
 
 # %%
 st_xenium = segtraq.SegTraQ(segtraq.datasets.xenium_breast())

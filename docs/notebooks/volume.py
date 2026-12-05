@@ -14,15 +14,15 @@
 
 # %% [markdown]
 # # Module: volume
-# 
+#
 # Tissue sections are about 5 to 10 µm thick, so cells can lie on top of each other. A 2D segmentation
 # then assigns the transcripts of two stacked cells to one cell. The volume module (`vl`) uses the z
 # positions of the transcripts to detect such cells.
-# 
+#
 # <center>
 #  <img src='../_static/img/docs/volume.png' width='90%' />
 # </center>
-# 
+#
 # We compare two segmentations of the same crop of a Xenium human breast cancer sample: the default
 # Xenium segmentation (2D) and Proseg, which models cells in 3D. We load the Proseg object as Proseg
 # writes it and add its cell boundaries per z layer, as in the [loading data tutorial](io.ipynb).
@@ -46,7 +46,9 @@ segtraq.settings.n_jobs = 1  # number of CPU cores
 def load_proseg():
     """Proseg object as written by Proseg, with the cell boundaries per z layer."""
     proseg = segtraq.datasets.proseg_breast(raw=True)
-    with gzip.open(segtraq.datasets.proseg_breast_cell_layers(), "rt") as f: # replace with your path/to/cell-polygons-layers.geojson.gz
+    with gzip.open(
+        segtraq.datasets.proseg_breast_cell_layers(), "rt"
+    ) as f:  # replace with your path/to/cell-polygons-layers.geojson.gz
         layers = gpd.GeoDataFrame.from_features(json.load(f)["features"])
     for layer, polygons in layers.groupby("layer"):
         proseg.shapes[f"cell_boundaries_z{layer}"] = ShapesModel.parse(polygons.set_index("cell")[["geometry"]])
@@ -79,14 +81,14 @@ for s in st.values():
 
 # %% [markdown]
 # ## Top-bottom similarity
-# 
+#
 # A single cell should have a similar expression at its top and at its bottom. Two stacked cells of
 # different types do not. `similarity_top_bottom` takes the transcripts in the lowest and highest
 # 30 % of each cell's z range and compares their expression (cosine similarity). As in the
 # [region similarity module](region_similarity.ipynb), the score is the difference to the similarity
 # expected by chance: negative values mean that top and bottom are less similar than expected, and
 # the a low p-value means that the difference between the regions is unlikely to be due to chance alone.
-# 
+#
 # The tissue is often not perfectly flat. By default, this global z drift is removed first
 # (`correct_z_drift=True`).
 
@@ -109,14 +111,14 @@ plt.show()
 
 # %% [markdown]
 # ## Heterotypic overlap
-# 
+#
 # Proseg stores cell boundaries per z layer (`cell_boundaries_z0`, `cell_boundaries_z1`, ...).
 # `fraction_heterotypic_overlap` takes the largest boundary of each cell and measures how much of it
 # overlaps with cells of another type in other z layers:
-# 
+#
 # - `heterotypic_overlap_area`: the overlapping area,
 # - `heterotypic_overlap_fraction`: the same area divided by the cell area.
-# 
+#
 # This shows where Proseg places cells of different types on top of each other. It cannot be computed
 # for 2D segmentations such as Xenium.
 
@@ -130,7 +132,7 @@ proseg.sdata.tables["table"].obs[["heterotypic_overlap_area", "heterotypic_overl
 # %% [markdown]
 # Very small cells can have a high fraction even if the overlap is small, so the area is often more
 # informative.
-# 
+#
 # The plot shows the z layers around the cell with the largest heterotypic
 # overlap (red outline), with cells coloured by cell type, and the heterotypic overlap area of
 # the cells.
@@ -158,18 +160,28 @@ def draw(ax, key, column, title, **kwargs):
 
 
 fig, axes = plt.subplots(1, len(layers) + 1, figsize=(4 * (len(layers) + 1), 4.5), layout="constrained")
-for ax, key in zip(axes, layers):
+for ax, key in zip(axes, layers, strict=False):
     draw(ax, key, "transferred_cell_type", f"z layer {key.removeprefix('cell_boundaries_z')}")
-draw(axes[-1], "cell_boundaries", "heterotypic_overlap_area", "Heterotypic overlap area\n(projection)", 
-     legend=True, legend_kwds={"shrink": 0.8})
+draw(
+    axes[-1],
+    "cell_boundaries",
+    "heterotypic_overlap_area",
+    "Heterotypic overlap area\n(projection)",
+    legend=True,
+    legend_kwds={"shrink": 0.8},
+)
 fig.legend(
     handles=[Patch(color=c, label=t) for t, c in palette.items()] + [Patch(color="#d9d9d9", label="no cell type")],
-    loc="outside lower center", ncol=7, frameon=False, fontsize=8)
+    loc="outside lower center",
+    ncol=7,
+    frameon=False,
+    fontsize=8,
+)
 plt.show()
 
 # %% [markdown]
 # ## Vertical signal integrity
-# 
+#
 # [ovrlpy](https://doi.org/10.1038/s41587-026-03004-8) identifies regions where transcript
 # neighborhoods in the top and bottom part of the tissue section differ in composition. The resulting
 # vertical signal integrity (VSI) is high where top and bottom agree and low where cells overlap. It is
@@ -185,7 +197,7 @@ xenium.sdata.tables["table"].obs[["vertical_signal_integrity"]].describe().round
 
 # %% [markdown]
 # ## Run the whole module
-# 
+#
 # `run_volume` computes the top-bottom similarity and, if cell types and per-layer boundaries are
 # available, the heterotypic overlap. ovrlpy has a longer runtime and runs only with `run_ovrlpy=True`.
 
@@ -197,5 +209,3 @@ st_proseg.run_volume(
     heterotypic_overlap_kwargs={"shapes_key_list": layers},
 )
 st_proseg.sdata.tables["table"].obs.filter(regex="top_bottom|heterotypic").head()
-
-
