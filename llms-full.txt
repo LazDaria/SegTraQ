@@ -1793,7 +1793,7 @@ transcripts of a cell lie relative to its centre, its membrane and its
 nucleus. This can be done for all transcripts or for selected genes
 and cell types.
 
-[image: f3ff989b66f545f08cbd820158c2a90d][image]
+[image: 3d3a321147b8412dbc5189109c4d877e][image]
 
 We compare two segmentations of the same crop of a Xenium human breast
 cancer sample: the default Xenium segmentation and Proseg. As an
