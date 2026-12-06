@@ -28,6 +28,23 @@ def test_fetch_uses_local_source_and_extracts_once(tmp_path, monkeypatch):
     assert not (folder / "tables" / "zarr.json").exists()
 
 
+def test_fetch_replaces_folder_extracted_from_previous_archive_version(tmp_path, monkeypatch):
+    source, cache = tmp_path / "source", tmp_path / "cache"
+    source.mkdir()
+    name = "xenium_breast_crop.zarr.zip"
+    _make_zip(source / name, top="xenium_breast_crop.zarr")
+    monkeypatch.setenv("SEGTRAQ_DATA_SOURCE", str(source))
+    monkeypatch.setenv("SEGTRAQ_DATA_DIR", str(cache))
+    folder = datasets.fetch(name)
+    (folder / "stale.json").write_text("{}")
+
+    # a new version of the archive (new registry hash) is extracted into a fresh folder
+    monkeypatch.setitem(datasets._REGISTRY, name, "sha256:new")
+    assert datasets.fetch(name) == folder
+    assert (folder / "tables" / "zarr.json").exists()
+    assert not (folder / "stale.json").exists()
+
+
 def test_fetch_returns_non_zip_files_as_they_are(tmp_path, monkeypatch):
     (tmp_path / "reference_lung.h5ad").write_bytes(b"")
     monkeypatch.setenv("SEGTRAQ_DATA_SOURCE", str(tmp_path))

@@ -15,6 +15,7 @@ The crops are squares around the fields of view shown in the SegTraQ manuscript:
 from __future__ import annotations
 
 import os
+import shutil
 import sys
 import zipfile
 from pathlib import Path
@@ -26,7 +27,7 @@ if TYPE_CHECKING:
     import anndata as ad
     import spatialdata as sd
 
-TUTORIAL_DATA_URL = "https://zenodo.org/records/24869314/files/"  # SegTraQ tutorial data
+TUTORIAL_DATA_URL = "https://zenodo.org/records/24906910/files/"  # SegTraQ tutorial data
 ANALYSIS_DATA_URL = TUTORIAL_DATA_URL  # SegTraQ-annotated CosMx objects, in the same record
 
 COSMX_ARCHIVE = "segtraq_multisample_cosmx_tma1.zip"
@@ -40,11 +41,11 @@ _REGISTRY = {
     ),
     "visium_hd_ovarian_crop.zarr.zip": "sha256:b89a0d243289b5d1044afdad862a62c2bf98f25ca7f62e63f979c8e8cd63de11",
     "visium_hd_ovarian_crop_raw.zarr.zip": "sha256:49aa38693f2080d6cda49d0e98a7cfb8ddf5bbebfdf672531c3bc9bb2cb8951a",
-    "cosmx_lung_fov11.zarr.zip": "sha256:4bcf7d2c04b8faf6de1592eb1fc14b6ed2afff272d91bb656daaf704d9edf6d8",
+    "cosmx_lung_fov11.zarr.zip": "sha256:33986cfd4518d4d595ac5bb55d8d44113147291c35904554b2ce1221235c4b10",
     "reference_breast.h5ad": "sha256:bfb9e331f28e2831044f8e8f90a4d28062561c4203e45ca194eb701a1e0b1c2d",
     "reference_ovarian.h5ad": "sha256:e6c030c74e5d8614bede35d2c6dcce0bb2b489d6716ebaa362d22ba33fcca97b",
     "reference_lung.h5ad": "sha256:9f1930341be89759e12e53a35d159b50ba4631a92c4c9f1ff9fe2ba5c6d9c6e1",
-    COSMX_ARCHIVE: "sha256:0d18f33bf115f1c3556246a9e9ed605b794f099f6f63584620220dcb1dd40459",
+    COSMX_ARCHIVE: "sha256:e2793c238ba4a6329c345370baf1643057a75485760bc6fa86c3e0d967e8c818",
 }
 _URLS = {COSMX_ARCHIVE: ANALYSIS_DATA_URL + COSMX_ARCHIVE}
 
@@ -103,21 +104,27 @@ def fetch(filename: str) -> Path:
 
     if path.suffix != ".zip":
         return path
-    return _unzip(path, cache_dir())
+    return _unzip(path, cache_dir(), version=_REGISTRY[filename])
 
 
-def _unzip(path: Path, target: Path) -> Path:
-    """Extract an archive with a single top-level folder into ``target`` (once) and return that folder."""
+def _unzip(path: Path, target: Path, version: str = "") -> Path:
+    """Extract an archive with a single top-level folder into ``target`` and return that folder.
+
+    The archive is extracted once per ``version`` (its registry hash): the version is written to a
+    marker file, and a folder extracted from another version of the archive is replaced.
+    """
     with zipfile.ZipFile(path) as zf:
         top = {name.split("/")[0] for name in zf.namelist()}
         if len(top) != 1:
             raise ValueError(f"{path.name} must contain a single top-level folder, found {sorted(top)}")
         folder = target / top.pop()
         done = folder.with_name(folder.name + ".extracted")
-        if not done.exists():
+        if not done.exists() or done.read_text() != version:
+            if folder.exists():
+                shutil.rmtree(folder)
             target.mkdir(parents=True, exist_ok=True)
             zf.extractall(target)
-            done.touch()
+            done.write_text(version)
     return folder
 
 
