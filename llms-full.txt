@@ -2905,12 +2905,13 @@ segtraq.rs.similarity_nucleus_cell(sdata, tables_key='table', tables_cell_id_key
    Compare the expression of each cell with the expression inside its
    matched nucleus.
 
-   Both count profiles are transformed with PFlog1pPF and compared by
-   cosine similarity. The score is this similarity minus its mean
-   under a permutation null that keeps the numbers of shared and
-   region-specific transcripts: 0 means as similar as expected by
-   chance, negative values less similar. The lower-tail permutation
-   p-value tests whether the profiles are less similar than expected.
+   Both count profiles are log-normalized, log1p(scale * x / total),
+   and compared by Pearson correlation over all genes. The score is
+   this correlation minus its mean under a permutation null that keeps
+   the numbers of shared and region-specific transcripts: 0 means as
+   similar as expected by chance, negative values less similar. The
+   lower-tail permutation p-value tests whether the profiles are less
+   similar than expected.
 
    Parameters:
       * **sdata** ("SpatialData") -- SpatialData object with the
@@ -2970,8 +2971,8 @@ segtraq.rs.similarity_nucleus_cell(sdata, tables_key='table', tables_cell_id_key
       * **min_genes** ("int", *default* "5") -- Minimum number of non-
         zero genes required across cell and nucleus.
 
-      * **scale** ("float", *default* "1e4") -- Scale factor used for
-        the PFlog1pPF transformation.
+      * **scale** ("float", *default* "1e4") -- Scale factor of the
+        log-normalization log1p(scale * x / total).
 
       * **select_by** ("str", *default* "'nucleus_fraction'") -- Score
         used to select the best-matching nucleus per cell: "'iou'"
@@ -3012,11 +3013,6 @@ segtraq.rs.similarity_nucleus_cell(sdata, tables_key='table', tables_cell_id_key
    Return type:
       "DataFrame"
 
-   -[ References ]-
-
-   Booeshaghi et al. (2022), bioRxiv.
-   https://doi.org/10.1101/2022.05.06.490859
-
 ====================================================================================================
 Page: similarity_nucleus_cytoplasm
 Source: https://lazdaria.github.io/SegTraQ/modules/generated/segtraq.rs.similarity_nucleus_cytoplasm.html
@@ -3031,13 +3027,13 @@ segtraq.rs.similarity_nucleus_cytoplasm(sdata, tables_key='table', tables_cell_i
    cell.
 
    The transcripts of a cell are split into those inside its matched
-   nucleus and the rest. Both count profiles are transformed with
-   PFlog1pPF and compared by cosine similarity. The score is this
-   similarity minus its mean under a permutation null that
-   redistributes the pooled transcripts between the two regions: 0
-   means as similar as expected by chance, negative values less
-   similar. The lower-tail permutation p-value tests whether the
-   profiles are less similar than expected.
+   nucleus and the rest. Both count profiles are log-normalized,
+   log1p(scale * x / total), and compared by Pearson correlation over
+   all genes. The score is this correlation minus its mean under a
+   permutation null that redistributes the pooled transcripts between
+   the two regions: 0 means as similar as expected by chance, negative
+   values less similar. The lower-tail permutation p-value tests
+   whether the profiles are less similar than expected.
 
    Parameters:
       * **sdata** ("SpatialData") -- SpatialData object with the
@@ -3137,11 +3133,6 @@ segtraq.rs.similarity_nucleus_cytoplasm(sdata, tables_key='table', tables_cell_i
 
    Return type:
       "DataFrame"
-
-   -[ References ]-
-
-   Booeshaghi et al. (2022), bioRxiv.
-   https://doi.org/10.1101/2022.05.06.490859
 
 ====================================================================================================
 Page: border_admixture_score
@@ -4264,14 +4255,14 @@ segtraq.vl.similarity_top_bottom(sdata, tables_key='table', tables_cell_id_key='
 
    The transcripts in the lowest and highest "q" fraction of each
    cell's z positions form the bottom and top profiles, by default
-   after removing a global z drift of the tissue. Both are transformed
-   with PFlog1pPF and compared by cosine similarity. The score is this
-   similarity minus its mean under a permutation null that
-   redistributes the pooled transcripts between top and bottom: 0
-   means as similar as expected by chance, negative values less
-   similar, as expected for stacked cells. The lower-tail permutation
-   p-value tests whether top and bottom are less similar than
-   expected.
+   after removing a global z drift of the tissue. Both are log-
+   normalized, log1p(scale * x / total), and compared by Pearson
+   correlation over all genes. The score is this correlation minus its
+   mean under a permutation null that redistributes the pooled
+   transcripts between top and bottom: 0 means as similar as expected
+   by chance, negative values less similar, as expected for stacked
+   cells. The lower-tail permutation p-value tests whether top and
+   bottom are less similar than expected.
 
    Parameters:
       * **sdata** ("SpatialData") -- SpatialData object with the
@@ -4338,8 +4329,8 @@ segtraq.vl.similarity_top_bottom(sdata, tables_key='table', tables_cell_id_key='
       * **q** ("float", *default* "0.30") -- Quantile defining the
         bottom and top parts: bottom <= q and top >= 1 - q.
 
-      * **scale** ("float", *default* "1e4") -- Scale factor used in
-        the PFlog1pPF transformation.
+      * **scale** ("float", *default* "1e4") -- Scale factor of the
+        log-normalization log1p(scale * x / total).
 
       * **min_genes** ("int", *default* "5") -- Minimum number of
         genes with nonzero counts across bottom and top required to
@@ -4375,11 +4366,6 @@ segtraq.vl.similarity_top_bottom(sdata, tables_key='table', tables_cell_id_key='
 
    Return type:
       "DataFrame"
-
-   -[ References ]-
-
-   Booeshaghi et al. (2022), bioRxiv.
-   https://doi.org/10.1101/2022.05.06.490859
 
 ====================================================================================================
 Page: fraction_heterotypic_overlap
