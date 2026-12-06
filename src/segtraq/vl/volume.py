@@ -167,11 +167,11 @@ def similarity_top_bottom(
 
     The transcripts in the lowest and highest `q` fraction of each cell's z positions form the
     bottom and top profiles, by default after removing a global z drift of the tissue. Both are
-    transformed with PFlog1pPF and compared by cosine similarity. The score is this similarity minus
-    its mean under a permutation null that redistributes the pooled transcripts between top and
-    bottom: 0 means as similar as expected by chance, negative values less similar, as expected for
-    stacked cells. The lower-tail permutation p-value tests whether top and bottom are less similar
-    than expected.
+    log-normalized, log1p(scale * x / total), and compared by Pearson correlation over all genes.
+    The score is this correlation minus its mean under a permutation null that redistributes the
+    pooled transcripts between top and bottom: 0 means as similar as expected by chance, negative
+    values less similar, as expected for stacked cells. The lower-tail permutation p-value tests
+    whether top and bottom are less similar than expected.
 
     Parameters
     ----------
@@ -214,7 +214,7 @@ def similarity_top_bottom(
     q : float, default=0.30
         Quantile defining the bottom and top parts: bottom <= q and top >= 1 - q.
     scale : float, default=1e4
-        Scale factor used in the PFlog1pPF transformation.
+        Scale factor of the log-normalization log1p(scale * x / total).
     min_genes : int, default=5
         Minimum number of genes with nonzero counts across bottom and top required
         to score a cell.
@@ -238,10 +238,6 @@ def similarity_top_bottom(
         One row per cell with `tables_cell_id_key`, `similarity_top_bottom` and
         `similarity_top_bottom_p_value`.
         If `inplace=True`, the columns are also stored in `sdata.tables[tables_key].obs`.
-
-    References
-    ----------
-    Booeshaghi et al. (2022), bioRxiv. https://doi.org/10.1101/2022.05.06.490859
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs

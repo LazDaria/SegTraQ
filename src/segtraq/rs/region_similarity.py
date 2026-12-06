@@ -187,11 +187,11 @@ def similarity_nucleus_cell(
 ) -> pd.DataFrame:
     """Compare the expression of each cell with the expression inside its matched nucleus.
 
-    Both count profiles are transformed with PFlog1pPF and compared by cosine similarity. The score
-    is this similarity minus its mean under a permutation null that keeps the numbers of shared and
-    region-specific transcripts: 0 means as similar as expected by chance, negative values less
-    similar. The lower-tail permutation p-value tests whether the profiles are less similar than
-    expected.
+    Both count profiles are log-normalized, log1p(scale * x / total), and compared by Pearson
+    correlation over all genes. The score is this correlation minus its mean under a permutation
+    null that keeps the numbers of shared and region-specific transcripts: 0 means as similar as
+    expected by chance, negative values less similar. The lower-tail permutation p-value tests
+    whether the profiles are less similar than expected.
 
     Parameters
     ----------
@@ -230,7 +230,7 @@ def similarity_nucleus_cell(
     min_genes : int, default=5
         Minimum number of non-zero genes required across cell and nucleus.
     scale : float, default=1e4
-        Scale factor used for the PFlog1pPF transformation.
+        Scale factor of the log-normalization log1p(scale * x / total).
     select_by : str, default='nucleus_fraction'
         Score used to select the best-matching nucleus per cell: `'iou'` (intersection over union)
         or `'nucleus_fraction'` (area(cell ∩ nucleus) / area(nucleus)). If several nuclei have the
@@ -257,10 +257,6 @@ def similarity_nucleus_cell(
         `similarity_nucleus_cell` and `similarity_nucleus_cell_p_value`.
         If `inplace=True`, the columns and `num_nuclei` are also stored in
         `sdata.tables[tables_key].obs`.
-
-    References
-    ----------
-    Booeshaghi et al. (2022), bioRxiv. https://doi.org/10.1101/2022.05.06.490859
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs
@@ -467,10 +463,11 @@ def similarity_nucleus_cytoplasm(
     """Compare the expression of the nucleus and the cytoplasm of each cell.
 
     The transcripts of a cell are split into those inside its matched nucleus and the rest. Both
-    count profiles are transformed with PFlog1pPF and compared by cosine similarity. The score is
-    this similarity minus its mean under a permutation null that redistributes the pooled transcripts
-    between the two regions: 0 means as similar as expected by chance, negative values less similar.
-    The lower-tail permutation p-value tests whether the profiles are less similar than expected.
+    count profiles are log-normalized, log1p(scale * x / total), and compared by Pearson correlation
+    over all genes. The score is this correlation minus its mean under a permutation null that
+    redistributes the pooled transcripts between the two regions: 0 means as similar as expected by
+    chance, negative values less similar. The lower-tail permutation p-value tests whether the
+    profiles are less similar than expected.
 
     Parameters
     ----------
@@ -537,10 +534,6 @@ def similarity_nucleus_cytoplasm(
         One row per cell with the nucleus match (see :func:`match_nuclei_to_cells`),
         `similarity_nucleus_cytoplasm` and `similarity_nucleus_cytoplasm_p_value`.
         If `inplace=True`, the columns are also stored in `sdata.tables[tables_key].obs`.
-
-    References
-    ----------
-    Booeshaghi et al. (2022), bioRxiv. https://doi.org/10.1101/2022.05.06.490859
     """
     if n_jobs is None:
         n_jobs = settings.n_jobs
