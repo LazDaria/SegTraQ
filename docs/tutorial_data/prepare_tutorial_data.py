@@ -24,6 +24,7 @@ from pathlib import Path
 
 import anndata as ad
 import numpy as np
+import pandas as pd
 import spatialdata as sd
 
 # write strings in the format that all anndata versions read
@@ -69,6 +70,13 @@ def write(sdata, path):
         merged = points.repartition(npartitions=1)
         merged.attrs = points.attrs
         sdata.points[key] = merged
+    # pandas string columns (nullable strings) as object columns, see allow_write_nullable_strings
+    for table in sdata.tables.values():
+        for df in (table.obs, table.var):
+            if isinstance(df.index.dtype, pd.StringDtype):
+                df.index = df.index.astype(object)
+            for col in df.columns[[isinstance(d, pd.StringDtype) for d in df.dtypes]]:
+                df[col] = df[col].astype(object)
     if path.exists():
         shutil.rmtree(path)
     sdata.write(path)
