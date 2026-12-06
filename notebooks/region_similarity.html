@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=7d98887e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=311e2482" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -436,7 +436,7 @@ document.write(`
   <section id="Module:-region-similarity">
 <h1>Module: region similarity<a class="headerlink" href="#Module:-region-similarity" title="Link to this heading">#</a></h1>
 <p>If transcripts are spread evenly within a cell, different parts of the cell should have a similar gene expression. If they do not, transcripts of neighbouring cells may have been assigned to the cell. The region similarity module (<code class="docutils literal notranslate"><span class="pre">rs</span></code>) compares the transcripts of different parts of each cell.</p>
-<center><p><img alt="000b949cdd8f452eb2c5f1c99736cdf9" class="no-scaled-link" src="../_images/region_similarity.png" style="width: 90%;" /></p>
+<center><p><img alt="e64f9b427fd14869bdaf1bb7cc9bb792" class="no-scaled-link" src="../_images/region_similarity.png" style="width: 90%;" /></p>
 </center><p>Regions with few transcripts can look different by chance. SegTraQ therefore subtracts the similarity expected by chance, estimated by randomly redistributing each cell’s transcripts between its regions. A score around 0 means ‘as expected’. A small p-value (for example below 0.05) means that random redistributions rarely give a similarity this low, so the difference between the regions is unlikely to be due to chance alone.</p>
 <p>We use a crop of a Xenium human breast cancer sample. Most metrics need nucleus boundaries.</p>
 <div class="nbinput nblast docutils container">

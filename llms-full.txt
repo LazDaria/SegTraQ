@@ -934,7 +934,7 @@ The baseline module ("bl") gives a first overview of a segmentation:
 the number of cells, transcripts and genes, how many transcripts are
 assigned to cells, and the size and shape of the cells.
 
-[image: f3e9551bda6d4040b408eda67328fc59][image]
+[image: 871fb46bc952459193d554f47351a075][image]
 
 We use a crop of a Xenium human breast cancer sample. Each metric
 stores them in the table of the SpatialData object.
@@ -1052,7 +1052,7 @@ transcripts of neighbouring cells may have been assigned to the cell.
 The region similarity module ("rs") compares the transcripts of
 different parts of each cell.
 
-[image: 17b76904b2ee4e278ab134bc301bc5ae][image]
+[image: 81b426e6f20c4702a295faa265c4b8f0][image]
 
 Regions with few transcripts can look different by chance. SegTraQ
 therefore subtracts the similarity expected by chance, estimated by
@@ -1258,7 +1258,7 @@ a single-cell RNA-seq reference with known cell types, and measures:
 
 * how mixed its expression profile is.
 
-[image: 203d6b097e2d44c1af1e251d491935a8][image]
+[image: a7943fcae32c4510a2118835cb9fff1b][image]
 
 We use a crop of a Xenium human breast cancer sample and a breast
 cancer scRNA-seq reference (Janesick et al.), subsampled to at most
@@ -1453,7 +1453,7 @@ clusters less distinct. With a good segmentation, the clusters should
 be more clearly separated. The cluster separability module ("cs")
 measures this.
 
-[image: 25b07dfaef4c4db6b4d212ab587b9ae9][image]
+[image: 58456388e0b24302b59c7fac45bcc796][image]
 
 We compare two segmentations of the same crop of a Xenium human breast
 cancer sample: the default Xenium segmentation and Proseg.
@@ -1584,7 +1584,7 @@ each other. A 2D segmentation then assigns the transcripts of two
 stacked cells to one cell. The volume module ("vl") uses the z
 positions of the transcripts to detect such cells.
 
-[image: e48675a50e0d472bb4202f9a8a7fc9ef][image]
+[image: cd925abbdc2549e9ad7bccf220003b55][image]
 
 We compare two segmentations of the same crop of a Xenium human breast
 cancer sample: the default Xenium segmentation (2D) and Proseg, which
@@ -1793,7 +1793,7 @@ transcripts of a cell lie relative to its centre, its membrane and its
 nucleus. This can be done for all transcripts or for selected genes
 and cell types.
 
-[image: 3d3a321147b8412dbc5189109c4d877e][image]
+[image: b140288c1e024f9885e0d7ada078cf94][image]
 
 We compare two segmentations of the same crop of a Xenium human breast
 cancer sample: the default Xenium segmentation and Proseg. As an
