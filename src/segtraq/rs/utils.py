@@ -643,7 +643,7 @@ def _cosine_similarity_rows(
     scale: float,
     n_features_total: int,
 ) -> np.ndarray:
-    """Compute PFlog1pPF cosine similarity row-wise for active genes.
+    """Compute the Pearson correlation of log1p(scale * x / total) profiles row-wise.
 
     `x_a` and `x_b` contain only genes with non-zero pooled counts. The contribution
     of genes that are zero in both profiles is included analytically so the result is
@@ -658,7 +658,8 @@ def _cosine_similarity_rows(
     log_a = np.log1p(scale * x_a / total_a)
     log_b = np.log1p(scale * x_b / total_b)
 
-    # PFlog1pPF centers across the complete feature panel, including common zeros.
+    # Center across the complete feature panel, including common zeros, so that the cosine
+    # similarity of the centered vectors equals the Pearson correlation.
     mean_a = log_a.sum(axis=1, keepdims=True) / n_features_total
     mean_b = log_b.sum(axis=1, keepdims=True) / n_features_total
 
@@ -698,7 +699,7 @@ def _two_profile_similarity_metrics(
     scale: float = 1e4,
     rng: np.random.Generator | None = None,
 ) -> dict:
-    """Compute permutation-corrected PFlog1pPF cosine similarity.
+    """Compute the permutation-corrected Pearson correlation of log-normalized profiles.
 
     For disjoint profiles (`x_overlap=None`), the null randomly repartitions the
     pooled transcripts between the two profiles while preserving their observed
@@ -723,7 +724,7 @@ def _two_profile_similarity_metrics(
 
     # Use expressed genes only for QC. Permutations are also restricted to these
     # active genes for speed, while common-zero genes are retained analytically in
-    # the PFlog1pPF cosine calculation below.
+    # the correlation calculation below.
     mask = (x_a + x_b) > 0
 
     n_a = int(x_a.sum())
