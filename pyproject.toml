@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "segtraq"
-version = "0.0.8"
+version = "0.0.9"
 description = "SegTraQ - A Python toolkit for quantitative and visual quality assessment of segmentation and transcript assignment in spatial omics data."
 readme = "README.md"
 authors = [
