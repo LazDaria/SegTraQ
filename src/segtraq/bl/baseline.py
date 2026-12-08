@@ -3,12 +3,16 @@ import warnings
 import geopandas as gpd
 import numpy as np
 import pandas as pd
+import shapely
 import spatialdata as sd
+import xarray as xr
 from joblib import delayed
+from rasterio.features import rasterize
+from rasterio.transform import Affine
 
 from .._settings import settings
 from ..utils import _get_genes, _is_background, _Parallel, merge_into_obs, merge_into_uns, merge_into_var
-from .utils import _safe_divide, count_polygons
+from .utils import _safe_divide, count_polygons, shapes_to_pixel_grid
 
 
 def num_cells(sdata: sd.SpatialData, tables_key: str = "table", inplace: bool = True) -> int:
@@ -735,3 +739,130 @@ def morphological_features(
             df_cell_id_key=cells.index.name,
         )
     return features
+
+
+SUPPORTED_IMAGE_FEATURES = ("mean", "std", "median", "min", "max")
+
+
+def image_features(
+    sdata: sd.SpatialData,
+    images_key: str = "morphology_focus",
+    shapes_key: str = "cell_boundaries",
+    channel_names: list[str] | None = None,
+    features: list[str] | tuple[str, ...] = SUPPORTED_IMAGE_FEATURES,
+    scale: str | None = None,
+    coordinate_system: str = "global",
+    band_height: int | None = None,
+    tables_key: str = "table",
+    tables_cell_id_key: str = "cell_id",
+    inplace: bool = True,
+) -> pd.DataFrame:
+    r"""
+    Summarize the image intensities within each cell, per channel.
+
+    For each cell in `sdata.shapes[shapes_key]` and each channel of `sdata.images[images_key]`, the pixels
+    whose centers lie inside the cell boundary are summarized by their mean, standard deviation (`ddof=0`),
+    median, minimum and maximum, e.g. to compare the DAPI or membrane-stain signal of cells across
+    segmentation methods.
+
+    The cell boundaries are mapped into the image's pixel grid with the coordinate transformations of the image and
+    the shapes (any affine transformation, including scaling, translation and rotation), so the image's own pixels
+    are used, without resampling. Pixel [i, j] covers [j, j + 1) x [i, i + 1) of the image's intrinsic coordinates,
+    as in spatialdata's image coordinates and `spatialdata.rasterize()`; 10x Xenium cell boundaries follow the same
+    grid (their vertices lie on pixel corners). Where cell boundaries overlap, a pixel is counted for one cell only.
+    The image is read in full-width bands of rows, so whole-slide images need not fit into memory and each stored
+    chunk is read once. Each cell is summarized in the band that contains its top edge, read with a margin as tall
+    as the largest cell, so the results do not depend on `band_height`.
+
+    Parameters
+    ----------
+    sdata : SpatialData
+        SpatialData object with the image (`images`), the cell boundaries (`shapes`) and, if `inplace=True`,
+        the cell x gene table (`tables`).
+    images_key : str, default='morphology_focus'
+        Key of the image in `sdata.images`, a 2D image with dimensions (c, y, x), single- or multiscale.
+    shapes_key : str, default='cell_boundaries'
+        Key of the cell boundaries (polygons or multipolygons) in `sdata.shapes`.
+    channel_names : list of str or None, default=None
+        Names of the image channels, used in the column names. If None, the names stored in the image.
+    features : list of str, default=('mean', 'std', 'median', 'min', 'max')
+        Summaries to compute per cell and channel.
+    scale : str or None, default=None
+        Resolution level of a multiscale image, e.g. 'scale1'. If None, the full resolution ('scale0').
+    coordinate_system : str, default='global'
+        Coordinate system that links the image and the shapes.
+    band_height : int or None, default=None
+        Number of image rows read at a time (over the full width). If None, the height of the image's
+        storage chunks, so that each chunk is read once.
+    tables_key : str, default='table'
+        Key of the table in `sdata.tables` to store the results in if `inplace=True`.
+    tables_cell_id_key : str, default='cell_id'
+        Column in `sdata.tables[tables_key].obs` with the cell IDs.
+    inplace : bool, default=True
+        If True, also add the columns to `sdata.tables[tables_key].obs`, matched by cell ID (as for the other
+        baseline functions, the results are returned in both cases).
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per cell, with the cell ID column (named like the index of the shapes), the column
+        `'{images_key}_num_pixels'` and one column `'{channel}_{feature}'` per channel and feature. Cells
+        without any pixel center inside them (e.g. outside the image) get 0 pixels and NaN summaries.
+
+    Examples
+    --------
+    >>> df = image_features(sdata, images_key="morphology_focus", features=["mean", "std"])
+    >>> df["DAPI_mean"].hist()
+    """
+    if images_key is None:
+        raise ValueError("images_key must be provided to compute image features (set it in the SegTraQ object).")
+    if set(features) - set(SUPPORTED_IMAGE_FEATURES):
+        raise ValueError(f"Unsupported features: {features}. Choose from {list(SUPPORTED_IMAGE_FEATURES)}.")
+    image = sdata.images[images_key]
+    if isinstance(image, xr.DataTree):
+        image = next(iter(image[scale or "scale0"].values()))
+    channel_names = list(channel_names or map(str, image.coords["c"].values))
+    if len(channel_names) != image.sizes["c"]:
+        raise ValueError(f"channel_names has {len(channel_names)} entries, the image {image.sizes['c']} channels.")
+
+    shapes = sdata.shapes[shapes_key]
+    geoms = shapes_to_pixel_grid(shapes, image, coordinate_system)
+    bounds = shapely.bounds(geoms)  # NaN for empty geometries
+    if np.isnan(bounds).all():
+        raise ValueError(f"sdata.shapes['{shapes_key}'] contains no non-empty cell boundaries.")
+    margin = int(np.ceil(np.nanmax(bounds[:, 2:] - bounds[:, :2]))) + 1
+    # full-width bands of rows, by default one row of storage chunks, so that each chunk is read once
+    height = max(band_height or image.data.chunksize[1], margin)
+    band_of_cell = pd.Series(np.floor(bounds[:, 1] / height).clip(0, (image.shape[1] - 1) // height))
+    cells_in_band = band_of_cell.groupby(band_of_cell).indices  # empty geometries (NaN) are left out
+
+    stats, counts = [], []
+    following = np.asarray(image.data[:, :height])
+    for r0 in range(0, image.shape[1], height):
+        band, following = following, np.asarray(image.data[:, r0 + height : r0 + 2 * height])
+        if (idx := cells_in_band.get(r0 // height)) is None:
+            continue
+        # each cell is in the band containing its top edge, plus a margin taken from the band below
+        window = np.concatenate([band, following[:, :margin]], axis=1)
+        labels = rasterize(
+            zip(geoms[idx], idx + 1, strict=True),
+            out_shape=window.shape[1:],
+            transform=Affine.translation(0, r0),
+            dtype="int32",
+        )
+        mask = labels > 0
+        groups = pd.DataFrame(window[:, mask].T, columns=channel_names).groupby(labels[mask] - 1)
+        stats.append(pd.concat({f: groups.std(ddof=0) if f == "std" else groups.agg(f) for f in features}, axis=1))
+        counts.append(groups.size())
+
+    cells = range(len(shapes))
+    stats = pd.concat(stats).reindex(cells)
+    result_df = pd.DataFrame({shapes.index.name or "cell_id": shapes.index.values})
+    result_df[f"{images_key}_num_pixels"] = pd.concat(counts).reindex(cells, fill_value=0).to_numpy()
+    for ch in channel_names:
+        for f in features:
+            result_df[f"{ch}_{f}"] = stats[(f, ch)].to_numpy(dtype=float)
+
+    if inplace:
+        merge_into_obs(sdata, tables_key, result_df, tables_cell_id_key, result_df.columns[0])
+    return result_df
