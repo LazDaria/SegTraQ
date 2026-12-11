@@ -69,3 +69,18 @@ joblib
 ipywidgets
 rctd-py (optional)
 ```
+
+## Citation
+
+If you use SegTraQ in your research, please cite our preprint.
+
+```bibtex
+@article{2026segtraq,
+  title   = {{SegTraQ}: A toolbox to assess segmentation and transcript assignment quality in spatial transcriptomics data},
+  author  = {Lazic, Daria and Meyer-Bender, Matthias Fabian and Emons, Martin and Sun, Jieran and Huber, Wolfgang},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.12.08.772380},
+  url     = {https://doi.org/10.64898/2026.12.08.772380}
+}
+```
