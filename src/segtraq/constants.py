@@ -48,3 +48,6 @@ DEFAULT_FILTER_KWARGS = {
 
 # ── Mitochondrial and ribosomal gene filtering ────────────────────────────────
 DEFAULT_EXCLUDE_GENE_PREFIXES = ("MT-", "RPL", "RPS")
+
+# ── Image features ────────────────────────────────────────────────────────────
+SUPPORTED_IMAGE_FEATURES = ("mean", "std", "median", "min", "max")

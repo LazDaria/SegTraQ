@@ -1,5 +1,6 @@
 from .baseline import (
     genes_per_cell,
+    image_features,
     mean_transcripts_per_gene_per_cell,
     morphological_features,
     num_cells,
@@ -22,4 +23,5 @@ __all__ = [
     "mean_transcripts_per_gene_per_cell",
     "transcript_density",
     "morphological_features",
+    "image_features",
 ]

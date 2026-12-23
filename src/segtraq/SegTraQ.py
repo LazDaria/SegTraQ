@@ -14,6 +14,7 @@ from .constants import (
     DEFAULT_EXCLUDE_GENE_PREFIXES,
     DEFAULT_FILTER_KWARGS,
     SEGTRAQ_CELL_ID_KEY,
+    SUPPORTED_IMAGE_FEATURES,
 )
 from .utils import (
     _check_reserved_kwargs,
@@ -1840,6 +1841,29 @@ class _BLFacade:
         )
 
     transcript_density.__doc__ = bl.transcript_density.__doc__
+
+    def image_features(
+        self,
+        channel_names: list[str] | None = None,
+        features: list[str] | tuple[str, ...] = SUPPORTED_IMAGE_FEATURES,
+        scale: str | None = None,
+        band_height: int | None = None,
+        inplace: bool = True,
+    ):
+        return bl.image_features(
+            sdata=self._p.sdata,
+            images_key=self._p.images_key,
+            shapes_key=self._p.shapes_key,
+            channel_names=channel_names,
+            features=features,
+            scale=scale,
+            band_height=band_height,
+            tables_key=self._p.tables_key,
+            tables_cell_id_key=self._p.tables_cell_id_key,
+            inplace=inplace,
+        )
+
+    image_features.__doc__ = bl.image_features.__doc__
 
 
 class _RSFacade:
