@@ -3581,7 +3581,7 @@ requires-dist = [
     { name = "myst-parser", marker = "extra == 'docs'" },
     { name = "nbconvert", marker = "extra == 'docs'" },
     { name = "nbsphinx", marker = "extra == 'docs'" },
-    { name = "numba", specifier = ">=0.60" },
+    { name = "numba", specifier = ">=0.60,!=0.63.0b1" },
     { name = "numpy", specifier = ">=2.0" },
     { name = "ome-zarr", specifier = ">=0.16.0" },
     { name = "opencv-python", marker = "extra == 'docs'" },

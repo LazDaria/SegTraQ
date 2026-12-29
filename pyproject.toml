@@ -49,7 +49,7 @@ dependencies = [
   "xarray>=2025.1.2",
   "polars>=1.25",
   "statsmodels>=0.14.5",
-  "numba>=0.60",
+  "numba>=0.60,!=0.63.0b1",  # this beta breaks with numpy==2.6
   "threadpoolctl>=3.1",
   "packaging>=25.0",
 ]
