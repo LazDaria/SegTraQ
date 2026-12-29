@@ -3543,6 +3543,7 @@ docs = [
 ]
 rctd = [
     { name = "rctd-py" },
+    { name = "torch" },
 ]
 test = [
     { name = "black", extra = ["jupyter"] },
@@ -3611,6 +3612,7 @@ requires-dist = [
     { name = "squidpy", specifier = ">=1.8.3" },
     { name = "statsmodels", specifier = ">=0.14.5" },
     { name = "threadpoolctl", specifier = ">=3.1" },
+    { name = "torch", marker = "extra == 'rctd'", specifier = ">=2.3,<2.16" },
     { name = "tqdm", specifier = ">=4.65" },
     { name = "ty", marker = "extra == 'test'", specifier = ">=0.0.1a16" },
     { name = "typer", specifier = ">=0.9" },

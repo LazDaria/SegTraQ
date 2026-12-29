@@ -69,6 +69,7 @@ test = [
 ]
 rctd = [
     "rctd-py>=0.3.0",
+    "torch>=2.3,<2.16",  # temporary fix until rctd-py supports torch 2.16
 ]
 
 docs = [
