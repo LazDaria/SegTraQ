@@ -3543,6 +3543,7 @@ docs = [
 ]
 rctd = [
     { name = "rctd-py" },
+    { name = "torch" },
 ]
 test = [
     { name = "black", extra = ["jupyter"] },
@@ -3580,7 +3581,7 @@ requires-dist = [
     { name = "myst-parser", marker = "extra == 'docs'" },
     { name = "nbconvert", marker = "extra == 'docs'" },
     { name = "nbsphinx", marker = "extra == 'docs'" },
-    { name = "numba", specifier = ">=0.60" },
+    { name = "numba", specifier = ">=0.60,!=0.63.0b1" },
     { name = "numpy", specifier = ">=2.0" },
     { name = "ome-zarr", specifier = ">=0.16.0" },
     { name = "opencv-python", marker = "extra == 'docs'" },
@@ -3611,6 +3612,7 @@ requires-dist = [
     { name = "squidpy", specifier = ">=1.8.3" },
     { name = "statsmodels", specifier = ">=0.14.5" },
     { name = "threadpoolctl", specifier = ">=3.1" },
+    { name = "torch", marker = "extra == 'rctd'", specifier = ">=2.3,<2.16" },
     { name = "tqdm", specifier = ">=4.65" },
     { name = "ty", marker = "extra == 'test'", specifier = ">=0.0.1a16" },
     { name = "typer", specifier = ">=0.9" },
